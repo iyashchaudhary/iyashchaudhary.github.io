@@ -98,7 +98,13 @@
   .voice-language-options{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;}
   .voice-language-options label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);}
   .voice-language-options input{accent-color:var(--pink);}
-  @media(max-width:620px){.voice-list-item{grid-template-columns:1fr}.voice-list-actions{justify-content:flex-start}}
+  .port-list-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);min-width:0}
+  .port-list-item>span{min-width:0;overflow-wrap:anywhere}
+  .port-list-actions{display:flex;gap:6px;flex:0 0 auto}
+  .port-image-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;padding:8px;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+  .port-image-row label{margin:0 0 5px}
+  .port-image-row input{min-width:0}
+  @media(max-width:620px){.voice-list-item{grid-template-columns:1fr}.voice-list-actions{justify-content:flex-start}.port-image-row{grid-template-columns:1fr}.port-list-item{align-items:flex-start}.port-list-actions .btn{padding:7px 9px!important}}
 
 
     .edit-media-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 16px}
@@ -127,7 +133,7 @@ function validatePublishPayload(filename, payload){
   <div class="lock show" id="lock">
     <h1 style="justify-content:center;">✏️ Unfiltered <span>Yash</span></h1>
     <p>This page is just for you. Enter your passcode.</p>
-    <input type="text" id="passcode" placeholder="Passcode" autocomplete="off">
+    <input type="password" id="passcode" placeholder="Passcode" autocomplete="current-password">
     <button onclick="tryUnlock()">Unlock</button>
     <p id="lock-error" style="color:#e2557b;display:none;">Wrong passcode, try again.</p>
   </div>
@@ -362,6 +368,9 @@ function validatePublishPayload(filename, payload){
           <option value="experience">💼 Experience Node</option>
           <option value="credentials">📜 Credentials / Folio</option>
           <option value="skills">⚡ Skills</option>
+          <option value="automation">⚙️ Automation Lab</option>
+          <option value="focus">🎯 Current Focus</option>
+          <option value="timeline">🗓️ Journey Timeline</option>
         </select>
 
         <div id="port-journey-fields">
@@ -371,6 +380,10 @@ function validatePublishPayload(filename, payload){
           <input type="text" id="p-j-date" placeholder="e.g. Aug 2026 – 2029">
           <label>Milestone Story (1-2 paragraphs)</label>
           <textarea id="p-j-text" placeholder="Tell the story..."></textarea>
+          <label>Journey Photos</label>
+          <div class="hint">Existing photos are preserved while editing. Add, remove, or update each image and alt text explicitly.</div>
+          <div id="p-j-images"></div>
+          <button class="btn" type="button" onclick="addJourneyImageRow()">＋ Add photo URL</button>
         </div>
 
         <div id="port-experience-fields" style="display:none;">
@@ -386,11 +399,11 @@ function validatePublishPayload(filename, payload){
 
         <div id="port-credentials-fields" style="display:none;">
           <label class="first">Which Folio?</label>
-          <select id="p-c-folio" onchange="populatePortList()">
-            <option value="finance">Finance & Valuation</option>
-            <option value="tech">AI Automation & Tech</option>
-            <option value="strategy">Strategy & Consulting</option>
-            <option value="marketing">Marketing & Real Client Work</option>
+          <select id="p-c-folio" onchange="onPortSubtargetChange()">
+            <option value="voice">Voice Over &amp; Audio Reels</option>
+            <option value="tech">AI Automation &amp; Tech</option>
+            <option value="finance">Finance &amp; Valuation</option>
+            <option value="strategy">Strategy &amp; Consulting</option>
           </select>
           <label>Credential Title</label>
           <input type="text" id="p-c-title">
@@ -415,6 +428,32 @@ function validatePublishPayload(filename, payload){
           <input type="text" id="p-s-level">
           <label>Brief Description</label>
           <textarea id="p-s-desc"></textarea>
+        </div>
+        <div id="port-automation-fields" style="display:none;">
+          <label class="first">Build Title</label><input type="text" id="p-a-title" placeholder="e.g. Lead qualification workflow">
+          <div class="row2"><div><label>Status</label><input type="text" id="p-a-status" placeholder="Building, Exploring, Live"></div><div><label>Trigger</label><input type="text" id="p-a-trigger" placeholder="Webhook, schedule, form submission"></div></div>
+          <label>Process</label><textarea id="p-a-process"></textarea>
+          <label>Output</label><textarea id="p-a-output"></textarea>
+          <label>Problem solved</label><textarea id="p-a-problem"></textarea>
+          <div class="row2"><div><label>Impact metric</label><input type="text" id="p-a-impact"></div><div><label>Impact note</label><input type="text" id="p-a-impact-note"></div></div>
+          <label>Tech stack (comma separated)</label><input type="text" id="p-a-tools" placeholder="n8n, OpenAI, Google Sheets">
+          <div class="row2"><div><label>Demo URL</label><input type="url" id="p-a-demo"></div><div><label>Repository URL</label><input type="url" id="p-a-repo"></div></div>
+          <label>Screenshot alt text</label><input type="text" id="p-a-screenshot-alt" placeholder="Describe the automation screenshot">
+          <div class="hint">Automation screenshots upload under <code>assets/</code>.</div>
+        </div>
+        <div id="port-focus-fields" style="display:none;">
+          <label class="first">Focus window</label><input type="text" id="p-f-window" placeholder="e.g. 2026 – 2027">
+          <label>Focus item label</label><input type="text" id="p-f-label">
+          <label>Value / status</label><input type="text" id="p-f-value">
+          <label>Description</label><textarea id="p-f-desc"></textarea>
+        </div>
+        <div id="port-timeline-fields" style="display:none;">
+          <label class="first">Timeline year</label>
+          <select id="p-t-year" onchange="onPortSubtargetChange()"><option value="2025">2025</option><option value="2026">2026</option><option value="Beyond">Beyond</option></select>
+          <label>Category</label><input type="text" id="p-t-category" placeholder="Education, Milestone, Societies">
+          <label>Timeline title</label><input type="text" id="p-t-title">
+          <label>Story text</label><textarea id="p-t-text"></textarea>
+          <label>Image alt text</label><input type="text" id="p-t-image-alt">
         </div>
       </fieldset>
 
@@ -579,6 +618,7 @@ body { overflow-x:clip; }
     document.getElementById('output-wrap').style.display = 'none';
     document.getElementById('mode-title').innerHTML = mode==='entry' ? 'Write Today\u2019s <span>Entry</span>' : mode==='edit' ? 'Edit a <span>Past Entry</span>' : mode==='section' ? 'Post to a <span>Section</span>' : mode==='portfolio' ? 'Manage <span>Portfolio</span>' : 'Manage <span>Voice Samples</span>';
     if(mode==='edit') populateEditSelect();
+    if(mode==='portfolio') { populatePortList(); }
   }
   document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click', ()=>switchMode(btn.dataset.mode)));
 
@@ -826,6 +866,7 @@ body { overflow-x:clip; }
 
   let uploadedPortfolioFilename = null;
   function setPortfolioImageFields(src, alt){
+    window._portRemoveImage=false;
     document.getElementById('p-image-src').value = src || '';
     document.getElementById('p-image-alt').value = alt || '';
     const prev = document.getElementById('p-image-preview');
@@ -843,19 +884,32 @@ body { overflow-x:clip; }
       const folio = document.getElementById('p-c-folio')?.value || '';
       const stamp = Date.now();
       const ext = file.type === 'image/png' ? 'png' : 'webp';
-      const filename = `portfolio/${type}-${folio ? folio+'-' : ''}${stamp}.${ext}`;
+      const filename = type==='automation' ? `assets/automation-${stamp}.${ext}` : `portfolio/${type}-${folio ? folio+'-' : ''}${stamp}.${ext}`;
       document.getElementById('p-image-preview-meta').textContent = filename;
       document.getElementById('p-image-alt').value ||= file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
       const token = getGithubToken();
       if(token){ status.textContent='Uploading to GitHub…'; await uploadImageToGitHub(token, filename, dataUrl); status.className='upload-status ok'; status.textContent='✅ Uploaded to GitHub'; }
       else status.textContent='Image ready. Add GitHub token before publishing.';
       uploadedPortfolioFilename = filename; document.getElementById('p-image-src').value = filename;
+      if(type==='journey'){
+        const alt=document.getElementById('p-image-alt').value||file.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+        addJourneyImageRow({src:filename,alt});
+        status.textContent=token?'✅ Uploaded and added to this journey photo list':'Photo added to this draft. Add GitHub token before publishing.';
+      }else if(type==='automation'){
+        document.getElementById('p-a-screenshot-alt').value=document.getElementById('p-image-alt').value;
+      }else if(type==='timeline'){
+        document.getElementById('p-t-image-alt').value=document.getElementById('p-image-alt').value;
+      }
     } catch(e){ status.className='upload-status err'; status.textContent='❌ Upload failed: '+e.message; }
     finally { input.value=''; }
   }
   function portfolioImageSrc(){ return document.getElementById('p-image-src').value.trim() || uploadedPortfolioFilename || ''; }
   function removePortfolioImage(){
+    if(document.getElementById('port-select').value==='journey'&&document.getElementById('p-image-src').value){
+      const src=document.getElementById('p-image-src').value;window._portJourneyImages=(window._portJourneyImages||[]).filter(image=>image.src!==src);renderJourneyImages();
+    }
     uploadedPortfolioFilename = null;
+    window._portRemoveImage=true;
     document.getElementById('p-image-src').value = '';
     document.getElementById('p-image-alt').value = '';
     document.getElementById('p-image-file').value = '';
@@ -870,6 +924,7 @@ body { overflow-x:clip; }
   function previewGeneratedContent(){
     if(!runContentCheck()) return;
     if(currentMode==='voice') generateVoiceDemos();
+    else if(currentMode==='portfolio') generatePortfolio();
     else if(!document.getElementById('output').value.trim()){
       if(currentMode==='entry') generateEntry();
       else if(currentMode==='section') generateSection();
@@ -979,118 +1034,112 @@ body { overflow-x:clip; }
     if(media.photos.length)out+=`,\n    photos: ${JSON.stringify(media.photos)}`; if(media.videos.length)out+=`,\n    videos: ${JSON.stringify(media.videos)}`; const cap=document.getElementById(t==='random'?'s-media-caption':'s-media-caption')?.value.trim()||''; if(cap)out+=`,\n    mediaCaption: "${esc(cap)}"`; out+=' }'; document.getElementById('output').value=out; document.getElementById('output-wrap').style.display='block';
   }
 
+  function timelineNode(year, create=false){
+    let node=(window.JOURNEY_YEAR_DATA||[]).find(item=>String(item.year)===String(year));
+    if(!node&&create){node={year:String(year),entries:[]};window.JOURNEY_YEAR_DATA=window.JOURNEY_YEAR_DATA||[];window.JOURNEY_YEAR_DATA.push(node);}
+    return node;
+  }
+  function currentPortList(){
+    const t=document.getElementById('port-select').value;
+    if(t==='journey')return window.JOURNEY_DATA||[];
+    if(t==='experience')return window.EXPERIENCE_DATA||[];
+    if(t==='skills')return window.SKILLS_DATA||[];
+    if(t==='credentials')return window.CREDENTIALS_DATA?.[document.getElementById('p-c-folio').value]||[];
+    if(t==='automation')return window.AUTOMATION_PROJECTS||[];
+    if(t==='focus')return window.FOCUS_DATA?.items||[];
+    if(t==='timeline')return timelineNode(document.getElementById('p-t-year').value)?.entries||[];
+    return [];
+  }
   function onPortTypeChange() {
-    const t = document.getElementById('port-select').value;
-    document.getElementById('port-journey-fields').style.display = t==='journey' ? '' : 'none';
-    document.getElementById('port-experience-fields').style.display = t==='experience' ? '' : 'none';
-    document.getElementById('port-credentials-fields').style.display = t==='credentials' ? '' : 'none';
-    document.getElementById('port-skills-fields').style.display = t==='skills' ? '' : 'none';
-    if(!window._isEditingPort && typeof setPortfolioImageFields === 'function') setPortfolioImageFields('', '');
+    const t=document.getElementById('port-select').value;
+    ['journey','experience','credentials','skills','automation','focus','timeline'].forEach(type=>{const el=document.getElementById('port-'+type+'-fields');if(el)el.style.display=t===type?'':'none';});
+    window._isEditingPort=false;window._portEditIdx=undefined;window._isDeletingPort=false;
+    if(t==='focus')document.getElementById('p-f-window').value=window.FOCUS_DATA?.window||'';
+    uploadedPortfolioFilename=null;
+    if(!window._isEditingPort){setPortfolioImageFields('', '');window._portJourneyImages=[];renderJourneyImages();}
     populatePortList();
   }
-
+  function onPortSubtargetChange(){
+    window._isEditingPort=false;window._portEditIdx=undefined;window._isDeletingPort=false;
+    const type=document.getElementById('port-select').value;
+    const ids=type==='credentials'?['p-c-title','p-c-status','p-c-issuer','p-c-desc','p-c-img','p-c-verify','p-c-skills']:type==='timeline'?['p-t-category','p-t-title','p-t-text','p-t-image-alt']:[];
+    ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+    if(type==='timeline'||type==='credentials')setPortfolioImageFields('', '');
+    populatePortList();
+  }
   function populatePortList() {
-    const t = document.getElementById('port-select').value;
-    const list = document.getElementById('port-list');
-    const wrap = document.getElementById('port-list-wrap');
-    list.innerHTML = '';
-    
-    let data = [];
-    if(t==='journey') data = window.JOURNEY_DATA || [];
-    else if(t==='experience') data = window.EXPERIENCE_DATA || [];
-    else if(t==='skills') data = window.SKILLS_DATA || [];
-    else if(t==='credentials') {
-      const folio = document.getElementById('p-c-folio').value;
-      data = (window.CREDENTIALS_DATA && window.CREDENTIALS_DATA[folio]) || [];
-    }
-
-    if(!data.length) { wrap.style.display = 'none'; return; }
-    wrap.style.display = 'block';
-
-    data.forEach((item, idx) => {
-      const div = document.createElement('div');
-      div.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--line);';
-      const title = item.title || item.role || item.course || 'Item ' + idx;
-      div.innerHTML = `
-        <span>${title}</span>
-        <div style="display:flex; gap:8px;">
-          <button class="btn" style="padding:4px 8px; font-size:.7rem;" onclick="loadPortItem(${idx})">Edit</button>
-          <button class="btn" style="padding:4px 8px; font-size:.7rem; background:#8b0000; border-color:#8b0000;" onclick="deletePortItem(${idx})">Delete</button>
-        </div>
-      `;
-      list.appendChild(div);
+    const list=document.getElementById('port-list'),wrap=document.getElementById('port-list-wrap'),items=currentPortList();
+    list.replaceChildren();
+    if(!items.length){wrap.style.display='none';return;}
+    wrap.style.display='block';
+    items.forEach((item,idx)=>{
+      const row=document.createElement('div');row.className='port-list-item';
+      const label=document.createElement('span');
+      label.textContent=String(item.title||item.role||item.label||item.category||item.course||('Item '+(idx+1)));
+      const actions=document.createElement('div');actions.className='port-list-actions';
+      const edit=document.createElement('button');edit.type='button';edit.className='btn';edit.textContent='Edit';edit.setAttribute('aria-label','Edit '+label.textContent);edit.addEventListener('click',()=>loadPortItem(idx));
+      const del=document.createElement('button');del.type='button';del.className='btn';del.style.cssText='background:#8b0000;border-color:#8b0000';del.textContent='Delete';del.setAttribute('aria-label','Delete '+label.textContent);del.addEventListener('click',()=>deletePortItem(idx));
+      actions.append(edit,del);row.append(label,actions);list.appendChild(row);
     });
   }
-
-  function loadPortItem(idx) {
-    const t = document.getElementById('port-select').value;
-    let item;
-    if(t==='journey') {
-      item = window.JOURNEY_DATA[idx];
-      document.getElementById('p-j-title').value = item.title;
-      document.getElementById('p-j-date').value = item.date;
-      document.getElementById('p-j-text').value = item.paragraphs.join('\n');
-      setPortfolioImageFields(item.images?.[0]?.src || '', item.images?.[0]?.alt || '');
-    } else if(t==='experience') {
-      item = window.EXPERIENCE_DATA[idx];
-      document.getElementById('p-e-role').value = item.role;
-      document.getElementById('p-e-org').value = item.org;
-      document.getElementById('p-e-date').value = item.date;
-      document.getElementById('p-e-desc').value = item.desc;
-      setPortfolioImageFields(item.image || '', item.imageAlt || '');
-    } else if(t==='skills') {
-      item = window.SKILLS_DATA[idx];
-      document.getElementById('p-s-title').value = item.title;
-      document.getElementById('p-s-level').value = item.level;
-      document.getElementById('p-s-desc').value = item.desc;
-      setPortfolioImageFields(item.image || '', item.imageAlt || '');
-    } else if(t==='credentials') {
-      const folio = document.getElementById('p-c-folio').value;
-      item = window.CREDENTIALS_DATA[folio][idx];
-      document.getElementById('p-c-title').value = item.title;
-      document.getElementById('p-c-status').value = item.status;
-      document.getElementById('p-c-issuer').value = item.issuer;
-      document.getElementById('p-c-desc').value = item.desc;
-      document.getElementById('p-c-img').value = item.certImg || '';
-      document.getElementById('p-c-verify').value = item.verifyUrl || '';
-      document.getElementById('p-c-skills').value = (item.skills || []).join(', ');
-      setPortfolioImageFields(item.certImg || '', item.certAlt || '');
-    }
-    window._portEditIdx = idx;
-    window._isEditingPort = true;
-    document.getElementById('btn-generate').textContent = "Update & Generate";
+  function renderJourneyImages(images){
+    const box=document.getElementById('p-j-images');if(!box)return;
+    if(Array.isArray(images))window._portJourneyImages=images.map(image=>({src:String(image?.src||''),alt:String(image?.alt||'')}));
+    const current=window._portJourneyImages||[];box.replaceChildren();
+    current.forEach((image,index)=>{
+      const row=document.createElement('div');row.className='port-image-row';
+      const sourceWrap=document.createElement('div'),altWrap=document.createElement('div');
+      const sourceLabel=document.createElement('label'),altLabel=document.createElement('label');
+      sourceLabel.textContent='Image URL / filename';altLabel.textContent='Alt text';
+      const sourceInput=document.createElement('input'),altInput=document.createElement('input');
+      sourceInput.type=altInput.type='text';sourceInput.dataset.jSrc=String(index);altInput.dataset.jAlt=String(index);
+      sourceInput.value=image.src;altInput.value=image.alt;
+      sourceWrap.append(sourceLabel,sourceInput);altWrap.append(altLabel,altInput);
+      const remove=document.createElement('button');remove.type='button';remove.className='btn';remove.dataset.jRemove=String(index);remove.textContent='Remove';
+      row.append(sourceWrap,altWrap,remove);
+      row.querySelector('[data-j-src]').addEventListener('input',event=>{window._portJourneyImages[index].src=event.target.value;});
+      row.querySelector('[data-j-alt]').addEventListener('input',event=>{window._portJourneyImages[index].alt=event.target.value;});
+      row.querySelector('[data-j-remove]').addEventListener('click',()=>{window._portJourneyImages.splice(index,1);renderJourneyImages();});
+      box.appendChild(row);
+    });
   }
-
+  function addJourneyImageRow(image={src:'',alt:''}){window._portJourneyImages=window._portJourneyImages||[];window._portJourneyImages.push({src:image.src||'',alt:image.alt||''});renderJourneyImages();}
+  function loadPortItem(idx) {
+    const t=document.getElementById('port-select').value;let item=currentPortList()[idx];if(!item)return;
+    if(t==='journey'){document.getElementById('p-j-title').value=item.title||'';document.getElementById('p-j-date').value=item.date||'';document.getElementById('p-j-text').value=(item.paragraphs||[]).join('\n');renderJourneyImages(item.images||[]);setPortfolioImageFields('', '');}
+    else if(t==='experience'){document.getElementById('p-e-role').value=item.role||'';document.getElementById('p-e-org').value=item.org||'';document.getElementById('p-e-date').value=item.date||'';document.getElementById('p-e-desc').value=item.desc||'';setPortfolioImageFields(item.image||'',item.imageAlt||'');}
+    else if(t==='skills'){document.getElementById('p-s-title').value=item.title||'';document.getElementById('p-s-level').value=item.level||'';document.getElementById('p-s-desc').value=item.desc||'';setPortfolioImageFields(item.image||'',item.imageAlt||'');}
+    else if(t==='credentials'){const folio=document.getElementById('p-c-folio').value;document.getElementById('p-c-title').value=item.title||'';document.getElementById('p-c-status').value=item.status||'';document.getElementById('p-c-issuer').value=item.issuer||'';document.getElementById('p-c-desc').value=item.desc||'';document.getElementById('p-c-img').value=item.certImg||'';document.getElementById('p-c-verify').value=item.verifyUrl||'';document.getElementById('p-c-skills').value=(item.skills||[]).join(', ');setPortfolioImageFields(item.certImg||'',item.certAlt||'');}
+    else if(t==='automation'){document.getElementById('p-a-title').value=item.title||'';document.getElementById('p-a-status').value=item.status||'';document.getElementById('p-a-trigger').value=item.trigger||'';document.getElementById('p-a-process').value=item.process||'';document.getElementById('p-a-output').value=item.output||'';document.getElementById('p-a-problem').value=item.problem||'';document.getElementById('p-a-impact').value=item.impact||'';document.getElementById('p-a-impact-note').value=item.impactNote||'';document.getElementById('p-a-tools').value=(item.tools||[]).join(', ');document.getElementById('p-a-demo').value=item.demoUrl||'';document.getElementById('p-a-repo').value=item.repoUrl||'';document.getElementById('p-a-screenshot-alt').value=item.screenshotAlt||'';setPortfolioImageFields(item.screenshot||'',item.screenshotAlt||'');}
+    else if(t==='focus'){document.getElementById('p-f-window').value=window.FOCUS_DATA?.window||'';document.getElementById('p-f-label').value=item.label||'';document.getElementById('p-f-value').value=item.value||'';document.getElementById('p-f-desc').value=item.desc||'';}
+    else if(t==='timeline'){document.getElementById('p-t-category').value=item.category||'';document.getElementById('p-t-title').value=item.title||'';document.getElementById('p-t-text').value=item.text||'';setPortfolioImageFields(item.image||'',item.imageAlt||'');document.getElementById('p-t-image-alt').value=item.imageAlt||'';}
+    window._portEditIdx=idx;window._isEditingPort=true;document.getElementById('btn-generate').textContent='Update & Generate';
+  }
   function deletePortItem(idx) {
-    if(!confirm("Delete this item? This will update the file on GitHub immediately.")) return;
-    window._portDeleteIdx = idx;
-    window._isDeletingPort = true;
-    publishToGitHub();
+    const item=currentPortList()[idx],title=String(item?.title||item?.role||item?.label||item?.category||'this item');
+    if(!confirm(`Delete “${title}”? The change will be published only through the shared backup-first GitHub flow.`))return;
+    window._portDeleteIdx=idx;window._isDeletingPort=true;window._isEditingPort=false;document.getElementById('output').value='null';publishToGitHub();
   }
   function generatePortfolio() {
-    const t = document.getElementById('port-select').value;
-    let out = '';
-    if(t==='journey') {
-      const paras = document.getElementById('p-j-text').value.split(/\n+/).map(s=>s.trim()).filter(Boolean);
-      const img = portfolioImageSrc(), alt = esc(document.getElementById('p-image-alt').value);
-      out = `  {\n    title: "${esc(document.getElementById('p-j-title').value)}",\n    date: "${esc(document.getElementById('p-j-date').value)}",\n    paragraphs: [${paras.map(p=>`"${esc(p)}"`).join(', ')}]${img ? `,\n    images: [{ src: "${esc(img)}", alt: "${alt}" }]` : ''}\n  }`;
-    } else if(t==='experience') {
-      const img = portfolioImageSrc();
-      out = `  {\n    role: "${esc(document.getElementById('p-e-role').value)}",\n    org: "${esc(document.getElementById('p-e-org').value)}",\n    date: "${esc(document.getElementById('p-e-date').value)}",\n    desc: "${esc(document.getElementById('p-e-desc').value)}"${img ? `,\n    image: "${esc(img)}", imageAlt: "${esc(document.getElementById('p-image-alt').value)}"` : ''}\n  }`;
-    } else if(t==='credentials') {
-      const skills = document.getElementById('p-c-skills').value.split(',').map(s=>s.trim()).filter(Boolean);
-      out = `  {\n    title: "${esc(document.getElementById('p-c-title').value)}",\n    status: "${esc(document.getElementById('p-c-status').value)}",\n    issuer: "${esc(document.getElementById('p-c-issuer').value)}",\n    desc: "${esc(document.getElementById('p-c-desc').value)}",\n`;
-      const certImage = portfolioImageSrc() || document.getElementById('p-c-img').value;
-      if(certImage) out += `    certImg: "${esc(certImage)}",\n    certAlt: "${esc(document.getElementById('p-image-alt').value || document.getElementById('p-c-title').value + ' certificate')}",\n`;
-      if(document.getElementById('p-c-verify').value) out += `    verifyUrl: "${document.getElementById('p-c-verify').value}",\n`;
-      if(skills.length) out += `    skills: [${skills.map(s=>`"${esc(s)}"`).join(', ')}]\n`;
-      out += `  }`;
-    } else if(t==='skills') {
-      const img = portfolioImageSrc();
-      out = `  {\n    title: "${esc(document.getElementById('p-s-title').value)}",\n    level: "${esc(document.getElementById('p-s-level').value)}",\n    desc: "${esc(document.getElementById('p-s-desc').value)}"${img ? `,\n    image: "${esc(img)}", imageAlt: "${esc(document.getElementById('p-image-alt').value)}"` : ''}\n  }`;
+    const t=document.getElementById('port-select').value;let item={};
+    if(t==='journey'){
+      const images=(window._portJourneyImages||[]).map(image=>({src:String(image.src||'').trim(),alt:String(image.alt||'').trim()})).filter(image=>image.src);
+      item={title:document.getElementById('p-j-title').value.trim(),date:document.getElementById('p-j-date').value.trim(),paragraphs:document.getElementById('p-j-text').value.split(/\n+/).map(s=>s.trim()).filter(Boolean)};if(images.length)item.images=images;
+    }else if(t==='experience'){
+      item={role:document.getElementById('p-e-role').value.trim(),org:document.getElementById('p-e-org').value.trim(),date:document.getElementById('p-e-date').value.trim(),desc:document.getElementById('p-e-desc').value.trim()};const image=portfolioImageSrc();if(image){item.image=image;item.imageAlt=document.getElementById('p-image-alt').value.trim();}
+    }else if(t==='credentials'){
+      item={title:document.getElementById('p-c-title').value.trim(),status:document.getElementById('p-c-status').value.trim(),issuer:document.getElementById('p-c-issuer').value.trim(),desc:document.getElementById('p-c-desc').value.trim()};const image=portfolioImageSrc()||document.getElementById('p-c-img').value.trim();if(image){item.certImg=image;item.certAlt=document.getElementById('p-image-alt').value.trim()||item.title+' certificate';}const verify=document.getElementById('p-c-verify').value.trim();if(verify)item.verifyUrl=verify;const skills=document.getElementById('p-c-skills').value.split(',').map(s=>s.trim()).filter(Boolean);if(skills.length)item.skills=skills;
+    }else if(t==='skills'){
+      item={title:document.getElementById('p-s-title').value.trim(),level:document.getElementById('p-s-level').value.trim(),desc:document.getElementById('p-s-desc').value.trim()};const image=portfolioImageSrc();if(image){item.image=image;item.imageAlt=document.getElementById('p-image-alt').value.trim();}
+    }else if(t==='automation'){
+      const old=currentPortList()[window._portEditIdx];const screenshot=window._portRemoveImage?'':(portfolioImageSrc()||old?.screenshot||'');
+      item={id:old?.id||document.getElementById('p-a-title').value.trim().toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||`automation-${Date.now()}`,title:document.getElementById('p-a-title').value.trim(),status:document.getElementById('p-a-status').value.trim(),trigger:document.getElementById('p-a-trigger').value.trim(),process:document.getElementById('p-a-process').value.trim(),output:document.getElementById('p-a-output').value.trim(),problem:document.getElementById('p-a-problem').value.trim(),impact:document.getElementById('p-a-impact').value.trim(),impactNote:document.getElementById('p-a-impact-note').value.trim(),tools:document.getElementById('p-a-tools').value.split(',').map(s=>s.trim()).filter(Boolean),demoUrl:document.getElementById('p-a-demo').value.trim(),repoUrl:document.getElementById('p-a-repo').value.trim(),screenshot,screenshotAlt:document.getElementById('p-a-screenshot-alt').value.trim()};
+    }else if(t==='focus'){
+      item={_focusWindow:document.getElementById('p-f-window').value.trim(),label:document.getElementById('p-f-label').value.trim(),value:document.getElementById('p-f-value').value.trim(),desc:document.getElementById('p-f-desc').value.trim()};
+    }else if(t==='timeline'){
+      item={category:document.getElementById('p-t-category').value.trim(),title:document.getElementById('p-t-title').value.trim(),text:document.getElementById('p-t-text').value.trim()};const image=portfolioImageSrc();if(image){item.image=image;item.imageAlt=(document.getElementById('p-t-image-alt').value||document.getElementById('p-image-alt').value).trim();}
     }
-    document.getElementById('output').value = out;
-    document.getElementById('output-wrap').style.display = 'block';
+    document.getElementById('output').value=JSON.stringify(item,null,2);document.getElementById('output-wrap').style.display='block';document.getElementById('content-preview').style.display='none';return document.getElementById('output').value;
   }
 
   function populateEditSelect(filter){
@@ -1217,7 +1266,7 @@ body { overflow-x:clip; }
     return prefix + pretty(val, 0) + ';\nwindow.' + varName + ' = ' + varName + ';';
   }
   function portSelectToVar(pt){
-    return pt==='journey' ? 'JOURNEY_DATA' : pt==='experience' ? 'EXPERIENCE_DATA' : pt==='skills' ? 'SKILLS_DATA' : `CREDENTIALS_DATA.${document.getElementById('p-c-folio').value}`;
+    if(pt==='journey')return 'JOURNEY_DATA';if(pt==='experience')return 'EXPERIENCE_DATA';if(pt==='skills')return 'SKILLS_DATA';if(pt==='automation')return 'AUTOMATION_PROJECTS';if(pt==='focus')return 'FOCUS_DATA';if(pt==='timeline')return 'JOURNEY_YEAR_DATA';return `CREDENTIALS_DATA.${document.getElementById('p-c-folio').value}`;
   }
 
   function runContentCheck(){
@@ -1233,8 +1282,9 @@ body { overflow-x:clip; }
       required.forEach(id=>{ if(!document.getElementById(id)?.value.trim()) issues.push(`${id.replace(/^s-/,'').replaceAll('-',' ')} is missing.`); });
     } else if(currentMode==='portfolio'){
       const type = document.getElementById('port-select').value;
-      const titleId = type==='journey' ? 'p-j-title' : type==='experience' ? 'p-e-role' : type==='skills' ? 'p-s-title' : 'p-c-title';
-      if(document.getElementById(titleId) && !document.getElementById(titleId).value.trim()) issues.push('Primary title is missing.');
+      const titleId = type==='journey' ? 'p-j-title' : type==='experience' ? 'p-e-role' : type==='skills' ? 'p-s-title' : type==='credentials' ? 'p-c-title' : type==='automation' ? 'p-a-title' : type==='timeline' ? 'p-t-title' : 'p-f-label';
+      const optionalFocusWindowOnly=type==='focus'&&!document.getElementById('p-f-label').value.trim();
+      if(!optionalFocusWindowOnly&&document.getElementById(titleId) && !document.getElementById(titleId).value.trim()) issues.push('Primary title is missing.');
       if(document.getElementById('p-image-src')?.value.trim() && !document.getElementById('p-image-alt')?.value.trim()) issues.push('Uploaded image alt text is missing.');
     } else if(currentMode==='voice'){
       try{validateVoiceDemos(voiceDemosDraft);}catch(error){issues.push(error.message);}
@@ -1389,7 +1439,8 @@ body { overflow-x:clip; }
       } else if(currentMode==='portfolio') {
         filename = 'portfolio-data.js';
         const pt = document.getElementById('port-select').value;
-        arrayName = pt==='journey' ? 'JOURNEY_DATA' : pt==='experience' ? 'EXPERIENCE_DATA' : pt==='skills' ? 'SKILLS_DATA' : `CREDENTIALS_DATA.${document.getElementById('p-c-folio').value}`;
+        if(pt==='automation'){filename='entries-data.js';arrayName='AUTOMATION_PROJECTS';}
+        else arrayName = pt==='journey' ? 'JOURNEY_DATA' : pt==='experience' ? 'EXPERIENCE_DATA' : pt==='skills' ? 'SKILLS_DATA' : pt==='focus' ? 'FOCUS_DATA' : pt==='timeline' ? 'JOURNEY_YEAR_DATA' : `CREDENTIALS_DATA.${document.getElementById('p-c-folio').value}`;
       } else if(window._isDeletingExisting) dayToDelete = window._deleteMode.day;
       else if(window._isEditingExisting) dayToUpdate = window._editMode.day;
 
@@ -1430,16 +1481,31 @@ body { overflow-x:clip; }
         target.push(parseGeneratedValue(code));
         window._isEditingSection = false;
       } else if(currentMode === 'portfolio') {
-        const portVar = portSelectToVar(document.getElementById('port-select').value);
-        let target;
-        if(portVar.includes('.')) { const parts = portVar.split('.'); target = window[parts[0]][parts[1]]; }
-        else target = window[portVar];
-        if(window._isDeletingPort) {
-          target.splice(window._portDeleteIdx, 1);
-        } else if(window._isEditingPort) {
-          target.splice(window._portEditIdx, 1, parseGeneratedValue(code));
-        } else {
-          target.push(parseGeneratedValue(code));
+        const pt=document.getElementById('port-select').value,portVar=portSelectToVar(pt),payload=window._isDeletingPort?{}:parseGeneratedValue(code);
+        if(pt==='automation'){
+          const target=automationProjectsForPublish;
+          if(window._isDeletingPort)target.splice(window._portDeleteIdx,1);
+          else if(window._isEditingPort){const old=target[window._portEditIdx];target.splice(window._portEditIdx,1,Object.assign({},old,payload));}
+          else target.push(payload);
+        }else if(pt==='timeline'){
+          const year=document.getElementById('p-t-year').value;let node=(window.JOURNEY_YEAR_DATA||[]).find(entry=>String(entry.year)===String(year));
+          if(!node){node={year:String(year),entries:[]};window.JOURNEY_YEAR_DATA=window.JOURNEY_YEAR_DATA||[];window.JOURNEY_YEAR_DATA.push(node);}
+          node.entries=Array.isArray(node.entries)?node.entries:[];
+          if(window._isDeletingPort)node.entries.splice(window._portDeleteIdx,1);
+          else if(window._isEditingPort)node.entries.splice(window._portEditIdx,1,Object.assign({},node.entries[window._portEditIdx],payload));
+          else node.entries.push(payload);
+        }else if(pt==='focus'){
+          window.FOCUS_DATA=window.FOCUS_DATA||{window:'',items:[]};window.FOCUS_DATA.items=Array.isArray(window.FOCUS_DATA.items)?window.FOCUS_DATA.items:[];
+          if(payload._focusWindow!==undefined)window.FOCUS_DATA.window=payload._focusWindow;
+          if(window._isDeletingPort)window.FOCUS_DATA.items.splice(window._portDeleteIdx,1);
+          else if(payload.label){delete payload._focusWindow;if(window._isEditingPort)window.FOCUS_DATA.items.splice(window._portEditIdx,1,Object.assign({},window.FOCUS_DATA.items[window._portEditIdx],payload));else window.FOCUS_DATA.items.push(payload);}
+        }else{
+          let target;
+          if(portVar.includes('.')){const parts=portVar.split('.');target=window[parts[0]][parts[1]];}
+          else target=window[portVar];
+          if(window._isDeletingPort)target.splice(window._portDeleteIdx,1);
+          else if(window._isEditingPort)target.splice(window._portEditIdx,1,payload);
+          else target.push(payload);
         }
         window._isEditingPort = false;
       } else {
@@ -1465,6 +1531,9 @@ body { overflow-x:clip; }
       } else if (filename === 'portfolio-data.js') {
         newContent = 
           serializeVar('JOURNEY_DATA', JOURNEY_DATA, '// ---------- JOURNEY ----------\nconst JOURNEY_DATA = ') + '\n\n' +
+          serializeVar('YASH_OS_DATA', YASH_OS_DATA, '// ---------- YASH OS / CURRENT STATE ----------\nconst YASH_OS_DATA = ') + '\n\n' +
+          serializeVar('CURRENTLY_DATA', CURRENTLY_DATA, '// ---------- CURRENTLY ----------\nconst CURRENTLY_DATA = ') + '\n\n' +
+          serializeVar('JOURNEY_YEAR_DATA', JOURNEY_YEAR_DATA, '// ---------- JOURNEY YEAR INDEX ----------\nconst JOURNEY_YEAR_DATA = ') + '\n\n' +
           serializeVar('EXPERIENCE_DATA', EXPERIENCE_DATA, '// ---------- EXPERIENCE ----------\nconst EXPERIENCE_DATA = ') + '\n\n' +
           serializeVar('FOCUS_DATA', FOCUS_DATA, '// ---------- CURRENT FOCUS ----------\nconst FOCUS_DATA = ') + '\n\n' +
           serializeVar('PURSUING_DATA', PURSUING_DATA, '// ---------- PURSUING ----------\nconst PURSUING_DATA = ') + '\n\n' +
@@ -1494,9 +1563,35 @@ body { overflow-x:clip; }
     } catch (err) { setCmsStatus(err.message, 'error'); alert("❌ Error: " + err.message); } finally { btn.disabled = false; btn.textContent = "🚀 Publish to GitHub"; }
   }
 
-  function saveDraft(){ if(currentMode==='voice'){saveVoiceDraft();return;} localStorage.setItem('uy_draft2', JSON.stringify({ day: document.getElementById('f-day').value, date: document.getElementById('f-date').value, journal: document.getElementById('f-journal').value, discipline: document.getElementById('f-discipline').value, tags: document.getElementById('f-tags')?.value||'', photoDay: document.getElementById('f-day').value, photo: { src: document.getElementById('f-photo-src').value, caption: document.getElementById('f-photo-cap').value } })); document.getElementById('draft-note').textContent = 'Draft saved'; }
-  function loadDraft(){ try { const d = JSON.parse(localStorage.getItem('uy_draft2')); if(d){ document.getElementById('f-day').value = d.day||''; document.getElementById('f-date').value = d.date||''; document.getElementById('f-journal').value = d.journal||''; document.getElementById('f-discipline').value = d.discipline??0; if(document.getElementById('f-tags')) document.getElementById('f-tags').value=d.tags||''; const sameDay=!!d.photo?.src && String(d.photoDay||d.day||'')===String(d.day||''); document.getElementById('f-photo-src').value = sameDay ? d.photo.src : ''; document.getElementById('f-photo-cap').value = sameDay ? (d.photo?.caption||'') : ''; uploadedPhotoFilename = sameDay ? d.photo.src : null; if(!sameDay) clearNewEntryThumbnailState('Old draft thumbnail cleared; it did not belong to this entry.'); } } catch(e){} }
-  function clearDraft(){ if(confirm("Clear this mode’s saved draft?")){ localStorage.removeItem(currentMode==='voice'?'uy_voice_draft':'uy_draft2'); location.reload(); } }
+  const PORTFOLIO_DRAFT_KEY='uy_portfolio_manager_draft';
+  function savePortfolioDraft(){
+    const values={};document.querySelectorAll('#port-wrap input:not([type=file]),#port-wrap textarea,#port-wrap select').forEach(el=>{if(el.id)values[el.id]=el.value;});
+    const draft={values,journeyImages:window._portJourneyImages||[],editIdx:window._portEditIdx,editing:!!window._isEditingPort,year:document.getElementById('p-t-year').value,at:new Date().toISOString()};
+    localStorage.setItem(PORTFOLIO_DRAFT_KEY,JSON.stringify(draft));document.getElementById('draft-note').textContent='Portfolio draft saved';setCmsStatus('Portfolio Manager draft saved locally. Your live site was not changed.','ok');
+  }
+  function loadPortfolioDraft(){
+    try{
+      const draft=JSON.parse(localStorage.getItem(PORTFOLIO_DRAFT_KEY)||'null');if(!draft)return;
+      if(draft.values?.['port-select'])document.getElementById('port-select').value=draft.values['port-select'];
+      if(draft.values?.['p-c-folio'])document.getElementById('p-c-folio').value=draft.values['p-c-folio'];
+      if(draft.values?.['p-t-year'])document.getElementById('p-t-year').value=draft.values['p-t-year'];
+      onPortTypeChange();
+      Object.entries(draft.values||{}).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&el.type!=='file')el.value=value;});
+      renderJourneyImages(draft.journeyImages||[]);setPortfolioImageFields(draft.values?.['p-image-src']||'',draft.values?.['p-image-alt']||'');
+      window._portEditIdx=Number.isInteger(draft.editIdx)?draft.editIdx:undefined;window._isEditingPort=!!draft.editing;window._isDeletingPort=false;
+      populatePortList();document.getElementById('draft-note').textContent='Portfolio draft restored';
+    }catch(error){console.warn('Portfolio draft could not be restored:',error);}
+  }
+  function saveDraft(){
+    if(currentMode==='voice'){saveVoiceDraft();return;}
+    if(currentMode==='portfolio'){savePortfolioDraft();return;}
+    localStorage.setItem('uy_draft2', JSON.stringify({ day: document.getElementById('f-day').value, date: document.getElementById('f-date').value, journal: document.getElementById('f-journal').value, discipline: document.getElementById('f-discipline').value, tags: document.getElementById('f-tags')?.value||'', photoDay: document.getElementById('f-day').value, photo: { src: document.getElementById('f-photo-src').value, caption: document.getElementById('f-photo-cap').value } })); document.getElementById('draft-note').textContent = 'Draft saved';
+  }
+  function loadDraft(){ try { const d = JSON.parse(localStorage.getItem('uy_draft2')); if(d){ document.getElementById('f-day').value = d.day||''; document.getElementById('f-date').value = d.date||''; document.getElementById('f-journal').value = d.journal||''; document.getElementById('f-discipline').value = d.discipline??0; if(document.getElementById('f-tags')) document.getElementById('f-tags').value=d.tags||''; const sameDay=!!d.photo?.src && String(d.photoDay||d.day||'')===String(d.day||''); document.getElementById('f-photo-src').value = sameDay ? d.photo.src : ''; document.getElementById('f-photo-cap').value = sameDay ? (d.photo?.caption||'') : ''; uploadedPhotoFilename = sameDay ? d.photo.src : null; if(!sameDay) clearNewEntryThumbnailState('Old draft thumbnail cleared; it did not belong to this entry.'); } } catch(e){} loadPortfolioDraft(); }
+  function clearDraft(){
+    if(!confirm("Clear this mode’s saved draft?"))return;
+    const key=currentMode==='voice'?'uy_voice_draft':currentMode==='portfolio'?PORTFOLIO_DRAFT_KEY:'uy_draft2';localStorage.removeItem(key);location.reload();
+  }
 </script>
 </body>
 </html>

@@ -232,31 +232,58 @@ const voiceDemos = [
 window.voiceDemos = voiceDemos;
 
 // ---------- AUTOMATION PROJECTS ----------
-// Current learning-in-public builds; status stays explicit so experiments are not presented as shipped client work.
+// Client-facing starter blueprints. Status and impact notes make clear these are illustrative, not deployed client results.
 const AUTOMATION_PROJECTS = [
   {
-    id: "n8n-workflows",
-    title: "n8n Workflow Builds",
-    category: "Workflows",
-    status: "Building",
-    description: "Developing practical n8n workflows around useful, repeatable tasks alongside commerce and finance studies.",
-    tools: ["n8n", "Automation"]
+    id: "shopify-order-alerts",
+    title: "Shopify-to-Sheets & Instant WhatsApp/Telegram Order Alert Engine",
+    category: "Order Operations",
+    status: "Starter blueprint · available to scope",
+    trigger: "A new Shopify order fires a webhook.",
+    process: "n8n validates the order, normalizes customer and line-item data, and checks for duplicate events.",
+    output: "The order is appended to Google Sheets and a concise WhatsApp or Telegram operations alert is sent.",
+    problem: "Manual order checks and copy-paste updates delay fulfilment and make campaign peaks harder to manage.",
+    impact: "Potentially 2–4 admin hours reclaimed per week.",
+    impactNote: "Illustrative estimate for a small store; validate against order volume and exception rates. Not a deployed client result.",
+    tools: ["Shopify", "n8n", "Webhooks", "Google Sheets", "WhatsApp", "Telegram"],
+    demoUrl: "",
+    repoUrl: "",
+    screenshot: "",
+    screenshotAlt: ""
   },
   {
-    id: "webhook-experiments",
-    title: "Webhook Experiments",
-    category: "Webhooks",
-    status: "Exploring",
-    description: "Exploring webhook triggers and event-based hand-offs as part of the n8n automation track.",
-    tools: ["Webhooks", "n8n"]
+    id: "ai-lead-qualification",
+    title: "AI Lead Qualification & CRM Auto-Sync Agent",
+    category: "Lead Management",
+    status: "Starter blueprint · available to scope",
+    trigger: "A new enquiry arrives from a website form or lead webhook.",
+    process: "n8n enriches the submission, applies Gemini-based qualification criteria, and routes unclear cases for human review.",
+    output: "A structured CRM record and Google Sheets audit row are created, with a prioritized follow-up queue.",
+    problem: "Teams lose time sorting incomplete enquiries and leads can sit too long before the right person follows up.",
+    impact: "Potentially 3–6 hours of triage reclaimed per week.",
+    impactNote: "Illustrative estimate only; actual impact depends on lead volume, CRM and qualification rules. Not a deployed client result.",
+    tools: ["n8n", "Webhooks", "Gemini API", "CRM", "Google Sheets", "WhatsApp"],
+    demoUrl: "",
+    repoUrl: "",
+    screenshot: "",
+    screenshotAlt: ""
   },
   {
-    id: "ai-agent-experiments",
-    title: "AI Agent Experiments",
-    category: "AI Agents",
-    status: "Building",
-    description: "Learning through focused AI-agent experiments that extend practical automation work.",
-    tools: ["AI Agents", "n8n"]
+    id: "client-onboarding-reporting",
+    title: "Automated Client Onboarding & Reporting Pipeline",
+    category: "Client Operations",
+    status: "Starter blueprint · available to scope",
+    trigger: "A signed-off client intake form or onboarding webhook is received.",
+    process: "n8n checks required fields, creates a client workspace and reporting sheet, then prepares a first-week checklist.",
+    output: "The client receives a welcome message and the team gets a linked, ready-to-use onboarding record.",
+    problem: "Repeated setup tasks create avoidable admin work and inconsistent hand-offs between sales and delivery.",
+    impact: "Potentially 20–40 minutes of setup reclaimed per onboarding.",
+    impactNote: "Illustrative estimate; confirm with the team's actual onboarding steps before implementation. Not a deployed client result.",
+    tools: ["n8n", "Webhooks", "Google Sheets", "WhatsApp", "Gemini API"],
+    demoUrl: "",
+    repoUrl: "",
+    screenshot: "",
+    screenshotAlt: ""
   }
 ];
 window.AUTOMATION_PROJECTS = AUTOMATION_PROJECTS;
