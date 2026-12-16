@@ -156,10 +156,10 @@
     setStatus('Audio sample is not available yet. The player is ready once its MP3 is added to the listed path.');
   });
 
-  const form = document.getElementById('voice-inquiry-form');
-  const formStatus = document.getElementById('voice-inquiry-status');
-  const fallbackLink = document.getElementById('voice-inquiry-fallback');
-  form?.addEventListener('submit', event => {
+  document.querySelectorAll('.js-voice-inquiry').forEach(form => {
+    const formStatus = form.querySelector('.voice-inquiry-status');
+    const fallbackLink = form.querySelector('.voice-inquiry-fallback');
+    form.addEventListener('submit', event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const values = new FormData(form);
@@ -175,5 +175,6 @@
     if (fallbackLink) { fallbackLink.href = destination; fallbackLink.hidden = false; }
     const opened = window.open(destination, '_blank', 'noopener,noreferrer');
     if (formStatus) formStatus.textContent = opened ? 'WhatsApp opened with your inquiry ready. Review it and press Send to deliver.' : 'Your inquiry is ready. If WhatsApp did not open, use the link below to continue.';
+    });
   });
 })();

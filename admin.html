@@ -1295,6 +1295,14 @@ body { overflow-x:clip; }
       return value;
     }catch(error){throw new Error('Could not read voice demos from the latest GitHub entries file: '+error.message);}
   }
+  function parseAutomationProjectsSource(raw){
+    try{
+      const scope={};
+      const value=Function('window',String(raw)+'\nreturn window.AUTOMATION_PROJECTS || [];')(scope);
+      if(!Array.isArray(value))throw new Error('AUTOMATION_PROJECTS is not an array');
+      return value;
+    }catch(error){throw new Error('Could not preserve automation projects from the latest GitHub entries file: '+error.message);}
+  }
   async function githubJson(token, path, options={}){
     const res=await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${path}`,{headers:{'Authorization':`token ${token}`,'Accept':'application/vnd.github+json'},...options});
     const data=await res.json().catch(()=>({}));
@@ -1392,6 +1400,7 @@ body { overflow-x:clip; }
       const content = decodeURIComponent(escape(atob(fileData.content.replace(/\s/g,''))));
       const entriesForPublish = filename === 'entries-data.js' ? parseEntriesSource(content) : null;
       let voiceDemosForPublish = filename === 'entries-data.js' ? parseVoiceDemosSource(content) : null;
+      let automationProjectsForPublish = filename === 'entries-data.js' ? parseAutomationProjectsSource(content) : null;
       const isNewEntryPublish = filename === 'entries-data.js' && currentMode === 'entry' && !window._isEditingExisting && !window._isDeletingExisting;
       const isVoicePublish = filename === 'entries-data.js' && currentMode === 'voice';
       setCmsStatus(`Creating a protected backup of ${filename} before publishing…`); 
@@ -1444,9 +1453,10 @@ body { overflow-x:clip; }
       // --- FULL RE-SERIALIZATION: Ensure the whole file is reconstructed with all variables ---
       if (filename === 'entries-data.js') {
         newContent = serializeVar('UNFILTERED_ENTRIES', entriesForPublish, 'const UNFILTERED_ENTRIES = ') + '\n\n' +
-          serializeVar('voiceDemos', voiceDemosForPublish, '// ---------- VOICE STUDIO DEMOS ----------\nconst voiceDemos = ');
+          serializeVar('voiceDemos', voiceDemosForPublish, '// ---------- VOICE STUDIO DEMOS ----------\nconst voiceDemos = ') + '\n\n' +
+          serializeVar('AUTOMATION_PROJECTS', automationProjectsForPublish, '// ---------- AUTOMATION PROJECTS ----------\nconst AUTOMATION_PROJECTS = ');
       } else if (filename === 'sections-data.js') {
-        newContent = 
+        newContent =
           serializeVar('THINGS_TRIED', THINGS_TRIED, '// ---------- THINGS I TRIED ----------\nconst THINGS_TRIED = ') + '\n\n' +
           serializeVar('THINGS_LEARNED', THINGS_LEARNED, '// ---------- THINGS I LEARNED ----------\nconst THINGS_LEARNED = ') + '\n\n' +
           serializeVar('THINGS_BUILT', THINGS_BUILT, '// ---------- THINGS I BUILT ----------\nconst THINGS_BUILT = ') + '\n\n' +

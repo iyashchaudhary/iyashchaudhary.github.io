@@ -112,7 +112,7 @@ window.JOURNEY_YEAR_DATA = JOURNEY_YEAR_DATA;
 const EXPERIENCE_DATA = [
   {
     group: "voice",
-    role: "Voice Over & Dubbing Artist",
+    role: "Voice Over & Dubbing",
     org: "Voice Studio · Independent practice",
     date: "Building · 2026",
     desc: "Developing a voice portfolio across commercial, storytelling, documentary and character-dubbing formats."
@@ -123,6 +123,13 @@ const EXPERIENCE_DATA = [
     org: "Independent projects · Current build",
     date: "Building · 2026",
     desc: "Building practical n8n workflows and AI-agent experiments alongside B.Com (Hons.) finance studies."
+  },
+  {
+    group: "campus",
+    role: "Campus Societies",
+    org: "Connecting Dreams Foundation SVC · ASCEND (E-Cell) · TEDxSVC",
+    date: "2025 – 2026",
+    desc: "Contributed to campus communities at Sri Venkateswara College while studying at the University of Delhi."
   }
 ];
 window.EXPERIENCE_DATA = EXPERIENCE_DATA;
@@ -132,6 +139,11 @@ const FOCUS_DATA = {
   window: "2026 – 2027",
   items: [
     {
+      label: "CGPA",
+      value: "In progress",
+      desc: "Focused on building a strong academic record in B.Com (Hons.) at ARSD."
+    },
+    {
       label: "Voice Studio",
       value: "Building",
       desc: "Developing a demo portfolio for commercial, storytelling, documentary and character-dubbing formats."
@@ -140,11 +152,6 @@ const FOCUS_DATA = {
       label: "AI Automation",
       value: "Building",
       desc: "Learning hands-on n8n workflows and AI agents through practical projects."
-    },
-    {
-      label: "Finance Studies",
-      value: "B.Com (Hons.)",
-      desc: "Building a strong academic base in accounting, valuation and financial analysis."
     }
   ]
 };

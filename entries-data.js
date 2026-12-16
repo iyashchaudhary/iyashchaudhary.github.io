@@ -230,3 +230,33 @@ const voiceDemos = [
   { id: "documentary-demo", title: "Documentary & Tech", category: "Documentary & Tech", language: "English, Hindi", description: "Grounded narration for explainers, documentary and technology topics.", audioUrl: "/audio/documentary-demo.mp3", isFeatured: false, order: 4 }
 ];
 window.voiceDemos = voiceDemos;
+
+// ---------- AUTOMATION PROJECTS ----------
+// Current learning-in-public builds; status stays explicit so experiments are not presented as shipped client work.
+const AUTOMATION_PROJECTS = [
+  {
+    id: "n8n-workflows",
+    title: "n8n Workflow Builds",
+    category: "Workflows",
+    status: "Building",
+    description: "Developing practical n8n workflows around useful, repeatable tasks alongside commerce and finance studies.",
+    tools: ["n8n", "Automation"]
+  },
+  {
+    id: "webhook-experiments",
+    title: "Webhook Experiments",
+    category: "Webhooks",
+    status: "Exploring",
+    description: "Exploring webhook triggers and event-based hand-offs as part of the n8n automation track.",
+    tools: ["Webhooks", "n8n"]
+  },
+  {
+    id: "ai-agent-experiments",
+    title: "AI Agent Experiments",
+    category: "AI Agents",
+    status: "Building",
+    description: "Learning through focused AI-agent experiments that extend practical automation work.",
+    tools: ["AI Agents", "n8n"]
+  }
+];
+window.AUTOMATION_PROJECTS = AUTOMATION_PROJECTS;
