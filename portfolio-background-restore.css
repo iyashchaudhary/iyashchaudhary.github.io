@@ -1,0 +1,44 @@
+/* Public-page background restoration; keep Voice Studio component styling untouched. */
+html[data-theme] body #sen-stage .sen-stage-scrim{
+  background:transparent!important;background-image:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+#sen-stage .sen-stage-closeup{
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 43%,rgba(160,124,98,.08),transparent 68%),
+    linear-gradient(145deg,rgba(8,14,11,.06),rgba(12,17,15,.10))!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html[data-theme] body #main-content #hello .hero-glass{
+  border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important;
+}
+html[data-theme] body #main-content #hello .hero-glass::before,
+html[data-theme] body #main-content #hello .hero-glass::after{
+  content:none!important;display:none!important;opacity:0!important;background:none!important;box-shadow:none!important;
+}
+
+/* Keep the scrolling portrait layer sharp; preserve the protected Voice Studio section. */
+html[data-theme] body #main-content .section.bento-card[id]:not(#voice-studio){
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+/* Frosting lives only on individual reading cards, never on an entire public section. */
+html[data-theme] body #main-content #hello .stats-row .stat-card,
+html[data-theme] body #main-content .section.bento-card[id]:not(#voice-studio) :is(
+  .yash-os-shell,.yash-os-item,.currently-item,.journey-year-card,.journey-year-panel,.journey-story,.tl-body,
+  .exp-collection,.folio,.accordion-body,.skill-card,.pursuing-card,.glass-card,.focus-item,.card,
+  .timeline-node,.exp-node,.learning-strip
+){
+  backdrop-filter:blur(12px) saturate(112%)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(112%)!important;
+}
+
+/* Soft heading and copyright contrast without restoring a page-wide glaze. */
+html[data-theme] body #main-content .section.bento-card[id]:not(#voice-studio) .sec-head h2{
+  text-shadow:0 1px 8px rgba(0,0,0,.32)!important;
+}
+html[data-theme] body footer .mono{text-shadow:0 1px 7px rgba(0,0,0,.22)!important;}
+
+/* Tuck the samurai-cat a few pixels toward the viewport edge at the two tight spots. */
+html[data-active-chapter="yash-os"] #ai-guide{transform:translateX(-14px)!important;}
+html[data-active-chapter="skills"] #ai-guide{transform:translateX(14px)!important;}
