@@ -220,3 +220,13 @@ const UNFILTERED_ENTRIES = [
   }
 ];
 window.UNFILTERED_ENTRIES = UNFILTERED_ENTRIES;
+
+// ---------- VOICE STUDIO DEMOS ----------
+// Add the MP3 files at these paths to enable playback; the player handles missing files gracefully.
+const voiceDemos = [
+  { id: "master-reel", title: "Master Voice Reel", category: "Character Dubbing", language: "Hindi, English, Hinglish", description: "A concise showcase of voice range, tone and performance across formats.", audioUrl: "/audio/master-reel.mp3", isFeatured: true, order: 1 },
+  { id: "commercial-demo", title: "Commercial & Ads", category: "Commercial & Ads", language: "Hindi, English", description: "Clear, confident reads for brand spots, promos and product storytelling.", audioUrl: "/audio/commercial-demo.mp3", isFeatured: false, order: 2 },
+  { id: "storytelling-demo", title: "Storytelling & Audiobooks", category: "Storytelling & Audiobooks", language: "Hindi, Hinglish", description: "Warm, paced narration for stories, audiobooks and character-led scenes.", audioUrl: "/audio/storytelling-demo.mp3", isFeatured: false, order: 3 },
+  { id: "documentary-demo", title: "Documentary & Tech", category: "Documentary & Tech", language: "English, Hindi", description: "Grounded narration for explainers, documentary and technology topics.", audioUrl: "/audio/documentary-demo.mp3", isFeatured: false, order: 4 }
+];
+window.voiceDemos = voiceDemos;

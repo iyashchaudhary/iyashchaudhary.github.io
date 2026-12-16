@@ -75,10 +75,10 @@ const YASH_OS_DATA = {
   status: "Currently building",
   items: [
     { label: "Education", value: "B.Com (Hons.)", state: "active" },
-    { label: "Current Focus", value: "Finance × Consulting", state: "active" },
+    { label: "Current Focus", value: "Voice Over × Finance", state: "active" },
     { label: "Exploring", value: "AI & Automation", state: "exploring" },
-    { label: "Building", value: "Personal projects / future projects", state: "building" },
-    { label: "Current Goal", value: "Build consistently and ship useful work", state: "editable" }
+    { label: "Building", value: "Voice Studio / n8n Workflows", state: "building" },
+    { label: "Current Goal", value: "Build a strong voice portfolio and practical automation work", state: "editable" }
   ]
 };
 window.YASH_OS_DATA = YASH_OS_DATA;
@@ -87,9 +87,9 @@ window.YASH_OS_DATA = YASH_OS_DATA;
 // Keep this small snapshot current as life changes.
 const CURRENTLY_DATA = [
   { label: "Studying", value: "B.Com (Hons.)" },
-  { label: "Exploring", value: "Finance & Consulting" },
-  { label: "Building", value: "AI / Automation / Personal Projects" },
-  { label: "Learning", value: "n8n, AI workflows and practical finance" }
+  { label: "Exploring", value: "Finance & Valuation" },
+  { label: "Building", value: "Voice demos & AI workflows" },
+  { label: "Learning", value: "n8n, AI agents and practical finance" }
 ];
 window.CURRENTLY_DATA = CURRENTLY_DATA;
 
@@ -98,12 +98,12 @@ window.CURRENTLY_DATA = CURRENTLY_DATA;
 const JOURNEY_YEAR_DATA = [
   { year: "2025", entries: [
     { category: "Education", title: "B.A. Economics", text: "Started B.A. Economics at Sri Venkateswara College after CUET 2025." },
-    { category: "Societies", title: "Design & content work", text: "Worked with Connecting Dreams Foundation SVC, ASCEND (E-Cell) and TEDxSVC." }
+    { category: "Societies", title: "Campus community work", text: "Contributed to student communities at Connecting Dreams Foundation SVC, ASCEND (E-Cell) and TEDxSVC." }
   ] },
   { year: "2026", entries: [
     { category: "Milestone", title: "Retook CUET by choice", text: "Went back into CUET preparation while continuing the academic year." },
     { category: "Education", title: "B.Com (Hons.) at ARSD", text: "Secured the B.Com (Hons.) seat at Atma Ram Sanatan Dharma College, DU." },
-    { category: "Current chapter", title: "A new journey begins", text: "Started a new college chapter and began building around commerce, finance, creative work and automation." }
+    { category: "Current chapter", title: "A new journey begins", text: "Started a new college chapter and began building around commerce, finance, voice work and automation." }
   ] }
 ];
 window.JOURNEY_YEAR_DATA = JOURNEY_YEAR_DATA;
@@ -111,28 +111,18 @@ window.JOURNEY_YEAR_DATA = JOURNEY_YEAR_DATA;
 // ---------- EXPERIENCE ----------
 const EXPERIENCE_DATA = [
   {
-    role: "Design & Content Team Member",
-    org: "Connecting Dreams Foundation SVC · Sri Venkateswara College",
-    date: "Sep 2025 – Jul 2026 · 11 mos",
-    desc: "Created posters and reels for the society's annual event."
+    group: "voice",
+    role: "Voice Over & Dubbing Artist",
+    org: "Voice Studio · Independent practice",
+    date: "Building · 2026",
+    desc: "Developing a voice portfolio across commercial, storytelling, documentary and character-dubbing formats."
   },
   {
-    role: "Design & Content Team Member",
-    org: "ASCEND (E-Cell) · Sri Venkateswara College",
-    date: "Sep 2025 – Jul 2026 · 11 mos",
-    desc: "Designed social media creatives and edited videos for the society's Instagram and events."
-  },
-  {
-    role: "Design & Content Team Member",
-    org: "TEDxSVC · Sri Venkateswara College",
-    date: "Sep 2025 – Feb 2026 · 6 mos",
-    desc: "Design and content support for an independently organized TEDx event."
-  },
-  {
-    role: "Freelance Video Editor",
-    org: "Self-Employed",
-    date: "Jul 2025 – Feb 2026 · 8 mos",
-    desc: "Edited 50+ videos generating 2M+ combined views across Instagram and YouTube."
+    group: "automation",
+    role: "AI Automation & Finance",
+    org: "Independent projects · Current build",
+    date: "Building · 2026",
+    desc: "Building practical n8n workflows and AI-agent experiments alongside B.Com (Hons.) finance studies."
   }
 ];
 window.EXPERIENCE_DATA = EXPERIENCE_DATA;
@@ -142,19 +132,19 @@ const FOCUS_DATA = {
   window: "2026 – 2027",
   items: [
     {
-      label: "CGPA",
-      value: "Target High",
-      desc: "Full focus on a strong first-year academic record."
-    },
-    {
-      label: "Client Work",
-      value: "Ongoing",
-      desc: "Video editing and design work continuing alongside the degree."
+      label: "Voice Studio",
+      value: "Building",
+      desc: "Developing a demo portfolio for commercial, storytelling, documentary and character-dubbing formats."
     },
     {
       label: "AI Automation",
       value: "Building",
-      desc: "Learning Hands-on n8n and AI-agent skill-building, one project at a time."
+      desc: "Learning hands-on n8n workflows and AI agents through practical projects."
+    },
+    {
+      label: "Finance Studies",
+      value: "B.Com (Hons.)",
+      desc: "Building a strong academic base in accounting, valuation and financial analysis."
     }
   ]
 };
@@ -166,6 +156,8 @@ window.PURSUING_DATA = PURSUING_DATA;
 
 // ---------- CREDENTIALS ----------
 const CREDENTIALS_DATA = {
+  voice: [],
+  tech: [],
   finance: [
     {
       title: "Goldman Sachs — Operations Job Simulation",
@@ -185,52 +177,31 @@ const CREDENTIALS_DATA = {
       verifyUrl: "https://www.theforage.com/completion-certificates/MBA4MnZTNFEoJZGnk/wNge9cjzNTXD2acrv_MBA4MnZTNFEoJZGnk_6a775096beeabacfe3675dcc_1786215893595_completion_certificate.pdf"
     }
   ],
-  tech: [],
-  strategy: [],
-  marketing: [
-    {
-      title: "Video Editor & Banner Designer",
-      status: "Ongoing",
-      issuer: "Client — Some Clothing Brand",
-      desc: "Handled visual identity for a clothing brand — promotional video edits and digital banners used across their Instagram to drive engagement."
-    },
-    {
-      title: "Video Editing — AI-Assisted Workflow",
-      status: "Ongoing Skill",
-      issuer: "Self-Directed",
-      desc: "Cinematic storytelling and short-form editing using CapCut, and AI-assisted tools."
-    },
-    {
-      title: "Digital Poster & Graphic Design",
-      status: "Ongoing Skill",
-      issuer: "Self-Directed",
-      desc: "Brand-consistent poster and banner design for social media, built alongside real client delivery work."
-    }
-  ]
+  strategy: []
 };
 window.CREDENTIALS_DATA = CREDENTIALS_DATA;
 
 // ---------- SKILLS ----------
 const SKILLS_DATA = [
   {
-    title: "Finance",
-    level: "Finance Fundamentals",
-    desc: "Core accounting and financial reporting fundamentals, built through coursework and practical projects."
-  },
-  {
-    title: "Excel",
-    level: "Advanced",
-    desc: "Advanced formulas, financial modeling structures, and data analysis for both coursework and client projects."
+    title: "Voice Over & Dubbing",
+    level: "Primary",
+    desc: "Deep-voice performance for Hindi, English and Hinglish narration, commercials, audiobooks, documentary and character-dubbing formats."
   },
   {
     title: "AI & Automation",
-    level: "Building",
-    desc: "Learning Hands-on with n8n, AI agents, and workflow automation for real business use cases."
+    level: "n8n workflows & AI agents",
+    desc: "Building practical n8n workflows and AI-agent solutions for useful, repeatable tasks."
   },
   {
-    title: "Video Editing",
-    level: "1.5 Years Experience",
-    desc: "CapCut PC, and AI-assisted tools — cinematic storytelling and short-form content."
+    title: "Finance & Valuation",
+    level: "B.Com (Hons.)",
+    desc: "Developing a foundation in accounting, financial analysis, valuation and business fundamentals."
+  },
+  {
+    title: "Excel & Data Analysis",
+    level: "Excel & analysis",
+    desc: "Using spreadsheets, formulas and structured analysis to organise information and support decisions."
   }
 ];
 window.SKILLS_DATA = SKILLS_DATA;

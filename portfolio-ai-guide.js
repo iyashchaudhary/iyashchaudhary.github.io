@@ -23,6 +23,10 @@
       en: { message: "A quick look at what Yash is exploring and working on right now.", question: 'What is Yash working on right now?' },
       hi: { message: 'यहाँ देखें कि Yash अभी किन चीज़ों पर काम और सीख रहे हैं।', question: 'Yash अभी किस पर काम कर रहे हैं?' }
     },
+    'voice-studio': {
+      en: { message: "Welcome to the Voice Studio. The featured reel and demo cards share one player; missing audio files will be identified here.", question: 'Show me the voice demos.' },
+      hi: { message: 'वॉइस स्टूडियो में आपका स्वागत है। फ़ीचर्ड रील और डेमो कार्ड एक ही प्लेयर इस्तेमाल करते हैं; उपलब्ध न होने वाली ऑडियो फ़ाइल की जानकारी यहीं मिलेगी।', question: 'वॉइस डेमो दिखाइए।' }
+    },
     journey: {
       en: { message: "This is Yash's journey timeline. Open a year to read the full story.", question: "Give me a quick tour of Yash's journey." },
       hi: { message: 'यह Yash की यात्रा है—पूरी कहानी पढ़ने के लिए कोई वर्ष खोलें।', question: 'Yash की यात्रा के बारे में बताइए।' }
@@ -50,6 +54,9 @@
   };
 
   let activeId = '';
+  const dismissedKey = 'portfolioGuideTipDismissed:v1';
+  let guideTipDismissed = false;
+  try { guideTipDismissed = window.localStorage.getItem(dismissedKey) === '1'; } catch (_) {}
   let sectionTimer = 0;
   let hideTimer = 0;
   let lastSpokenId = '';
@@ -61,6 +68,11 @@
     bubble.setAttribute('aria-hidden', 'true');
     window.clearTimeout(hideTimer);
     hideTimer = window.setTimeout(() => { bubble.hidden = true; }, 200);
+  }
+  function dismissGuideTip() {
+    guideTipDismissed = true;
+    try { window.localStorage.setItem(dismissedKey, '1'); } catch (_) {}
+    hideBubble();
   }
   window.hidePortfolioGuideBubble = hideBubble;
 
@@ -94,7 +106,7 @@
     if (dismiss) dismiss.setAttribute('aria-label', isHindi() ? 'टिप बंद करें' : 'Dismiss guide tip');
     copy.textContent = localized.message;
 
-    if (!announce || window.scrollY < 80 || document.hidden || window.isYashAssistantOpen?.()) return;
+    if (!announce || guideTipDismissed || window.scrollY < 80 || document.hidden || window.isYashAssistantOpen?.()) return;
     bubble.hidden = false;
     bubble.setAttribute('aria-hidden', 'false');
     window.requestAnimationFrame(() => bubble.classList.add('ai-guide-visible'));
@@ -119,7 +131,7 @@
     hideBubble();
     window.openYashAssistant?.(question);
   });
-  dismiss?.addEventListener('click', hideBubble);
+  dismiss?.addEventListener('click', dismissGuideTip);
   root.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') hideBubble();
   });
