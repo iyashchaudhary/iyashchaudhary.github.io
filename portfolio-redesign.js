@@ -290,7 +290,8 @@
     const viewport = Math.max(1, window.innerHeight || 1);
     const isMobile = touchLayout.matches;
     document.body.classList.toggle('portfolio-scrolled', y > viewport * 0.55);
-    const detailMode = y > cachedHeroHeight * 0.78;
+    const route = document.body.dataset.portfolioRoute;
+    const detailMode = y > cachedHeroHeight * 0.78 || route === 'voice' || route === 'automation';
     document.body.classList.toggle('portfolio-detail-mode', detailMode);
     if (detailMode) { if (idleRaf) stopIdleMotion(); }
     else if (!idleRaf && !reduceMotion.matches) startIdleMotion();

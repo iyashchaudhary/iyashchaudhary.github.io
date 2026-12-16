@@ -40,7 +40,8 @@
 
   function setStatus(message) { status.textContent = message; }
   function renderCards() {
-    const cards = demos.filter(demo => !demo.isFeatured);
+    // The featured Master Reel is also the CMS-managed Character Dubbing sample.
+    const cards = demos.filter(demo => !demo.isFeatured || /character/i.test(demo.category || ''));
     if (!cards.length) {
       grid.innerHTML = '<p class="voice-player-status">Voice demos will appear here when available.</p>';
       return;

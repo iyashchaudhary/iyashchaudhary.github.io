@@ -1,0 +1,113 @@
+/* Premium Skills cards: two dark studio cards with readable glass surfaces, plus two pastel finance/data cards. */
+#main-content #skills-container{align-items:stretch}
+#main-content #skills .skill-card.skill-flip-card{
+  display:flex!important;flex-direction:column!important;min-width:0;min-height:384px!important;padding:0!important;overflow:hidden!important;
+  border-radius:25px!important;isolation:isolate;transform-style:preserve-3d;
+  transition:transform .34s cubic-bezier(.2,.8,.2,1),box-shadow .34s ease,border-color .25s ease!important;
+}
+#main-content #skills .skill-flip-toggle{flex:1 1 auto;min-height:326px!important}
+#main-content #skills .skill-flip-inner{min-height:326px!important}
+#main-content #skills .skill-flip-face{
+  min-height:326px!important;padding:22px 20px 18px!important;gap:10px!important;
+  justify-content:space-between!important;overflow:hidden;
+}
+#main-content #skills .skill-front-top{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;min-height:28px}
+#main-content #skills .skill-front-top .skill-flip-index{flex:none}
+#main-content #skills .skill-card-kicker{min-width:0;text-align:right;color:#566681;font:700 .58rem/1.25 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase}
+#main-content #skills .skill-card-visual{
+  position:relative;display:grid;place-items:center;flex:none;width:116px;height:106px;margin:0 auto -2px;isolation:isolate;
+}
+#main-content #skills .skill-card-visual::before{content:"";position:absolute;inset:14%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(129,184,255,.24),transparent 70%);filter:blur(8px)}
+#main-content #skills .skill-card-visual img{display:block;width:120px;height:120px;max-width:none;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(7,22,48,.28))}
+#main-content #skills .skill-card-visual svg{display:block;width:92px;height:92px;filter:drop-shadow(0 8px 10px rgba(33,67,112,.12))}
+#main-content #skills .skill-card-visual--voice::before{background:radial-gradient(circle,rgba(74,242,184,.36),transparent 70%)}
+#main-content #skills .skill-card-visual--automation::before{background:radial-gradient(circle,rgba(130,112,255,.5),transparent 70%)}
+#main-content #skills .skill-flip-front h3{
+  width:100%;margin:0!important;color:#233855!important;-webkit-text-fill-color:#233855!important;
+  font:700 clamp(1.28rem,1.8vw,1.62rem)/1.14 Fraunces,Georgia,serif!important;letter-spacing:-.028em;text-wrap:balance;
+}
+#main-content #skills .skill-card-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;margin-top:1px}
+#main-content #skills .skill-card-tags span{
+  display:inline-flex;align-items:center;min-height:25px;padding:5px 8px;border:1px solid rgba(76,100,141,.17);border-radius:999px;
+  background:rgba(255,255,255,.56);color:#3d506d!important;-webkit-text-fill-color:#3d506d!important;
+  font:650 .56rem/1.15 'IBM Plex Mono',monospace;white-space:nowrap;
+}
+#main-content #skills .skill-flip-cue{display:flex;align-items:center;gap:7px;width:100%;margin:2px 0 0;color:#5c6e89!important;-webkit-text-fill-color:#5c6e89!important;font:700 .56rem/1.3 'IBM Plex Mono',monospace;letter-spacing:.035em;text-transform:uppercase}
+#main-content #skills .skill-flip-cue::after{content:'↻';font:700 .95rem/1 Inter,sans-serif}
+#main-content #skills .skill-flip-back{justify-content:center!important;gap:14px!important}
+#main-content #skills .skill-flip-back-title{color:#385781!important;-webkit-text-fill-color:#385781!important;font:700 .65rem/1.3 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase}
+#main-content #skills .skill-flip-back .skill-level{margin:0!important}
+#main-content #skills .skill-flip-back .skill-desc{line-height:1.55!important}
+#main-content #skills .skill-explore-link{
+  align-self:center;margin:0 auto 16px!important;padding:11px 15px!important;min-height:40px;border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:999px!important;box-shadow:0 12px 28px rgba(5,14,27,.25),inset 0 1px 0 rgba(255,255,255,.52)!important;
+  font:800 .66rem/1 'Inter',sans-serif!important;text-decoration:none!important;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+#main-content #skills .skill-card[data-flipped="true"] .skill-explore-link{opacity:0;visibility:hidden;pointer-events:none}
+#main-content #skills .skill-explore-link:hover,#main-content #skills .skill-explore-link:focus-visible{transform:translateY(-2px);filter:saturate(1.08);outline:2px solid rgba(255,255,255,.75)!important;outline-offset:3px}
+
+/* Voice Studio: saturated emerald glass with off-white type and a bright mint, dark-ink CTA. */
+html[data-theme] body #main-content #skills .skill-card.skill-flip-card.skill-card--voice{
+  --skill-light:#caffea;--skill-body:#e7fff3;
+  border:1px solid rgba(122,255,203,.42)!important;
+  background:radial-gradient(ellipse at 85% 0%,rgba(24,143,99,.46),transparent 45%),linear-gradient(145deg,#0b2825 0%,#071713 65%,#06110f 100%)!important;
+  box-shadow:0 24px 52px -30px rgba(6,74,52,.86),inset 0 1px 0 rgba(218,255,240,.2),inset 0 0 0 1px rgba(111,240,190,.09)!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-face{background:linear-gradient(150deg,rgba(11,40,36,.97),rgba(5,20,17,.98))!important}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-front-top .skill-flip-index{border-color:rgba(173,255,221,.35)!important;background:rgba(196,255,224,.11)!important;color:#d5ffeb!important;-webkit-text-fill-color:#d5ffeb!important}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-card-kicker{color:#9dffd0!important;-webkit-text-fill-color:#9dffd0!important;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-front h3,html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-back-title{color:#f0fff7!important;-webkit-text-fill-color:#f0fff7!important;text-shadow:0 2px 16px rgba(0,0,0,.25)}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-card-tags span{border-color:rgba(175,255,220,.3)!important;background:rgba(183,255,221,.12)!important;color:#dcffed!important;-webkit-text-fill-color:#dcffed!important;text-shadow:0 1px 6px rgba(0,0,0,.28);font-size:.57rem}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-cue{color:#a7f6d0!important;-webkit-text-fill-color:#a7f6d0!important}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-back{background:linear-gradient(150deg,#0c332b,#071814)!important}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-back .skill-level{background:rgba(143,255,202,.16)!important;border-color:rgba(143,255,202,.28)!important;color:#d9ffeb!important;-webkit-text-fill-color:#d9ffeb!important}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-back .skill-desc{color:#c7e7d7!important;-webkit-text-fill-color:#c7e7d7!important}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-explore-link{background:linear-gradient(135deg,#a8ffcf,#70efad)!important;color:#092b1e!important;-webkit-text-fill-color:#092b1e!important}
+
+/* Automation Lab: deep indigo/obsidian surface with a luminous violet processor and mint CTA. */
+html[data-theme] body #main-content #skills .skill-card.skill-flip-card.skill-card--automation{
+  --skill-light:#dcd9ff;--skill-body:#eeedff;
+  border:1px solid rgba(167,158,255,.48)!important;
+  background:radial-gradient(ellipse at 84% 0%,rgba(88,71,194,.5),transparent 48%),linear-gradient(145deg,#17172f 0%,#101124 62%,#0a0b17 100%)!important;
+  box-shadow:0 24px 52px -30px rgba(38,30,105,.9),inset 0 1px 0 rgba(235,232,255,.2),inset 0 0 0 1px rgba(155,143,255,.1)!important;
+}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-face{background:linear-gradient(150deg,rgba(23,23,47,.97),rgba(10,11,23,.99))!important}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-front-top .skill-flip-index{border-color:rgba(201,194,255,.33)!important;background:rgba(197,187,255,.12)!important;color:#e3dfff!important;-webkit-text-fill-color:#e3dfff!important}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-card-kicker{color:#c8c1ff!important;-webkit-text-fill-color:#c8c1ff!important}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-front h3,html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-back-title{color:#f6f4ff!important;-webkit-text-fill-color:#f6f4ff!important;text-shadow:0 2px 16px rgba(0,0,0,.28)}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-card-tags span{border-color:rgba(201,194,255,.28)!important;background:rgba(193,185,255,.12)!important;color:#e4e0ff!important;-webkit-text-fill-color:#e4e0ff!important;font-size:.56rem}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-cue{color:#c8c1ff!important;-webkit-text-fill-color:#c8c1ff!important}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-back{background:linear-gradient(150deg,#201e49,#111124)!important}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-back .skill-level{background:rgba(178,167,255,.16)!important;border-color:rgba(178,167,255,.3)!important;color:#e7e2ff!important;-webkit-text-fill-color:#e7e2ff!important}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-back .skill-desc{color:#d1cfee!important;-webkit-text-fill-color:#d1cfee!important}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-explore-link{background:linear-gradient(135deg,#d6ccff,#b8abff)!important;color:#17142e!important;-webkit-text-fill-color:#17142e!important}
+
+/* Finance and spreadsheets retain the site’s pastel clay-glass palette with crisp icon wells. */
+#main-content #skills .skill-card--finance{border-color:rgba(139,119,204,.24)!important;box-shadow:0 18px 34px -25px rgba(76,62,130,.32),inset 0 1px 0 rgba(255,255,255,.88)!important}
+#main-content #skills .skill-card--excel{border-color:rgba(70,159,126,.25)!important;box-shadow:0 18px 34px -25px rgba(39,111,84,.27),inset 0 1px 0 rgba(255,255,255,.9)!important}
+#main-content #skills .skill-card--finance .skill-card-visual::before{background:radial-gradient(circle,rgba(146,121,231,.25),transparent 72%)}
+#main-content #skills .skill-card--excel .skill-card-visual::before{background:radial-gradient(circle,rgba(63,193,143,.24),transparent 72%)}
+
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #main-content #skills .skill-card.skill-flip-card:hover{transform:perspective(1000px) rotateX(var(--skill-tilt-x,0deg)) rotateY(var(--skill-tilt-y,0deg)) translateY(-3px)!important}
+  #main-content #skills .skill-card--voice:hover{box-shadow:0 30px 62px -30px rgba(20,187,127,.48),inset 0 1px 0 rgba(218,255,240,.24),inset 0 0 0 1px rgba(111,240,190,.12)!important}
+  #main-content #skills .skill-card--automation:hover{box-shadow:0 30px 62px -30px rgba(105,91,255,.52),inset 0 1px 0 rgba(235,232,255,.24),inset 0 0 0 1px rgba(155,143,255,.14)!important}
+}
+@media(max-width:760px),(pointer:coarse){
+  #main-content #skills .skill-card.skill-flip-card{min-height:310px!important;border-radius:22px!important}
+  #main-content #skills .skill-flip-toggle,#main-content #skills .skill-flip-inner,#main-content #skills .skill-flip-face{min-height:258px!important}
+  #main-content #skills .skill-flip-face{padding:17px!important;gap:8px!important}
+  #main-content #skills .skill-card-visual{width:104px;height:92px;margin:0 auto -2px}
+  #main-content #skills .skill-card-visual img{width:106px;height:106px}
+  #main-content #skills .skill-card-visual svg{width:82px;height:82px}
+  #main-content #skills .skill-explore-link{width:max-content!important;max-width:calc(100% - 24px);margin:0 auto 13px!important;padding:10px 13px!important;font-size:.64rem!important}
+  #main-content #skills .skill-card-tags{gap:5px}
+  #main-content #skills .skill-card-tags span{font-size:.53rem;padding:5px 7px}
+}
+@media(max-width:380px){
+  #main-content #skills .skill-card.skill-flip-card{min-height:294px!important}
+  #main-content #skills .skill-flip-toggle,#main-content #skills .skill-flip-inner,#main-content #skills .skill-flip-face{min-height:242px!important}
+  #main-content #skills .skill-card-visual{width:94px;height:84px}
+  #main-content #skills .skill-card-visual img{width:96px;height:96px}
+}
+@media(prefers-reduced-motion:reduce){#main-content #skills .skill-card.skill-flip-card,#main-content #skills .skill-explore-link{transition:none!important}}

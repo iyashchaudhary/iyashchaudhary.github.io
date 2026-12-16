@@ -134,3 +134,41 @@ body.portfolio-detail-mode .portfolio-detail-view{padding-bottom:calc(44px + env
   #main-content #contact .voice-inquiry{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 }
 @media(prefers-reduced-motion:reduce){.detail-back,.skill-explore-link,.detail-contact-link{transition:none!important}.detail-back:hover,.skill-explore-link:hover,.detail-contact-link:hover{transform:none!important}}
+
+
+/* Dedicated detail views suppress the fixed Hero stage and dock only while a detail route is active. */
+body.portfolio-detail-mode #sen-stage,
+body.portfolio-detail-mode #dock-wrap{display:none!important}
+
+/* Live GitHub public-repository cards. */
+.github-repo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 10px}
+.github-repo-card{display:flex;min-width:0;min-height:224px;flex-direction:column;padding:20px;border:1px solid rgba(82,108,162,.2);border-radius:21px;background:linear-gradient(145deg,rgba(226,247,239,.9),rgba(255,255,255,.82));box-shadow:0 18px 42px -30px rgba(48,70,111,.25),inset 0 1px 0 rgba(255,255,255,.94);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.github-repo-card:nth-child(3n+2){background:linear-gradient(145deg,rgba(239,235,255,.92),rgba(255,255,255,.83))}
+.github-repo-card:nth-child(3n){background:linear-gradient(145deg,rgba(255,240,226,.92),rgba(255,255,255,.83))}
+.github-repo-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.github-repo-owner,.github-repo-language{display:inline-flex;align-items:center;min-height:24px;padding:5px 8px;border:1px solid rgba(86,109,160,.16);border-radius:999px;background:rgba(255,255,255,.63);color:#536789;font:700 .52rem/1.15 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.045em}
+.github-repo-language{color:#32725e}
+.github-repo-name{display:inline-block;width:fit-content;max-width:100%;margin:16px 0 8px;color:#263a60!important;-webkit-text-fill-color:#263a60!important;font:700 clamp(1.08rem,1.7vw,1.35rem)/1.15 'Fraunces',Georgia,serif;text-decoration:none!important;overflow-wrap:anywhere}
+.github-repo-name:hover{text-decoration:underline!important;text-underline-offset:3px}
+.github-repo-description{margin:0 0 16px;color:#586b8a!important;-webkit-text-fill-color:#586b8a!important;font-size:.78rem;line-height:1.6}
+.github-repo-stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.github-repo-stack span{display:inline-flex;align-items:center;min-height:23px;padding:5px 8px;border:1px solid rgba(86,109,160,.15);border-radius:999px;background:rgba(255,255,255,.63);color:#506588;font:600 .53rem/1.15 'IBM Plex Mono',monospace;overflow-wrap:anywhere}
+.github-repo-footer{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(75,99,139,.13);color:#687a96;font-size:.58rem;line-height:1.4}
+.github-repo-updated{text-align:right;font-variant-numeric:tabular-nums}
+.github-sync-status{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:35px;margin:12px 0;padding:9px 12px;border:1px solid rgba(82,108,162,.14);border-radius:14px;background:rgba(255,255,255,.48);color:#586b88;font-size:.72rem;line-height:1.45}
+.github-sync-status[data-state="success"]{color:#326d59}
+.github-sync-status[data-state="error"]{border-color:rgba(180,92,74,.2);background:rgba(255,240,230,.7);color:#8b4d40}
+.github-sync-retry{flex:none;padding:8px 11px;border:1px solid rgba(83,108,162,.2);border-radius:999px;background:rgba(255,255,255,.82);color:#334d78;font:700 .64rem/1 'Inter',sans-serif;cursor:pointer}
+.github-sync-retry:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(45,69,112,.12)}
+@media(hover:hover) and (pointer:fine){.github-repo-card:hover{transform:translateY(-3px);border-color:rgba(82,108,162,.32);box-shadow:0 22px 46px -28px rgba(48,70,111,.32),inset 0 1px 0 rgba(255,255,255,.96)}}
+html[data-theme="dark"] .github-repo-card,html[data-theme="evening"] .github-repo-card{border-color:rgba(177,201,235,.16);background:linear-gradient(145deg,rgba(25,46,67,.9),rgba(18,30,50,.9));box-shadow:0 20px 42px -30px rgba(0,0,0,.66),inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme="dark"] .github-repo-card:nth-child(3n+2),html[data-theme="evening"] .github-repo-card:nth-child(3n+2){background:linear-gradient(145deg,rgba(40,38,71,.92),rgba(18,30,50,.9))}
+html[data-theme="dark"] .github-repo-card:nth-child(3n),html[data-theme="evening"] .github-repo-card:nth-child(3n){background:linear-gradient(145deg,rgba(65,45,50,.83),rgba(18,30,50,.9))}
+html[data-theme="dark"] .github-repo-name,html[data-theme="evening"] .github-repo-name{color:#edf3ff!important;-webkit-text-fill-color:#edf3ff!important}
+html[data-theme="dark"] .github-repo-description,html[data-theme="evening"] .github-repo-description{color:#c0cde0!important;-webkit-text-fill-color:#c0cde0!important}
+html[data-theme="dark"] .github-repo-owner,html[data-theme="dark"] .github-repo-language,html[data-theme="dark"] .github-repo-stack span,html[data-theme="evening"] .github-repo-owner,html[data-theme="evening"] .github-repo-language,html[data-theme="evening"] .github-repo-stack span{border-color:rgba(177,201,235,.16);background:rgba(14,26,43,.66);color:#c3d3e8}
+html[data-theme="dark"] .github-repo-footer,html[data-theme="evening"] .github-repo-footer{border-top-color:rgba(177,201,235,.13);color:#aebed3}
+html[data-theme="dark"] .github-sync-status,html[data-theme="evening"] .github-sync-status{border-color:rgba(177,201,235,.14);background:rgba(17,31,50,.7);color:#c2d0e3}
+@media(max-width:900px){.github-repo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.github-repo-grid{grid-template-columns:1fr;gap:11px;margin-top:12px}.github-repo-card{min-height:0;padding:17px;border-radius:18px}.github-repo-footer{margin-top:13px}}
+@media(prefers-reduced-motion:reduce){.github-repo-card,.github-sync-retry{transition:none!important}.github-repo-card:hover,.github-sync-retry:hover{transform:none!important}}
