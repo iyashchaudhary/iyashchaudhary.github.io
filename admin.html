@@ -89,6 +89,16 @@
   .admin-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
   .admin-tools .btn{font-size:.76rem;padding:9px 12px;}
   .audit-note{font-size:.7rem;color:var(--dim);margin-top:8px;line-height:1.45;}
+  .voice-list{display:grid;gap:10px;}
+  .voice-list-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);}
+  .voice-list-item h3{font-family:'Fraunces',serif;font-size:1rem;margin:0 0 4px;color:var(--text);}
+  .voice-list-item p{font-size:.76rem;color:var(--dim);margin:4px 0;}
+  .voice-list-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;}
+  .voice-list-actions .btn{padding:7px 10px;font-size:.72rem;}
+  .voice-language-options{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;}
+  .voice-language-options label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);}
+  .voice-language-options input{accent-color:var(--pink);}
+  @media(max-width:620px){.voice-list-item{grid-template-columns:1fr}.voice-list-actions{justify-content:flex-start}}
 
 
     .edit-media-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 16px}
@@ -141,6 +151,7 @@ function validatePublishPayload(filename, payload){
       <button type="button" class="tab" data-mode="edit">🖊️ Edit Past Entry</button>
       <button type="button" class="tab" data-mode="section">📌 Post to Section</button>
       <button type="button" class="tab" data-mode="portfolio">💼 Portfolio Manager</button>
+      <button type="button" class="tab" data-mode="voice">🎙️ Voice Manager</button>
     </div>
 
     <!-- ========== DAILY ENTRY ========== -->
@@ -429,6 +440,58 @@ function validatePublishPayload(filename, payload){
       </fieldset>
     </div>
 
+    <!-- ========== VOICE MANAGER ========== -->
+    <div class="section-wrap" id="voice-wrap" style="display:none;">
+      <fieldset>
+        <legend id="voice-form-legend">Add a voice sample</legend>
+        <input type="hidden" id="voice-edit-id">
+        <label class="first" for="voice-title">Sample Title</label>
+        <input type="text" id="voice-title" maxlength="100" placeholder="e.g. Documentary & Tech">
+        <div class="row2">
+          <div>
+            <label for="voice-category">Category</label>
+            <select id="voice-category">
+              <option>Commercial &amp; Ads</option>
+              <option>Storytelling &amp; Audiobooks</option>
+              <option>Documentary &amp; Tech</option>
+              <option>Character Dubbing</option>
+              <option>Master Reel</option>
+            </select>
+          </div>
+          <div>
+            <label for="voice-order">Display Order</label>
+            <input type="number" id="voice-order" min="1" step="1" value="1">
+          </div>
+        </div>
+        <label>Language</label>
+        <div class="voice-language-options" role="group" aria-label="Sample languages">
+          <label><input type="checkbox" name="voice-language" value="Hindi"> Hindi</label>
+          <label><input type="checkbox" name="voice-language" value="English"> English</label>
+          <label><input type="checkbox" name="voice-language" value="Hinglish"> Hinglish</label>
+        </div>
+        <label for="voice-description">Short Description</label>
+        <textarea id="voice-description" maxlength="300" placeholder="A short description shown with this sample on the public Voice Studio."></textarea>
+        <label style="display:flex;align-items:center;gap:8px;color:var(--text);"><input type="checkbox" id="voice-featured" style="accent-color:var(--pink);"> Set as Featured Master Reel</label>
+        <label for="voice-audio-url">Audio URL <span style="color:#7ee787;">(filled automatically after upload)</span></label>
+        <input type="text" id="voice-audio-url" inputmode="url" placeholder="/audio/sample-name.mp3">
+        <div class="upload-area">
+          <button class="btn" type="button" onclick="document.getElementById('voice-audio-file').click()">📁 Upload Audio</button>
+          <input type="file" id="voice-audio-file" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4" onchange="onVoiceAudioPicked(this)">
+          <div class="upload-status" id="voice-audio-status" aria-live="polite"></div>
+        </div>
+        <div class="hint">MP3, WAV or M4A · up to 25 MB · uploads directly to the repository’s <code>/audio/</code> folder using the active GitHub token.</div>
+        <div class="actions">
+          <button class="btn primary" type="button" id="voice-save-item" onclick="saveVoiceDemo()">Add sample to draft</button>
+          <button class="btn ghost" type="button" id="voice-cancel-edit" onclick="resetVoiceForm()" style="display:none;">Cancel edit</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Existing Voice Samples</legend>
+        <div class="hint" style="margin-bottom:10px;">Changes stay in this draft until you use the shared Preview and Publish controls below.</div>
+        <div class="voice-list" id="voice-list" aria-live="polite"></div>
+      </fieldset>
+    </div>
+
     <div class="cms-status" id="cms-status"><strong>CMS safety:</strong> Generate validates your data locally. Publish will create a timestamped GitHub backup before updating the live data file.</div>
     <div class="cms-history" id="publish-history"></div>
     <div class="admin-tools"><button class="btn secondary" type="button" onclick="exportJournal('json')">⇩ Export JSON</button><button class="btn secondary" type="button" onclick="exportJournal('md')">⇩ Export Markdown</button><button class="btn secondary" type="button" onclick="renderPublishHistory()">↻ Refresh audit</button></div>
@@ -469,6 +532,8 @@ body { overflow-x:clip; }
   const GITHUB_REPO = "iyashchaudhary/iyashchaudhary.github.io";
   let currentMode = 'entry';
   let uploadedPhotoFilename = null;
+  let voiceDemosDraft = [];
+  function esc(value){ return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
   // Convenience mode: keep the existing automatic publishing workflow across refreshes.
   // The token is kept only for this browser session; never use this on a shared/public computer.
   // PATs are session-only: never persist a GitHub credential across browser restarts.
@@ -488,6 +553,7 @@ body { overflow-x:clip; }
       if(savedToken) document.getElementById('gh-token').value = savedToken;
       updatePublishButtons();
       loadDraft();
+      loadVoiceDraft();
       renderPublishHistory();
       const params = new URLSearchParams(location.search);
       if(params.get('mode') === 'edit' && params.get('day')) loadEntryFromData(parseInt(params.get('day')));
@@ -507,8 +573,11 @@ body { overflow-x:clip; }
     document.getElementById('edit-wrap').style.display = (mode==='edit') ? '' : 'none';
     document.getElementById('sec-wrap').style.display = (mode==='section') ? '' : 'none';
     document.getElementById('port-wrap').style.display = (mode==='portfolio') ? '' : 'none';
+    document.getElementById('voice-wrap').style.display = (mode==='voice') ? '' : 'none';
+    document.getElementById('output').value = '';
+    document.getElementById('content-preview').style.display = 'none';
     document.getElementById('output-wrap').style.display = 'none';
-    document.getElementById('mode-title').innerHTML = mode==='entry' ? 'Write Today\u2019s <span>Entry</span>' : mode==='edit' ? 'Edit a <span>Past Entry</span>' : mode==='section' ? 'Post to a <span>Section</span>' : 'Manage <span>Portfolio</span>';
+    document.getElementById('mode-title').innerHTML = mode==='entry' ? 'Write Today\u2019s <span>Entry</span>' : mode==='edit' ? 'Edit a <span>Past Entry</span>' : mode==='section' ? 'Post to a <span>Section</span>' : mode==='portfolio' ? 'Manage <span>Portfolio</span>' : 'Manage <span>Voice Samples</span>';
     if(mode==='edit') populateEditSelect();
   }
   document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click', ()=>switchMode(btn.dataset.mode)));
@@ -628,6 +697,133 @@ body { overflow-x:clip; }
     return res.json();
   }
 
+  function voiceBaseData(){ return JSON.parse(JSON.stringify(Array.isArray(window.voiceDemos) ? window.voiceDemos : [])); }
+  function normalizeVoiceOrder(){ voiceDemosDraft.forEach((demo,index)=>{demo.order=index+1;}); }
+  function voiceLanguages(){ return [...document.querySelectorAll('input[name="voice-language"]:checked')].map(input=>input.value); }
+  function setVoiceLanguages(value){
+    const selected = Array.isArray(value) ? value : String(value||'').split(/[|,·]/).map(x=>x.trim());
+    document.querySelectorAll('input[name="voice-language"]').forEach(input=>{input.checked=selected.includes(input.value);});
+  }
+  function readVoiceFormDraft(){
+    return {id:document.getElementById('voice-edit-id').value,title:document.getElementById('voice-title').value,category:document.getElementById('voice-category').value,language:voiceLanguages(),description:document.getElementById('voice-description').value,audioUrl:document.getElementById('voice-audio-url').value,order:document.getElementById('voice-order').value,isFeatured:document.getElementById('voice-featured').checked};
+  }
+  function applyVoiceFormDraft(form={}){
+    document.getElementById('voice-edit-id').value=form.id||'';
+    document.getElementById('voice-title').value=form.title||'';
+    document.getElementById('voice-category').value=form.category||'Commercial & Ads';
+    setVoiceLanguages(form.language||[]);
+    document.getElementById('voice-description').value=form.description||'';
+    document.getElementById('voice-audio-url').value=form.audioUrl||'';
+    document.getElementById('voice-order').value=form.order||Math.max(1,voiceDemosDraft.length+1);
+    document.getElementById('voice-featured').checked=!!form.isFeatured;
+    const editing=!!form.id;
+    document.getElementById('voice-form-legend').textContent=editing?'Edit voice sample':'Add a voice sample';
+    document.getElementById('voice-save-item').textContent=editing?'Update draft sample':'Add sample to draft';
+    document.getElementById('voice-cancel-edit').style.display=editing?'inline-block':'none';
+  }
+  function resetVoiceForm(){
+    document.getElementById('voice-audio-file').value='';
+    applyVoiceFormDraft({category:'Commercial & Ads',order:Math.max(1,voiceDemosDraft.length+1),isFeatured:voiceDemosDraft.length===0});
+    const status=document.getElementById('voice-audio-status');status.className='upload-status';status.textContent='';
+  }
+  function loadVoiceDraft(){
+    voiceDemosDraft=voiceBaseData();
+    try{
+      const saved=JSON.parse(localStorage.getItem('uy_voice_draft')||'null');
+      if(saved&&Array.isArray(saved.demos)) voiceDemosDraft=saved.demos;
+      renderVoiceDemoList();
+      if(saved&&saved.form) applyVoiceFormDraft(saved.form); else resetVoiceForm();
+    }catch(_){renderVoiceDemoList();resetVoiceForm();}
+  }
+  function saveVoiceDraft(){
+    localStorage.setItem('uy_voice_draft',JSON.stringify({demos:voiceDemosDraft,form:readVoiceFormDraft(),savedAt:new Date().toISOString()}));
+    document.getElementById('draft-note').textContent='Voice draft saved';
+  }
+  function renderVoiceDemoList(){
+    const list=document.getElementById('voice-list'); if(!list)return;
+    if(!Array.isArray(voiceDemosDraft)||!voiceDemosDraft.length){list.innerHTML='<p class="hint">No voice samples yet. Add a sample above to get started.</p>';return;}
+    const sorted=voiceDemosDraft.slice().sort((a,b)=>(Number(a?.order)||0)-(Number(b?.order)||0));
+    list.innerHTML=sorted.map((demo,index)=>{
+      const id=esc(demo?.id||'');
+      return `<article class="voice-list-item"><div><h3>${esc(demo?.title||'Untitled sample')}${demo?.isFeatured?' · Featured Master Reel':''}</h3><p>${esc(demo?.category||'')} · ${esc(Array.isArray(demo?.language)?demo.language.join(', '):demo?.language||'')} · Order ${Number(demo?.order)||index+1}</p><p>${esc(demo?.description||'')}</p><p><code>${esc(demo?.audioUrl||'No audio URL')}</code></p></div><div class="voice-list-actions"><button type="button" class="btn" data-voice-action="edit" data-id="${id}">Edit</button><button type="button" class="btn" data-voice-action="up" data-id="${id}" ${index===0?'disabled':''}>Move Up</button><button type="button" class="btn" data-voice-action="down" data-id="${id}" ${index===sorted.length-1?'disabled':''}>Move Down</button><button type="button" class="btn" data-voice-action="replace" data-id="${id}">Replace Audio</button><input type="file" data-voice-replace="${id}" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4" style="display:none"><button type="button" class="btn" data-voice-action="delete" data-id="${id}">Delete</button></div></article>`;
+    }).join('');
+    list.querySelectorAll('[data-voice-action]').forEach(button=>button.addEventListener('click',()=>{
+      const index=voiceDemosDraft.findIndex(demo=>String(demo?.id)===button.dataset.id);if(index<0)return;
+      const action=button.dataset.voiceAction;
+      if(action==='edit'){applyVoiceFormDraft(voiceDemosDraft[index]);document.getElementById('voice-title').focus();}
+      else if(action==='replace') [...list.querySelectorAll('[data-voice-replace]')].find(input=>input.dataset.voiceReplace===button.dataset.id)?.click();
+      else if(action==='up'||action==='down'){
+        const sortedNow=voiceDemosDraft.slice().sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+        const sortedIndex=sortedNow.findIndex(demo=>String(demo.id)===button.dataset.id),next=sortedIndex+(action==='up'?-1:1);
+        if(next>=0&&next<sortedNow.length){[sortedNow[sortedIndex],sortedNow[next]]=[sortedNow[next],sortedNow[sortedIndex]];voiceDemosDraft=sortedNow;normalizeVoiceOrder();renderVoiceDemoList();}
+      }else if(action==='delete'){
+        if(!confirm(`Delete “${voiceDemosDraft[index].title||'this sample'}” from the draft?`))return;
+        const wasFeatured=!!voiceDemosDraft[index].isFeatured;voiceDemosDraft.splice(index,1);
+        if(wasFeatured&&voiceDemosDraft.length)voiceDemosDraft[0].isFeatured=true;
+        normalizeVoiceOrder();renderVoiceDemoList();
+        if(document.getElementById('voice-edit-id').value===button.dataset.id)resetVoiceForm();
+      }
+    }));
+    list.querySelectorAll('[data-voice-replace]').forEach(input=>input.addEventListener('change',()=>onVoiceReplacePicked(input)));
+  }
+  function loadVoiceDemo(id){const demo=voiceDemosDraft.find(item=>String(item?.id)===String(id));if(demo)applyVoiceFormDraft(demo);}
+  function saveVoiceDemo(){
+    const title=document.getElementById('voice-title').value.trim(),category=document.getElementById('voice-category').value,languages=voiceLanguages(),description=document.getElementById('voice-description').value.trim(),audioUrl=document.getElementById('voice-audio-url').value.trim(),editingId=document.getElementById('voice-edit-id').value;
+    if(!title||!description||!audioUrl||!languages.length)return alert('Add a title, at least one language, a short description, and an uploaded audio URL first.');
+    if(!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)$/i.test(audioUrl))return alert('Audio URL must point to an MP3, WAV or M4A file inside /audio/.');
+    let id=editingId||title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||`voice-${Date.now()}`;
+    let suffix=2,baseId=id;while(voiceDemosDraft.some(demo=>String(demo?.id)===id&&String(demo.id)!==editingId)){id=`${baseId}-${suffix++}`;}
+    const item={id,title,category,language:languages.join(', '),description,audioUrl,isFeatured:document.getElementById('voice-featured').checked,order:Math.max(1,parseInt(document.getElementById('voice-order').value,10)||voiceDemosDraft.length+1)};
+    if(item.isFeatured)voiceDemosDraft.forEach(demo=>{demo.isFeatured=false;});
+    const oldIndex=voiceDemosDraft.findIndex(demo=>String(demo?.id)===editingId);if(oldIndex>=0)voiceDemosDraft.splice(oldIndex,1);
+    const insertAt=Math.min(item.order-1,voiceDemosDraft.length);voiceDemosDraft.splice(insertAt,0,item);
+    if(voiceDemosDraft.length&&!voiceDemosDraft.some(demo=>demo.isFeatured))voiceDemosDraft[0].isFeatured=true;
+    normalizeVoiceOrder();renderVoiceDemoList();resetVoiceForm();
+    setCmsStatus('Voice sample added to the local draft. Preview or publish when ready.','ok');
+  }
+  function validateVoiceDemos(items){
+    if(!Array.isArray(items))throw new Error('Voice samples must be an array.');
+    if(items.length&&!items.some(item=>item&&item.isFeatured))throw new Error('Select one sample as the Featured Master Reel.');
+    if(items.filter(item=>item&&item.isFeatured).length>1)throw new Error('Only one sample can be the Featured Master Reel.');
+    const categories=['Commercial & Ads','Storytelling & Audiobooks','Documentary & Tech','Character Dubbing','Master Reel'];
+    const allowedLanguages=['Hindi','English','Hinglish'];
+    const ids=new Set(),orders=new Set();
+    for(const item of items){
+      if(!item||typeof item!=='object')throw new Error('A voice sample is malformed.');
+      if(typeof item.id!=='string'||!item.id.trim()||ids.has(item.id))throw new Error('Voice sample IDs must be non-empty and unique.');ids.add(item.id);
+      if(!String(item.title||'').trim()||!categories.includes(item.category)||!String(item.description||'').trim())throw new Error('Complete the sample title, choose one listed category, and add a short description.');
+      const languages=Array.isArray(item.language)?item.language:String(item.language||'').split(/[|,·]/).map(value=>value.trim()).filter(Boolean);
+      if(!languages.length||languages.some(language=>!allowedLanguages.includes(language)))throw new Error('Choose one or more supported languages: Hindi, English, or Hinglish.');
+      if(!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)$/i.test(String(item.audioUrl||'')))throw new Error('Every sample needs an MP3, WAV, or M4A URL inside /audio/.');
+      if(typeof item.order!=='number'||!Number.isInteger(item.order)||item.order<1||orders.has(item.order))throw new Error('Display orders must be unique positive integers.');orders.add(item.order);
+    }
+    return true;
+  }
+  async function uploadVoiceAudioFile(file,status){
+    if(!file)return '';
+    const match=String(file.name||'').toLowerCase().match(/\.(mp3|wav|m4a)$/);
+    if(!match)throw new Error('Choose an MP3, WAV or M4A audio file.');
+    if(file.size<=0||file.size>25*1024*1024)throw new Error('Audio files must be larger than 0 bytes and no larger than 25 MB.');
+    const token=getGithubToken();if(!token)throw new Error('Enter your GitHub token above before uploading audio.');
+    const ext=match[1],slug=String(file.name).replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'voice-sample';
+    const filename=`audio/${slug}-${Date.now()}-${Math.random().toString(36).slice(2,6)}.${ext}`;
+    status.className='upload-status';status.textContent=`Uploading ${file.name} to /audio/…`;
+    const data=await fileToDataUrl(file);await uploadImageToGitHub(token,filename,data);
+    return `/${filename}`;
+  }
+  async function onVoiceAudioPicked(input){
+    const file=input.files&&input.files[0];if(!file)return;const status=document.getElementById('voice-audio-status');
+    try{const url=await uploadVoiceAudioFile(file,status);document.getElementById('voice-audio-url').value=url;status.className='upload-status ok';status.textContent=`✅ Uploaded to GitHub: ${url}`;}
+    catch(error){status.className='upload-status err';status.textContent='❌ '+error.message;}
+    finally{input.value='';}
+  }
+  async function onVoiceReplacePicked(input){
+    const file=input.files&&input.files[0];if(!file)return;const id=input.dataset.voiceReplace,status=document.getElementById('voice-audio-status');
+    try{const url=await uploadVoiceAudioFile(file,status),demo=voiceDemosDraft.find(item=>String(item?.id)===String(id));if(!demo)throw new Error('That sample is no longer in the draft.');demo.audioUrl=url;if(document.getElementById('voice-edit-id').value===String(id))document.getElementById('voice-audio-url').value=url;renderVoiceDemoList();status.className='upload-status ok';status.textContent=`✅ Replacement uploaded: ${url}`;}
+    catch(error){status.className='upload-status err';status.textContent='❌ '+error.message;}
+    finally{input.value='';}
+  }
+
   let uploadedPortfolioFilename = null;
   function setPortfolioImageFields(src, alt){
     document.getElementById('p-image-src').value = src || '';
@@ -673,7 +869,8 @@ body { overflow-x:clip; }
   }
   function previewGeneratedContent(){
     if(!runContentCheck()) return;
-    if(!document.getElementById('output').value.trim()){
+    if(currentMode==='voice') generateVoiceDemos();
+    else if(!document.getElementById('output').value.trim()){
       if(currentMode==='entry') generateEntry();
       else if(currentMode==='section') generateSection();
       else if(currentMode==='portfolio') generatePortfolio();
@@ -692,7 +889,15 @@ body { overflow-x:clip; }
     if(currentMode==='entry') generated=generateEntry() || '';
     else if(currentMode==='section') generateSection();
     else if(currentMode==='portfolio') generatePortfolio();
+    else if(currentMode==='voice') generateVoiceDemos();
     return !!(generated || document.getElementById('output')?.value.trim());
+  }
+
+  function generateVoiceDemos(){
+    validateVoiceDemos(voiceDemosDraft);
+    const output=document.getElementById('output');output.value=JSON.stringify(voiceDemosDraft.slice().sort((a,b)=>a.order-b.order),null,2);
+    document.getElementById('output-wrap').style.display='block';document.getElementById('content-preview').style.display='none';
+    return output.value;
   }
 
   const uploadedJournalMedia = { 'entry-images': [], 'section-images': [], 'entry-video': [], 'section-video': [] };
@@ -1031,6 +1236,8 @@ body { overflow-x:clip; }
       const titleId = type==='journey' ? 'p-j-title' : type==='experience' ? 'p-e-role' : type==='skills' ? 'p-s-title' : 'p-c-title';
       if(document.getElementById(titleId) && !document.getElementById(titleId).value.trim()) issues.push('Primary title is missing.');
       if(document.getElementById('p-image-src')?.value.trim() && !document.getElementById('p-image-alt')?.value.trim()) issues.push('Uploaded image alt text is missing.');
+    } else if(currentMode==='voice'){
+      try{validateVoiceDemos(voiceDemosDraft);}catch(error){issues.push(error.message);}
     }
     if(issues.length){ setCmsStatus(issues.join(' '), 'error'); return false; }
     setCmsStatus('No blocking content issues found. You can preview or generate safely.', 'ok'); return true;
@@ -1079,6 +1286,14 @@ body { overflow-x:clip; }
     } catch(e) {
       throw new Error('Could not safely read the latest journal data: '+e.message);
     }
+  }
+  function parseVoiceDemosSource(raw){
+    try{
+      const scope={};
+      const value=Function('window',String(raw)+'\nreturn window.voiceDemos;')(scope);
+      if(!Array.isArray(value))throw new Error('voiceDemos is not an array');
+      return value;
+    }catch(error){throw new Error('Could not read voice demos from the latest GitHub entries file: '+error.message);}
   }
   async function githubJson(token, path, options={}){
     const res=await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${path}`,{headers:{'Authorization':`token ${token}`,'Accept':'application/vnd.github+json'},...options});
@@ -1156,7 +1371,10 @@ body { overflow-x:clip; }
       const code = document.getElementById('output').value.trim();
       if(!code) throw new Error('Please generate a valid entry before publishing.');
       let filename = 'entries-data.js', arrayName = 'UNFILTERED_ENTRIES', dayToUpdate = null, dayToDelete = null;
-      if(currentMode==='section') {
+      if(currentMode==='voice') {
+        filename = 'entries-data.js';
+        arrayName = 'voiceDemos';
+      } else if(currentMode==='section') {
         filename = 'sections-data.js';
         const sec = document.getElementById('sec-select').value;
         arrayName = sec==='random' ? 'RANDOM_STUFF' : sec==='tried' ? 'THINGS_TRIED' : 'THINGS_LEARNED';
@@ -1173,7 +1391,9 @@ body { overflow-x:clip; }
       if(!fileData.content || !fileData.sha) throw new Error(`GitHub returned incomplete data for ${filename}. Publish cancelled.`);
       const content = decodeURIComponent(escape(atob(fileData.content.replace(/\s/g,''))));
       const entriesForPublish = filename === 'entries-data.js' ? parseEntriesSource(content) : null;
+      let voiceDemosForPublish = filename === 'entries-data.js' ? parseVoiceDemosSource(content) : null;
       const isNewEntryPublish = filename === 'entries-data.js' && currentMode === 'entry' && !window._isEditingExisting && !window._isDeletingExisting;
+      const isVoicePublish = filename === 'entries-data.js' && currentMode === 'voice';
       setCmsStatus(`Creating a protected backup of ${filename} before publishing…`); 
       const backup = await backupGithubFile(token, filename, fileData.content, fileData.sha);
       let newContent = '';
@@ -1191,6 +1411,9 @@ body { overflow-x:clip; }
         if(idx === -1) throw new Error('Day not found in latest GitHub entries');
         const edited = window._editPayload || parseGeneratedValue(code);
         entriesForPublish[idx] = Object.assign({}, entriesForPublish[idx], edited, { photos: edited.photos || [], videos: edited.videos || [] });
+      } else if(currentMode === 'voice') {
+        voiceDemosForPublish=parseGeneratedValue(code);
+        validateVoiceDemos(voiceDemosForPublish);
       } else if(currentMode === 'section') {
         const sec = document.getElementById('sec-select').value;
         let target = sec==='random' ? window.RANDOM_STUFF : sec==='tried' ? window.THINGS_TRIED : sec==='learned' ? window.THINGS_LEARNED : sec==='built' ? window.THINGS_BUILT : window.SMALL_WINS;
@@ -1220,7 +1443,8 @@ body { overflow-x:clip; }
 
       // --- FULL RE-SERIALIZATION: Ensure the whole file is reconstructed with all variables ---
       if (filename === 'entries-data.js') {
-        newContent = serializeVar('UNFILTERED_ENTRIES', entriesForPublish, 'const UNFILTERED_ENTRIES = ');
+        newContent = serializeVar('UNFILTERED_ENTRIES', entriesForPublish, 'const UNFILTERED_ENTRIES = ') + '\n\n' +
+          serializeVar('voiceDemos', voiceDemosForPublish, '// ---------- VOICE STUDIO DEMOS ----------\nconst voiceDemos = ');
       } else if (filename === 'sections-data.js') {
         newContent = 
           serializeVar('THINGS_TRIED', THINGS_TRIED, '// ---------- THINGS I TRIED ----------\nconst THINGS_TRIED = ') + '\n\n' +
@@ -1253,15 +1477,16 @@ body { overflow-x:clip; }
       const durableAudit=await appendAuditLog(token,auditEvent);
       setCmsStatus(`Published ${filename} safely. Backup created at ${backup.path}. ${durableAudit?'Audit log updated.':'Local audit saved; durable audit log could not be updated.'}`, 'ok');
       if(isNewEntryPublish) localStorage.removeItem('uy_draft2');
+      if(isVoicePublish) localStorage.removeItem('uy_voice_draft');
       alert("🚀 Published successfully. A protected backup was created before the live update.");
       window._isEditingPort = false; window._isDeletingPort = false; window._isEditingExisting = false; window._isDeletingExisting = false; window._deleteMode = null;
       location.href = location.pathname + '?v=' + Date.now();
     } catch (err) { setCmsStatus(err.message, 'error'); alert("❌ Error: " + err.message); } finally { btn.disabled = false; btn.textContent = "🚀 Publish to GitHub"; }
   }
 
-  function saveDraft(){ localStorage.setItem('uy_draft2', JSON.stringify({ day: document.getElementById('f-day').value, date: document.getElementById('f-date').value, journal: document.getElementById('f-journal').value, discipline: document.getElementById('f-discipline').value, tags: document.getElementById('f-tags')?.value||'', photoDay: document.getElementById('f-day').value, photo: { src: document.getElementById('f-photo-src').value, caption: document.getElementById('f-photo-cap').value } })); document.getElementById('draft-note').textContent = 'Draft saved'; }
+  function saveDraft(){ if(currentMode==='voice'){saveVoiceDraft();return;} localStorage.setItem('uy_draft2', JSON.stringify({ day: document.getElementById('f-day').value, date: document.getElementById('f-date').value, journal: document.getElementById('f-journal').value, discipline: document.getElementById('f-discipline').value, tags: document.getElementById('f-tags')?.value||'', photoDay: document.getElementById('f-day').value, photo: { src: document.getElementById('f-photo-src').value, caption: document.getElementById('f-photo-cap').value } })); document.getElementById('draft-note').textContent = 'Draft saved'; }
   function loadDraft(){ try { const d = JSON.parse(localStorage.getItem('uy_draft2')); if(d){ document.getElementById('f-day').value = d.day||''; document.getElementById('f-date').value = d.date||''; document.getElementById('f-journal').value = d.journal||''; document.getElementById('f-discipline').value = d.discipline??0; if(document.getElementById('f-tags')) document.getElementById('f-tags').value=d.tags||''; const sameDay=!!d.photo?.src && String(d.photoDay||d.day||'')===String(d.day||''); document.getElementById('f-photo-src').value = sameDay ? d.photo.src : ''; document.getElementById('f-photo-cap').value = sameDay ? (d.photo?.caption||'') : ''; uploadedPhotoFilename = sameDay ? d.photo.src : null; if(!sameDay) clearNewEntryThumbnailState('Old draft thumbnail cleared; it did not belong to this entry.'); } } catch(e){} }
-  function clearDraft(){ if(confirm("Clear?")){ localStorage.removeItem('uy_draft2'); location.reload(); } }
+  function clearDraft(){ if(confirm("Clear this mode’s saved draft?")){ localStorage.removeItem(currentMode==='voice'?'uy_voice_draft':'uy_draft2'); location.reload(); } }
 </script>
 </body>
 </html>
