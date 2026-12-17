@@ -166,25 +166,12 @@ const CREDENTIALS_DATA = {
   voice: [],
   tech: [],
   finance: [
-    {
-      title: "Goldman Sachs — Operations Job Simulation",
-      status: "Completed",
-      issuer: "Forage · August 2026",
-      desc: "Completed a simulation modeled on an Operations Analyst role — analyzed financial data to identify trade settlement and asset transfer issues for ultra-high-net-worth clients, and worked across Trading, Compliance, and IT to resolve operational trade fails while applying risk management and regulatory compliance (KYC/AML) practices.",
-      certImg: "credential-goldman-sachs.webp",
-      certAlt: "Goldman Sachs Operations Job Simulation certificate — Yash Chaudhary",
-      skills: [
-        "Data Analysis",
-        "Problem Solving",
-        "Risk Management",
-        "Transaction Management",
-        "Process Improvement",
-        "Cross-Functional Teams"
-      ],
-      verifyUrl: "https://www.theforage.com/completion-certificates/MBA4MnZTNFEoJZGnk/wNge9cjzNTXD2acrv_MBA4MnZTNFEoJZGnk_6a775096beeabacfe3675dcc_1786215893595_completion_certificate.pdf"
-    }
+    { id: "bcom-arsd", title: "B.Com (Hons.)", issuer: "Atma Ram Sanatan Dharma College, University of Delhi", type: "Academic", status: "Active", date: "2026–2029", summary: "Currently pursuing a Bachelor of Commerce (Honours) at Atma Ram Sanatan Dharma College, University of Delhi.", desc: "Currently pursuing a Bachelor of Commerce (Honours) at Atma Ram Sanatan Dharma College, University of Delhi.", skills: ["Accounting", "Finance", "Valuation"], featured: true, order: 1 }
   ],
-  strategy: []
+  strategy: [
+    { id: "junior-consultant-180dc", title: "Junior Consultant", issuer: "180 Degrees Consulting (ARSD)", type: "Role", status: "Active", date: "Current", summary: "Active junior consultant with 180 Degrees Consulting at ARSD.", desc: "Active junior consultant with 180 Degrees Consulting at ARSD.", skills: ["Consulting", "Research", "Problem Solving"], featured: true, order: 1 },
+    { id: "entrepreneurship-cell-arsd", title: "Entrepreneurship Cell", issuer: "Atma Ram Sanatan Dharma College", type: "Leadership", status: "Active", date: "Current", summary: "Active involvement with the Entrepreneurship Cell at ARSD.", desc: "Active involvement with the Entrepreneurship Cell at ARSD.", skills: ["Entrepreneurship", "Leadership"], featured: false, order: 2 }
+  ]
 };
 window.CREDENTIALS_DATA = CREDENTIALS_DATA;
 

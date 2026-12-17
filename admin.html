@@ -407,18 +407,20 @@ function validatePublishPayload(filename, payload){
           </select>
           <label>Credential Title</label>
           <input type="text" id="p-c-title">
+          <div class="hint" id="proof-source-note">Voice demos and automation blueprints are drawn live from entries-data.js and managed in their own tabs. This manager edits Folio III and IV credential records.</div>
+          <label>Proof Type</label>
+          <select id="p-c-type"><option>Academic</option><option>Role</option><option>Leadership</option><option>Financial Model</option><option>Equity Research</option><option>Valuation</option><option>Case Deck</option><option>Certification</option><option>Competition</option><option>Live Build</option></select>
           <label>Status</label>
-          <input type="text" id="p-c-status" placeholder="e.g. Completed">
-          <label>Issuer & Date</label>
-          <input type="text" id="p-c-issuer">
-          <label>Description</label>
-          <textarea id="p-c-desc"></textarea>
-          <label>Certificate Image Filename</label>
-          <input type="text" id="p-c-img" placeholder="e.g. cert.webp">
-          <label>Verification Link</label>
-          <input type="url" id="p-c-verify">
-          <label>Skills Learned (comma separated)</label>
-          <input type="text" id="p-c-skills">
+          <select id="p-c-status"><option>Verified</option><option>Active</option><option>Completed</option><option>In Progress</option></select>
+          <label>Issuer / Organization</label><input type="text" id="p-c-issuer">
+          <label>Date / Window</label><input type="text" id="p-c-date" placeholder="e.g. Aug 2026 – 2029">
+          <label>Short Summary</label><textarea id="p-c-desc" maxlength="320" placeholder="One or two concise lines"></textarea>
+          <label>Key Outcome / Deliverable (optional)</label><input type="text" id="p-c-outcome">
+          <label>Skill / Tool Tags (comma separated)</label><input type="text" id="p-c-skills">
+          <label>Proof / Verification URL</label><input type="url" id="p-c-verify">
+          <label>Image Path (uploaded below) & Alt Text</label><input type="text" id="p-c-img" placeholder="assets/credentials/proof.webp">
+          <input type="text" id="p-c-alt" placeholder="Accessible image alt text">
+          <div class="row2"><div><label><input type="checkbox" id="p-c-featured" style="width:auto"> Featured · pin to top</label></div><div><label>Display Order</label><input type="number" min="1" step="1" id="p-c-order" value="1"></div></div>
         </div>
 
         <div id="port-skills-fields" style="display:none;">
@@ -462,7 +464,7 @@ function validatePublishPayload(filename, payload){
         <div class="upload-area">
           <button class="btn" type="button" onclick="document.getElementById('p-image-file').click()">📁 Upload / Replace Image</button>
           <button class="btn ghost" type="button" onclick="removePortfolioImage()">🗑️ Remove Image</button>
-          <input type="file" id="p-image-file" accept="image/*" onchange="onPortfolioImagePicked(this)">
+          <input type="file" id="p-image-file" accept=".jpg,.png,.webp,image/jpeg,image/png,image/webp" onchange="onPortfolioImagePicked(this)">
           <div class="upload-status" id="p-image-status"></div>
         </div>
         <div class="up-preview" id="p-image-preview"><img id="p-image-preview-img" alt="portfolio image preview"><div class="meta" id="p-image-preview-meta"></div></div>
@@ -888,8 +890,8 @@ body { overflow-x:clip; }
       const type = document.getElementById('port-select').value;
       const folio = document.getElementById('p-c-folio')?.value || '';
       const stamp = Date.now();
-      const ext = file.type === 'image/png' ? 'png' : 'webp';
-      const filename = type==='automation' ? `assets/automation-${stamp}.${ext}` : `portfolio/${type}-${folio ? folio+'-' : ''}${stamp}.${ext}`;
+      const ext = dataUrl.startsWith('data:image/webp') ? 'webp' : dataUrl.startsWith('data:image/png') ? 'png' : 'jpg';
+      const filename = type==='automation' ? `assets/automation-${stamp}.${ext}` : type==='credentials' ? `assets/credentials/${folio}-${stamp}.${ext}` : `portfolio/${type}-${folio ? folio+'-' : ''}${stamp}.${ext}`;
       document.getElementById('p-image-preview-meta').textContent = filename;
       document.getElementById('p-image-alt').value ||= file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
       const token = getGithubToken();
@@ -1487,7 +1489,11 @@ body { overflow-x:clip; }
         window._isEditingSection = false;
       } else if(currentMode === 'portfolio') {
         const pt=document.getElementById('port-select').value,portVar=portSelectToVar(pt),payload=window._isDeletingPort?{}:parseGeneratedValue(code);
-        if(pt==='automation'){
+        if(pt==='credentials'&&window._proofVaultReplaceAll){
+          const target=window.CREDENTIALS_DATA?.[document.getElementById('p-c-folio').value];
+          if(!Array.isArray(target)||!Array.isArray(window._proofVaultReplaceData))throw new Error('Could not safely reorder proof items.');
+          target.splice(0,target.length,...window._proofVaultReplaceData);window._proofVaultReplaceAll=false;window._proofVaultReplaceData=null;
+        }else if(pt==='automation'){
           const target=automationProjectsForPublish;
           if(window._isDeletingPort)target.splice(window._portDeleteIdx,1);
           else if(window._isEditingPort){const old=target[window._portEditIdx];target.splice(window._portEditIdx,1,Object.assign({},old,payload));}
@@ -1598,5 +1604,6 @@ body { overflow-x:clip; }
     const key=currentMode==='voice'?'uy_voice_draft':currentMode==='portfolio'?PORTFOLIO_DRAFT_KEY:'uy_draft2';localStorage.removeItem(key);location.reload();
   }
 </script>
+<script src="portfolio-proof-vault-admin.js?v=20261218-1"></script>
 </body>
 </html>
