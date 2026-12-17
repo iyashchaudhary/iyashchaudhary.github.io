@@ -513,6 +513,8 @@ function validatePublishPayload(filename, payload){
         <label style="display:flex;align-items:center;gap:8px;color:var(--text);"><input type="checkbox" id="voice-featured" style="accent-color:var(--pink);"> Set as Featured Master Reel</label>
         <label for="voice-audio-url">Audio URL <span style="color:#7ee787;">(filled automatically after upload)</span></label>
         <input type="text" id="voice-audio-url" inputmode="url" placeholder="/audio/sample-name.mp3">
+        <label for="voice-raw-audio-url">Optional Raw Audio URL <span style="color:var(--muted);">(for Raw vs Mastered comparison)</span></label>
+        <input type="text" id="voice-raw-audio-url" inputmode="url" placeholder="/audio/sample-name-raw.mp3">
         <div class="upload-area">
           <button class="btn" type="button" onclick="document.getElementById('voice-audio-file').click()">📁 Upload Audio</button>
           <input type="file" id="voice-audio-file" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4" onchange="onVoiceAudioPicked(this)">
@@ -745,7 +747,7 @@ body { overflow-x:clip; }
     document.querySelectorAll('input[name="voice-language"]').forEach(input=>{input.checked=selected.includes(input.value);});
   }
   function readVoiceFormDraft(){
-    return {id:document.getElementById('voice-edit-id').value,title:document.getElementById('voice-title').value,category:document.getElementById('voice-category').value,language:voiceLanguages(),description:document.getElementById('voice-description').value,audioUrl:document.getElementById('voice-audio-url').value,order:document.getElementById('voice-order').value,isFeatured:document.getElementById('voice-featured').checked};
+    return {id:document.getElementById('voice-edit-id').value,title:document.getElementById('voice-title').value,category:document.getElementById('voice-category').value,language:voiceLanguages(),description:document.getElementById('voice-description').value,audioUrl:document.getElementById('voice-audio-url').value,rawAudioUrl:document.getElementById('voice-raw-audio-url').value,order:document.getElementById('voice-order').value,isFeatured:document.getElementById('voice-featured').checked};
   }
   function applyVoiceFormDraft(form={}){
     document.getElementById('voice-edit-id').value=form.id||'';
@@ -754,6 +756,7 @@ body { overflow-x:clip; }
     setVoiceLanguages(form.language||[]);
     document.getElementById('voice-description').value=form.description||'';
     document.getElementById('voice-audio-url').value=form.audioUrl||'';
+    document.getElementById('voice-raw-audio-url').value=form.rawAudioUrl||'';
     document.getElementById('voice-order').value=form.order||Math.max(1,voiceDemosDraft.length+1);
     document.getElementById('voice-featured').checked=!!form.isFeatured;
     const editing=!!form.id;
@@ -785,7 +788,7 @@ body { overflow-x:clip; }
     const sorted=voiceDemosDraft.slice().sort((a,b)=>(Number(a?.order)||0)-(Number(b?.order)||0));
     list.innerHTML=sorted.map((demo,index)=>{
       const id=esc(demo?.id||'');
-      return `<article class="voice-list-item"><div><h3>${esc(demo?.title||'Untitled sample')}${demo?.isFeatured?' · Featured Master Reel':''}</h3><p>${esc(demo?.category||'')} · ${esc(Array.isArray(demo?.language)?demo.language.join(', '):demo?.language||'')} · Order ${Number(demo?.order)||index+1}</p><p>${esc(demo?.description||'')}</p><p><code>${esc(demo?.audioUrl||'No audio URL')}</code></p></div><div class="voice-list-actions"><button type="button" class="btn" data-voice-action="edit" data-id="${id}">Edit</button><button type="button" class="btn" data-voice-action="up" data-id="${id}" ${index===0?'disabled':''}>Move Up</button><button type="button" class="btn" data-voice-action="down" data-id="${id}" ${index===sorted.length-1?'disabled':''}>Move Down</button><button type="button" class="btn" data-voice-action="replace" data-id="${id}">Replace Audio</button><input type="file" data-voice-replace="${id}" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4" style="display:none"><button type="button" class="btn" data-voice-action="delete" data-id="${id}">Delete</button></div></article>`;
+      return `<article class="voice-list-item"><div><h3>${esc(demo?.title||'Untitled sample')}${demo?.isFeatured?' · Featured Master Reel':''}</h3><p>${esc(demo?.category||'')} · ${esc(Array.isArray(demo?.language)?demo.language.join(', '):demo?.language||'')} · Order ${Number(demo?.order)||index+1}</p><p>${esc(demo?.description||'')}</p><p><code>Mastered: ${esc(demo?.audioUrl||'No audio URL')}</code>${demo?.rawAudioUrl?`<br><code>Raw: ${esc(demo.rawAudioUrl)}</code>`:''}</p></div><div class="voice-list-actions"><button type="button" class="btn" data-voice-action="edit" data-id="${id}">Edit</button><button type="button" class="btn" data-voice-action="up" data-id="${id}" ${index===0?'disabled':''}>Move Up</button><button type="button" class="btn" data-voice-action="down" data-id="${id}" ${index===sorted.length-1?'disabled':''}>Move Down</button><button type="button" class="btn" data-voice-action="replace" data-id="${id}">Replace Audio</button><input type="file" data-voice-replace="${id}" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4" style="display:none"><button type="button" class="btn" data-voice-action="delete" data-id="${id}">Delete</button></div></article>`;
     }).join('');
     list.querySelectorAll('[data-voice-action]').forEach(button=>button.addEventListener('click',()=>{
       const index=voiceDemosDraft.findIndex(demo=>String(demo?.id)===button.dataset.id);if(index<0)return;
@@ -808,12 +811,13 @@ body { overflow-x:clip; }
   }
   function loadVoiceDemo(id){const demo=voiceDemosDraft.find(item=>String(item?.id)===String(id));if(demo)applyVoiceFormDraft(demo);}
   function saveVoiceDemo(){
-    const title=document.getElementById('voice-title').value.trim(),category=document.getElementById('voice-category').value,languages=voiceLanguages(),description=document.getElementById('voice-description').value.trim(),audioUrl=document.getElementById('voice-audio-url').value.trim(),editingId=document.getElementById('voice-edit-id').value;
+    const title=document.getElementById('voice-title').value.trim(),category=document.getElementById('voice-category').value,languages=voiceLanguages(),description=document.getElementById('voice-description').value.trim(),audioUrl=document.getElementById('voice-audio-url').value.trim(),rawAudioUrl=document.getElementById('voice-raw-audio-url').value.trim(),editingId=document.getElementById('voice-edit-id').value;
     if(!title||!description||!audioUrl||!languages.length)return alert('Add a title, at least one language, a short description, and an uploaded audio URL first.');
     if(!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)$/i.test(audioUrl))return alert('Audio URL must point to an MP3, WAV or M4A file inside /audio/.');
+    if(rawAudioUrl&&!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)$/i.test(rawAudioUrl))return alert('Raw audio URL must point to an MP3, WAV or M4A file inside /audio/.');
     let id=editingId||title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||`voice-${Date.now()}`;
     let suffix=2,baseId=id;while(voiceDemosDraft.some(demo=>String(demo?.id)===id&&String(demo.id)!==editingId)){id=`${baseId}-${suffix++}`;}
-    const item={id,title,category,language:languages.join(', '),description,audioUrl,isFeatured:document.getElementById('voice-featured').checked,order:Math.max(1,parseInt(document.getElementById('voice-order').value,10)||voiceDemosDraft.length+1)};
+    const item={id,title,category,language:languages.join(', '),description,audioUrl,...(rawAudioUrl?{rawAudioUrl}:{}),isFeatured:document.getElementById('voice-featured').checked,order:Math.max(1,parseInt(document.getElementById('voice-order').value,10)||voiceDemosDraft.length+1)};
     if(item.isFeatured)voiceDemosDraft.forEach(demo=>{demo.isFeatured=false;});
     const oldIndex=voiceDemosDraft.findIndex(demo=>String(demo?.id)===editingId);if(oldIndex>=0)voiceDemosDraft.splice(oldIndex,1);
     const insertAt=Math.min(item.order-1,voiceDemosDraft.length);voiceDemosDraft.splice(insertAt,0,item);
@@ -835,6 +839,7 @@ body { overflow-x:clip; }
       const languages=Array.isArray(item.language)?item.language:String(item.language||'').split(/[|,·]/).map(value=>value.trim()).filter(Boolean);
       if(!languages.length||languages.some(language=>!allowedLanguages.includes(language)))throw new Error('Choose one or more supported languages: Hindi, English, or Hinglish.');
       if(!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)$/i.test(String(item.audioUrl||'')))throw new Error('Every sample needs an MP3, WAV, or M4A URL inside /audio/.');
+      if(item.rawAudioUrl&&!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)$/i.test(String(item.rawAudioUrl)))throw new Error('Raw comparison audio must be an MP3, WAV, or M4A URL inside /audio/.');
       if(typeof item.order!=='number'||!Number.isInteger(item.order)||item.order<1||orders.has(item.order))throw new Error('Display orders must be unique positive integers.');orders.add(item.order);
     }
     return true;

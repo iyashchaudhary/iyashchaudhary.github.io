@@ -1,0 +1,121 @@
+/* Lightweight additive interactions. Preserve the existing pastel-glass theme and original scene transforms. */
+.portfolio-route-enter{animation:portfolio-route-enter .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes portfolio-route-enter{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+
+/* Compact Voice and Automation estimators. */
+.mini-estimator{position:relative;isolation:isolate;overflow:hidden;margin:28px 0;padding:clamp(19px,3vw,28px);border:1px solid rgba(99,126,177,.2);border-radius:22px;background:linear-gradient(138deg,rgba(232,247,241,.88),rgba(239,237,255,.86) 58%,rgba(255,244,232,.84));box-shadow:0 20px 48px -34px rgba(39,68,112,.3),inset 0 1px 0 rgba(255,255,255,.92)}
+.mini-estimator::before{content:"";position:absolute;z-index:-1;right:-70px;top:-115px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(141,168,230,.18),transparent 70%);pointer-events:none}
+.mini-estimator-heading{margin-bottom:20px}
+.mini-estimator-heading h2{margin:2px 0 7px;color:#263a60;font:700 clamp(1.28rem,2.4vw,1.8rem)/1.12 Fraunces,Georgia,serif;letter-spacing:-.025em}
+.mini-estimator-heading p,.estimator-footnote{margin:0;color:#596c89;font-size:.76rem;line-height:1.55}
+.estimator-slider-label{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0 9px;color:#405675;font-size:.75rem;font-weight:700}
+.estimator-slider-label output{color:#344f7e;font:700 .7rem/1.25 'IBM Plex Mono',monospace;text-align:right}
+.estimator-range{display:block;width:100%;height:24px;margin:0 0 10px;accent-color:#718dc8;cursor:pointer;touch-action:pan-y}
+.estimator-range:focus-visible{outline:2px solid #627fc1;outline-offset:4px;border-radius:999px}
+.estimator-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0}
+.estimator-results>div{display:grid;gap:7px;min-width:0;padding:13px 14px;border:1px solid rgba(94,119,167,.16);border-radius:15px;background:rgba(255,255,255,.62)}
+.estimator-results span{color:#62728d;font-size:.66rem;line-height:1.35}
+.estimator-results strong{color:#2c466e;font:700 clamp(1rem,2vw,1.34rem)/1.2 Fraunces,Georgia,serif;overflow-wrap:anywhere}
+.estimator-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:10px;padding:11px 16px;border:1px solid rgba(84,111,167,.22);border-radius:999px;background:linear-gradient(135deg,#d9f3e8,#e6e3fb);box-shadow:0 9px 22px -14px rgba(50,77,125,.35);color:#29436b;font:750 .72rem/1.2 Inter,Arial,sans-serif;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.estimator-action:hover{transform:translateY(-2px);box-shadow:0 14px 26px -15px rgba(50,77,125,.4)}
+html[data-theme="dark"] .mini-estimator{border-color:rgba(199,215,255,.18);background:linear-gradient(140deg,rgba(18,38,37,.94),rgba(29,31,55,.95) 58%,rgba(48,37,40,.92));box-shadow:0 22px 54px -34px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme="dark"] .mini-estimator-heading h2,html[data-theme="dark"] .estimator-results strong{color:#eef3ff}
+html[data-theme="dark"] .mini-estimator-heading p,html[data-theme="dark"] .estimator-footnote,html[data-theme="dark"] .estimator-slider-label{color:#c4d1e7}
+html[data-theme="dark"] .estimator-slider-label output{color:#c8d7ff}
+html[data-theme="dark"] .estimator-results>div{border-color:rgba(213,225,255,.15);background:rgba(255,255,255,.075)}
+html[data-theme="dark"] .estimator-results span{color:#b4c2dc}
+html[data-theme="dark"] .estimator-action{border-color:rgba(213,225,255,.2);background:linear-gradient(135deg,#c6f3dc,#d7d0ff);color:#142442}
+
+/* Animated SVG workflow wire lies behind accessible Trigger → Logic → Output cards. */
+.automation-flow{position:relative;isolation:isolate}
+.automation-flow-wire{position:absolute;z-index:0;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.automation-flow-wire-path{fill:none;stroke:rgba(103,132,190,.32);stroke-width:1.2;stroke-linecap:round}
+.automation-flow-wire-path--desktop{stroke:rgba(103,132,190,.62);stroke-dasharray:0 22 5 120;animation:automation-wire-pulse 2.2s linear infinite}
+.automation-flow-wire-path--mobile{display:none}
+@keyframes automation-wire-pulse{to{stroke-dashoffset:-54}}
+.automation-flow-step{z-index:1}
+.automation-flow-step:not(:last-child)::after{box-shadow:0 0 0 3px rgba(240,245,255,.7),0 2px 8px rgba(54,79,132,.12)}
+html[data-theme="dark"] .automation-flow-wire-path{stroke:rgba(186,204,255,.34)}
+html[data-theme="dark"] .automation-flow-wire-path--desktop{stroke:rgba(186,204,255,.78)}
+@media(max-width:430px){
+  .automation-flow{padding-left:20px}
+  .automation-flow-wire{left:0;width:15px}
+  .automation-flow-wire-path--desktop{display:none}
+  .automation-flow-wire-path--mobile{display:block;stroke:rgba(103,132,190,.66);stroke-dasharray:0 23 6 90;animation:automation-wire-pulse 2.2s linear infinite}
+  .automation-flow-step:not(:last-child)::after{right:12px}
+  html[data-theme="dark"] .automation-flow-wire-path--mobile{stroke:rgba(186,204,255,.76)}
+}
+
+/* Additive translate does not overwrite existing Hero camera transforms or sticker keyframes. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #sen-stage .sen-stage-body,#sen-stage .sen-stage-portrait,#sen-stage .sen-stage-closeup>img[data-scene-portrait],#sen-stage .sen-stage-character-sticker{translate:var(--hero-parallax-x,0px) var(--hero-parallax-y,0px);transition:translate .22s ease-out}
+  #sen-stage .sen-stage-character-sticker{translate:calc(var(--hero-parallax-x,0px)*.55) calc(var(--hero-parallax-y,0px)*.55)}
+  #main-content #skills .skill-card.skill-flip-card{position:relative}
+  #main-content #skills .skill-card.skill-flip-card::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;opacity:var(--skill-glare,0);background:radial-gradient(18rem 14rem at var(--skill-pointer-x,50%) var(--skill-pointer-y,25%),rgba(255,255,255,.2),transparent 72%);mix-blend-mode:screen;mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 88%);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 88%);transition:opacity .2s ease}
+}
+@media(hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+  #sen-stage .sen-stage-body,#sen-stage .sen-stage-portrait,#sen-stage .sen-stage-closeup>img[data-scene-portrait]{translate:var(--hero-parallax-x,0px) var(--hero-parallax-y,0px);transition:translate .28s ease-out}
+  #sen-stage .sen-stage-character-sticker{translate:calc(var(--hero-parallax-x,0px)*.5) calc(var(--hero-parallax-y,0px)*.5)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero#hello .sen-sticker-hi,.hero#hello .sen-sticker-mood{translate:calc(var(--hero-parallax-x,0px)*.72) calc(var(--hero-parallax-y,0px)*.72);transition:translate .22s ease-out}
+  body:not(.voice-audio-analysed) .voice-wave-bars i{animation:voice-wave-pulse var(--bar-speed,680ms) ease-in-out infinite alternate;animation-delay:var(--bar-delay,0ms)}
+}
+
+/* Optional raw/mastered switch appears only when the featured CMS item has rawAudioUrl. */
+.voice-version-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:9px 11px;border:1px solid rgba(93,116,165,.18);border-radius:999px;background:rgba(255,255,255,.48);color:#5b6c89;font:650 .63rem/1 Inter,Arial,sans-serif}
+.voice-version-switch[hidden]{display:none!important}
+.voice-version-pills{display:inline-flex;gap:3px;padding:3px;border:1px solid rgba(92,113,161,.14);border-radius:999px;background:rgba(255,255,255,.72)}
+.voice-version-pills button{min-height:30px;padding:7px 12px;border:0;border-radius:999px;background:transparent;color:#526582;font:750 .63rem/1 Inter,Arial,sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.voice-version-pills button[aria-pressed="true"]{background:linear-gradient(135deg,#d7f2e5,#e6e1fb);color:#263d61;box-shadow:0 3px 10px rgba(61,83,133,.12)}
+html[data-theme="dark"] .voice-version-switch{border-color:rgba(213,225,255,.16);background:rgba(255,255,255,.07);color:#c3d0e6}
+html[data-theme="dark"] .voice-version-pills{border-color:rgba(213,225,255,.15);background:rgba(0,0,0,.2)}
+html[data-theme="dark"] .voice-version-pills button{color:#c4d0e5}
+html[data-theme="dark"] .voice-version-pills button[aria-pressed="true"]{background:linear-gradient(135deg,#c4f0d9,#d6d0ff);color:#172440}
+.voice-orb{scale:var(--voice-orb-scale,1);transition:scale .08s linear}
+body.voice-audio-analysed .voice-wave-bars i{animation:none!important;transform:scaleY(var(--audio-level,.2))!important;transition:transform .08s linear}
+@media(max-width:390px){.voice-version-switch{align-items:flex-start;flex-direction:column;border-radius:15px}.voice-version-pills{width:100%}.voice-version-pills button{flex:1}}
+
+/* Live repository cards are separate from Admin-managed workflow blueprints. */
+.automation-repository-section{margin:30px 0 24px}
+.automation-repository-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}
+.automation-repository-card{display:flex;min-width:0;min-height:190px;flex-direction:column;padding:17px;border:1px solid rgba(87,111,163,.18);border-radius:19px;background:linear-gradient(145deg,rgba(229,247,239,.9),rgba(255,255,255,.86));box-shadow:0 16px 38px -29px rgba(44,68,111,.27),inset 0 1px 0 rgba(255,255,255,.94)}
+.automation-repository-card:nth-child(3n+2){background:linear-gradient(145deg,rgba(239,235,255,.92),rgba(255,255,255,.87))}
+.automation-repository-card:nth-child(3n){background:linear-gradient(145deg,rgba(255,240,226,.92),rgba(255,255,255,.87))}
+.automation-repository-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.automation-repository-symbol{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(87,111,163,.16);border-radius:11px;background:rgba(255,255,255,.72);color:#425b89;font-size:1.1rem}
+.automation-repository-language{padding:5px 8px;border:1px solid rgba(87,111,163,.16);border-radius:999px;background:rgba(255,255,255,.68);color:#526889;font:650 .54rem/1 'IBM Plex Mono',monospace}
+.automation-repository-card h3{margin:13px 0 6px;color:#2c4269;font:700 1.04rem/1.18 Fraunces,Georgia,serif;overflow-wrap:anywhere}
+.automation-repository-card h3 a{color:inherit;text-decoration:none;text-underline-offset:3px}
+.automation-repository-card h3 a:hover{text-decoration:underline}
+.automation-repository-description{display:-webkit-box;min-height:2.9em;margin:0;color:#596b88;font-size:.71rem;line-height:1.45;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.automation-repository-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:14px;color:#6c7b94;font:600 .54rem/1.3 'IBM Plex Mono',monospace}
+.automation-repository-actions{margin-top:auto;padding-top:13px}
+.automation-repository-link{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:8px 11px;border:1px solid rgba(85,108,160,.2);border-radius:999px;background:rgba(255,255,255,.74);color:#354e78!important;font:700 .59rem/1 'Inter',sans-serif;text-decoration:none}
+.automation-repository-link:hover{transform:translateY(-1px);background:#fff}
+.automation-repository-state,.automation-repository-retry{grid-column:1/-1;justify-self:start;margin:0;padding:14px 16px;border:1px solid rgba(87,111,163,.18);border-radius:14px;background:rgba(255,255,255,.7);color:#536783;font-size:.75rem}
+.automation-repository-retry{cursor:pointer;font:650 .72rem/1.4 Inter,Arial,sans-serif}
+html[data-theme="dark"] .automation-repository-card{border-color:rgba(213,225,255,.17);background:linear-gradient(145deg,rgba(23,39,39,.95),rgba(25,30,50,.95) 58%,rgba(48,37,40,.9));box-shadow:0 18px 44px -30px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme="dark"] .automation-repository-card h3,html[data-theme="dark"] .automation-repository-card h3 a{color:#eef3ff}
+html[data-theme="dark"] .automation-repository-description{color:#c2cee3}
+html[data-theme="dark"] .automation-repository-meta{color:#b1bfd8}
+html[data-theme="dark"] .automation-repository-symbol,html[data-theme="dark"] .automation-repository-language,html[data-theme="dark"] .automation-repository-link,html[data-theme="dark"] .automation-repository-state,html[data-theme="dark"] .automation-repository-retry{border-color:rgba(213,225,255,.16);background:rgba(255,255,255,.08);color:#d5e0f7}
+
+@media(max-width:960px){.automation-repository-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .mini-estimator{margin:22px 0;padding:18px;border-radius:19px}
+  .estimator-results{gap:8px}
+  .estimator-results>div{padding:11px}
+  .estimator-action{width:100%}
+}
+@media(max-width:600px){.automation-repository-grid{grid-template-columns:1fr;gap:10px}.automation-repository-card{min-height:165px;padding:15px}}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-route-enter{animation:none!important}
+  .automation-flow-wire-path--desktop,.automation-flow-wire-path--mobile{animation:none!important}
+  #sen-stage .sen-stage-body,#sen-stage .sen-stage-portrait,#sen-stage .sen-stage-closeup>img[data-scene-portrait],#sen-stage .sen-stage-character-sticker{translate:none!important;transition:none!important}
+  .hero#hello .sen-sticker-hi,.hero#hello .sen-sticker-mood{translate:none!important;transition:none!important}
+  #main-content #skills .skill-card.skill-flip-card::after{display:none}
+  .estimator-action,.voice-version-pills button,.voice-orb,.automation-repository-link,.automation-repository-card{transition:none!important}
+  body:not(.voice-audio-analysed) .voice-wave-bars i{animation:none!important}
+  body.voice-audio-analysed .voice-wave-bars i{transition:none!important}
+}

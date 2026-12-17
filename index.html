@@ -1923,11 +1923,13 @@ html[data-theme="dark"] .peak-tilt:hover{box-shadow:0 28px 70px -34px rgba(0,0,0
   <link rel="stylesheet" href="portfolio-mobile-performance.css?v=20261026-1">
   <link rel="stylesheet" href="portfolio-voice-studio.css?v=20261217-1">
   <link rel="stylesheet" href="portfolio-background-restore.css?v=20261216-1">
-  <link rel="stylesheet" href="portfolio-detail-views.css?v=20261217-2">
+  <link rel="stylesheet" href="portfolio-detail-views.css?v=20261218-1">
   <link rel="stylesheet" href="portfolio-skill-cards.css?v=20261217-1">
+  <link rel="stylesheet" href="portfolio-interaction-enhancements.css?v=20261218-2">
   <script src="portfolio-ai-guide.js?v=20261024-3" defer></script>
-  <script src="portfolio-voice-studio.js?v=20261217-1" defer></script>
-  <script src="portfolio-detail-views.js?v=20261217-2" defer></script>
+  <script src="portfolio-voice-studio.js?v=20261218-2" defer></script>
+  <script src="portfolio-detail-views.js?v=20261218-2" defer></script>
+  <script src="portfolio-interaction-enhancements.js?v=20261218-2" defer></script>
 </head>
 <body>
 
@@ -2298,6 +2300,7 @@ html[data-theme="dark"] .peak-tilt:hover{box-shadow:0 28px 70px -34px rgba(0,0,0
         <div class="voice-player-art" aria-hidden="true">
           <span class="voice-player-overline">VOICE / 01 · MASTER REEL</span>
           <div class="voice-orb-wrap"><div class="voice-orb"><span class="voice-orb-core"></span></div></div>
+          <span class="voice-preview-state" id="voice-preview-state">Studio Preview: Animated Waveform</span>
           <div class="voice-wave-bars" id="voice-wave-bars"></div>
           <span class="voice-player-footnote">AUDIO STUDIO · HEADPHONES RECOMMENDED</span>
         </div>
@@ -2318,6 +2321,10 @@ html[data-theme="dark"] .peak-tilt:hover{box-shadow:0 28px 70px -34px rgba(0,0,0
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6M19.5 6.5a9 9 0 0 1 0 11"/></svg>
             </button>
           </div>
+          <div class="voice-version-switch" id="voice-version-switch" role="group" aria-label="Compare raw and mastered audio" hidden>
+            <span>Compare audio</span>
+            <div class="voice-version-pills"><button type="button" data-audio-version="mastered" aria-pressed="true">Mastered</button><button type="button" data-audio-version="raw" aria-pressed="false">Raw</button></div>
+          </div>
           <p class="voice-player-status" id="voice-player-status" role="status" aria-live="polite">Select a demo to listen. Audio samples will appear here as they’re added.</p>
           <audio id="voice-audio" preload="none"></audio>
         </div>
@@ -2327,6 +2334,14 @@ html[data-theme="dark"] .peak-tilt:hover{box-shadow:0 28px 70px -34px rgba(0,0,0
         <p data-en="One player, one active track—select a card to switch demos." data-hi="एक प्लेयर, एक समय में एक ट्रैक—डेमो बदलने के लिए कार्ड चुनें।">One player, one active track—select a card to switch demos.</p>
       </div>
       <div class="voice-demo-grid" id="voice-demo-grid" aria-label="Voice demo formats"></div>
+
+      <section class="mini-estimator voice-estimator" id="voice-estimator" aria-labelledby="voice-estimator-title">
+        <div class="mini-estimator-heading"><span class="automation-section-kicker">QUICK ESTIMATE</span><h2 id="voice-estimator-title">Script Time &amp; Turnaround Estimator</h2><p>Planning estimate at about 130 spoken words per minute.</p></div>
+        <label class="estimator-slider-label" for="voice-word-count"><span>Script length</span><output id="voice-word-count-output" for="voice-word-count">250 words</output></label>
+        <input class="estimator-range" id="voice-word-count" type="range" min="50" max="1000" step="10" value="250">
+        <div class="estimator-results"><div><span>Estimated audio</span><strong id="voice-duration-estimate">~1 min 55 sec</strong></div><div><span>Typical delivery</span><strong id="voice-turnaround-estimate">24 Hours</strong></div></div>
+        <button class="estimator-action" id="voice-use-estimate" type="button">Use in Booking Form ↓</button>
+      </section>
 
       <form class="voice-inquiry js-voice-inquiry" id="voice-inquiry-form-voice">
         <h3>Book a Voice Over / Send Script</h3>
@@ -2367,6 +2382,24 @@ html[data-theme="dark"] .peak-tilt:hover{box-shadow:0 28px 70px -34px rgba(0,0,0
         <span class="automation-github-copy"><span class="automation-section-kicker">OPEN SOURCE &amp; CODE</span><strong>Open Source &amp; Code on GitHub</strong><small>Explore public repositories and project experiments by @iyashchaudhary.</small></span>
         <span class="automation-github-cta">View GitHub Profile (@iyashchaudhary) ↗</span>
       </a>
+      <section class="automation-repository-section" aria-labelledby="automation-repository-title">
+        <div class="automation-section-heading">
+          <span class="automation-section-kicker">PUBLIC REPOSITORIES · LIVE SYNC</span>
+          <h2 id="automation-repository-title">Live from GitHub (@iyashchaudhary)</h2>
+          <p>Recent public projects, pulled directly from GitHub and refreshed when this page opens.</p>
+        </div>
+        <div class="automation-repository-grid" id="automation-github-repos" aria-live="polite"><p class="automation-repository-state">Loading public repositories…</p></div>
+      </section>
+      <section class="mini-estimator automation-estimator" id="automation-estimator" aria-labelledby="automation-estimator-title">
+        <div class="mini-estimator-heading"><span class="automation-section-kicker">PLAN YOUR IMPACT</span><h2 id="automation-estimator-title">Hours Saved Calculator</h2><p>Estimate team time returned by automating recurring manual work.</p></div>
+        <div class="estimator-control-grid">
+          <div><label class="estimator-slider-label" for="automation-daily-minutes"><span>Daily manual work</span><output id="automation-daily-output" for="automation-daily-minutes">60 min / person</output></label><input class="estimator-range" id="automation-daily-minutes" type="range" min="15" max="240" step="15" value="60"></div>
+          <div><label class="estimator-slider-label" for="automation-team-size"><span>Team size</span><output id="automation-team-output" for="automation-team-size">3 people</output></label><input class="estimator-range" id="automation-team-size" type="range" min="1" max="10" step="1" value="3"></div>
+        </div>
+        <div class="estimator-results"><div><span>Estimated hours saved / month</span><strong id="automation-monthly-hours">66 h</strong></div><div><span>Estimated hours saved / year</span><strong id="automation-yearly-hours">792 h</strong></div></div>
+        <p class="estimator-footnote">Estimate uses 22 workdays/month and assumes the selected task is automated end-to-end.</p>
+        <button class="estimator-action" id="automation-request-estimate" type="button">Request This Automation ↓</button>
+      </section>
       <form class="voice-inquiry automation-inquiry" id="automation-inquiry-form">
         <h2>Build a Custom Automation</h2>
         <p class="voice-inquiry-intro">Share the repetitive process you want to improve. Your brief opens in WhatsApp for review; nothing sends automatically.</p>

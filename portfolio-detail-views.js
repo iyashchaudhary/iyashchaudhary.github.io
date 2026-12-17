@@ -50,6 +50,14 @@
       top.append(makeNode('span', 'automation-project-status', project.status || 'Blueprint'));
       const title = makeNode('h3', '', project.title || project.category || 'Automation build');
       const flow = makeNode('ol', 'automation-flow');
+      const wire = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      wire.setAttribute('class', 'automation-flow-wire');
+      wire.setAttribute('viewBox', '0 0 100 100');
+      wire.setAttribute('preserveAspectRatio', 'none');
+      wire.setAttribute('aria-hidden', 'true');
+      wire.setAttribute('focusable', 'false');
+      wire.innerHTML = '<path class="automation-flow-wire-path automation-flow-wire-path--desktop" d="M16 50 H84"/><path class="automation-flow-wire-path automation-flow-wire-path--mobile" d="M50 5 V95"/>';
+      flow.appendChild(wire);
       const flowParts = [
         ['TRIGGER', project.trigger],
         ['N8N / AI LOGIC', project.process],
@@ -92,6 +100,62 @@
       fragment.appendChild(card);
     });
     grid.replaceChildren(fragment);
+  }
+
+  let githubReposLoaded = false;
+  async function loadGitHubRepositories() {
+    const grid = document.getElementById('automation-github-repos');
+    if (!grid || githubReposLoaded) return;
+    githubReposLoaded = true;
+    try {
+      const response = await fetch('https://api.github.com/users/iyashchaudhary/repos?sort=updated&per_page=8', {
+        headers: { Accept: 'application/vnd.github+json' }
+      });
+      if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+      const repos = await response.json();
+      if (!Array.isArray(repos)) throw new Error('Unexpected repository response');
+      const visible = repos.filter(repo => repo && !repo.archived && safeExternalURL(repo.html_url)).slice(0, 8);
+      if (!visible.length) {
+        grid.replaceChildren(makeNode('p', 'automation-repository-state', 'No public repositories are available to display yet.'));
+        return;
+      }
+      const fragment = document.createDocumentFragment();
+      visible.forEach(repo => {
+        const card = makeNode('article', 'automation-repository-card');
+        const head = makeNode('div', 'automation-repository-card-head');
+        head.append(makeNode('span', 'automation-repository-symbol', '⌘'));
+        if (repo.language) head.append(makeNode('span', 'automation-repository-language', repo.language));
+        const title = makeNode('h3', '');
+        const titleLink = makeNode('a', '', repo.name || repo.full_name || 'Repository');
+        titleLink.href = safeExternalURL(repo.html_url);
+        titleLink.target = '_blank';
+        titleLink.rel = 'noopener noreferrer';
+        title.appendChild(titleLink);
+        const description = makeNode('p', 'automation-repository-description', repo.description || 'Public project by @iyashchaudhary.');
+        const meta = makeNode('div', 'automation-repository-meta');
+        const updated = repo.updated_at ? new Date(repo.updated_at) : null;
+        const updatedLabel = updated && Number.isFinite(updated.getTime())
+          ? `Updated ${new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric' }).format(updated)}`
+          : 'Public repository';
+        meta.append(makeNode('span', '', updatedLabel));
+        meta.append(makeNode('span', '', `${Number(repo.stargazers_count) || 0} stars`));
+        const actions = makeNode('div', 'automation-repository-actions');
+        const link = makeNode('a', 'automation-repository-link', 'View repository ↗');
+        link.href = safeExternalURL(repo.html_url);
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        actions.appendChild(link);
+        card.append(head, title, description, meta, actions);
+        fragment.appendChild(card);
+      });
+      grid.replaceChildren(fragment);
+    } catch (_) {
+      githubReposLoaded = false;
+      const retry = makeNode('button', 'automation-repository-retry', 'Could not load repositories. Tap to retry.');
+      retry.type = 'button';
+      retry.addEventListener('click', () => { retry.disabled = true; retry.textContent = 'Retrying…'; loadGitHubRepositories(); });
+      grid.replaceChildren(retry);
+    }
   }
 
   function configureAutomationPreview() {
@@ -164,6 +228,7 @@
   function renderRoute() {
     const rawHash = window.location.hash.replace(/^#/, '');
     const route = rawHash === '/voice' ? 'voice' : rawHash === '/automation' ? 'automation' : 'home';
+    const scrollBehavior = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth';
     const wasDetail = currentView !== 'home';
     const isDetail = route !== 'home';
 
@@ -171,6 +236,7 @@
     if (footer) footer.hidden = isDetail;
     voiceView.hidden = route !== 'voice';
     automationView.hidden = route !== 'automation';
+    const activeView = route === 'voice' ? voiceView : route === 'automation' ? automationView : home;
     document.body.classList.toggle('portfolio-detail-mode', isDetail);
     document.body.dataset.portfolioRoute = route;
 
@@ -178,16 +244,22 @@
     else if (route === 'automation') document.title = 'AI & Automation — Yash Chaudhary';
     else document.title = homeTitle;
 
-    if (route === 'automation') renderAutomationProjects();
+    if (route === 'automation') { renderAutomationProjects(); loadGitHubRepositories(); }
     if (isDetail) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      window.scrollTo({ top: 0, left: 0, behavior: scrollBehavior });
     } else if (wasDetail) {
       const id = rawHash.replace(/^\//, '');
       requestAnimationFrame(() => {
         const target = id && document.getElementById(id);
-        if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
-        else window.scrollTo(0, 0);
+        if (target) target.scrollIntoView({ block: 'start', behavior: scrollBehavior });
+        else window.scrollTo({ top: 0, left: 0, behavior: scrollBehavior });
       });
+    }
+    if (activeView) {
+      activeView.classList.remove('portfolio-route-enter');
+      void activeView.offsetWidth;
+      activeView.classList.add('portfolio-route-enter');
+      window.setTimeout(() => activeView.classList.remove('portfolio-route-enter'), 360);
     }
     currentView = route;
   }
