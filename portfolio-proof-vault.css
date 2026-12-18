@@ -24,3 +24,46 @@ html:not([data-theme="dark"]) #main-content #credentials-container .proof-summar
 html:not([data-theme="dark"]) #main-content #credentials-container .proof-action:hover,
 html:not([data-theme="dark"]) #main-content #credentials-container .proof-summary a:hover{color:#0f172a!important;text-decoration:underline}
 html:not([data-theme="dark"]) #main-content #credentials-container .proof-tags span{background:#f8fafc!important;border-color:#cbd5e1!important}
+
+/* Final Day Mode pass: crisp frosted folio headers, legible controls and evidence cards. */
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-folio{
+  --folio-accent:#10b981;--folio-icon:#047857;--folio-icon-bg:#d1fae5;
+  border:1px solid rgba(15,23,42,.10);border-radius:20px;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 10px 30px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.98)
+}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-folio[data-folio="voice"]{--folio-accent:#10b981;--folio-icon:#047857;--folio-icon-bg:#d1fae5}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-folio[data-folio="tech"]{--folio-accent:#6366f1;--folio-icon:#4338ca;--folio-icon-bg:#e0e7ff}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-folio[data-folio="finance"]{--folio-accent:#d97706;--folio-icon:#1e293b;--folio-icon-bg:#fef3c7}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-folio[data-folio="strategy"]{--folio-accent:#7c3aed;--folio-icon:#6d28d9;--folio-icon-bg:#ede9fe}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-folder{
+  color:#0f172a!important;-webkit-text-fill-color:#0f172a!important;background:rgba(255,255,255,.92)!important;
+  border:1px solid rgba(15,23,42,.10);border-radius:18px 18px 0 0;
+  box-shadow:0 10px 30px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-folder:before{background:var(--folio-accent);box-shadow:0 0 12px color-mix(in srgb,var(--folio-accent) 25%,transparent)}
+html:not([data-theme="dark"]) #main-content #credentials-container [data-folio="finance"] .proof-folder:before{background:linear-gradient(180deg,#0f172a,#d97706)}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-folder-icon{background:var(--folio-icon-bg)!important;color:var(--folio-icon)!important;-webkit-text-fill-color:var(--folio-icon)!important;border-color:color-mix(in srgb,var(--folio-icon) 20%,transparent)!important}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-folder-title small{color:#475569!important;-webkit-text-fill-color:#475569!important}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-folder-title strong{color:#0f172a!important;-webkit-text-fill-color:#0f172a!important}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-chevron{color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-count{background:#f1f5f9!important;color:#0f172a!important;-webkit-text-fill-color:#0f172a!important;border:1px solid #cbd5e1!important}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-filter{background:#f8fafc!important;color:#334155!important;-webkit-text-fill-color:#334155!important;border-color:#cbd5e1!important}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-filter[aria-pressed="true"]{background:#0f172a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#0f172a!important;box-shadow:0 3px 10px rgba(15,23,42,.18)}
+#main-content #credentials-container .proof-card.is-filtered-out{display:none!important}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-card{background:#fff!important;border:1px solid #e2e8f0!important;color:#0f172a!important;-webkit-text-fill-color:#0f172a!important;box-shadow:0 8px 22px rgba(15,23,42,.055)}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-card h4{color:#0f172a!important;-webkit-text-fill-color:#0f172a!important}
+html:not([data-theme="dark"]) #main-content #credentials-container :is(.proof-issuer,.proof-summary-text,.proof-date,.proof-summary p,.proof-tags span,.proof-empty,.proof-outcome){color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-type{background:#e0e7ff!important;color:#312e81!important;-webkit-text-fill-color:#312e81!important;border:1px solid #c7d2fe!important}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-status{background:#dcfce7!important;color:#166534!important;-webkit-text-fill-color:#166534!important;border:1px solid #bbf7d0!important}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-date{color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-tags span{background:#f1f5f9!important;border-color:#cbd5e1!important;color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:not([data-theme="dark"]) #main-content #credentials-container .proof-action,html:not([data-theme="dark"]) #main-content #credentials-container .proof-summary a{color:#065f46!important;-webkit-text-fill-color:#065f46!important}
+#main-content #credentials .sec-head h2{text-shadow:0 2px 14px rgba(15,23,42,.34)}
+#main-content #credentials .sec-desc{text-shadow:0 1px 10px rgba(15,23,42,.36)}
+#main-content #credentials-container .proof-thumb{display:grid;place-items:center;box-sizing:border-box;width:100%;height:auto;min-height:0;aspect-ratio:auto;padding:12px;overflow:hidden;background:#fff;border:1px solid #e2e8f0;border-radius:12px;pointer-events:auto;cursor:zoom-in}
+#main-content #credentials-container .proof-thumb img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;object-position:center;pointer-events:none;transform:none!important}
+#main-content #credentials-container .proof-thumb:focus-visible{outline:3px solid #6366f1;outline-offset:3px}
+body .proof-lightbox,body .proof-lightbox figure,body .proof-lightbox img{pointer-events:auto}
+@media(prefers-reduced-motion:reduce){#main-content #credentials-container .proof-thumb img{transition:none!important;transform:none!important}}
