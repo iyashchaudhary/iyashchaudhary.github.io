@@ -236,6 +236,8 @@ html[data-theme] body #main-content #skills .skill-card--automation .skill-card-
   mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,#000 60%,rgba(0,0,0,.94) 82%,transparent 100%);
   filter:drop-shadow(0 14px 20px rgba(0,0,0,.48));
 }
+html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual img{filter:grayscale(.52) sepia(.36) saturate(.80) drop-shadow(0 14px 20px rgba(0,0,0,.48))}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual img{filter:grayscale(.62) saturate(.72) hue-rotate(6deg) drop-shadow(0 14px 20px rgba(0,0,0,.48))}
 html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-cue:not(.skill-flip-cue--back),
 html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-cue:not(.skill-flip-cue--back){
   justify-content:center;margin-top:0!important;color:rgba(255,255,255,.48)!important;
