@@ -291,7 +291,8 @@
     const isMobile = touchLayout.matches;
     document.body.classList.toggle('portfolio-scrolled', y > viewport * 0.55);
     const route = document.body.dataset.portfolioRoute;
-    const detailMode = y > cachedHeroHeight * 0.78 || route === 'voice' || route === 'automation';
+    // Route mode is reserved for dedicated detail pages; scrolling the homepage must keep its fixed stage alive.
+    const detailMode = route === 'voice' || route === 'automation';
     document.body.classList.toggle('portfolio-detail-mode', detailMode);
     if (detailMode) { if (idleRaf) stopIdleMotion(); }
     else if (!idleRaf && !reduceMotion.matches) startIdleMotion();
