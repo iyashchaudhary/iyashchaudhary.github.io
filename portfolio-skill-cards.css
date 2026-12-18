@@ -277,3 +277,249 @@ html[data-theme] body #main-content #skills .skill-card--voice .skill-explore-li
 html[data-theme] body #main-content #skills .skill-card--automation .skill-explore-link:focus-visible{outline:2px solid #f4f3ef!important;outline-offset:4px}
 @keyframes skill-cinema-aura{0%,100%{opacity:.45;transform:translateZ(0) scale(.94)}50%{opacity:.82;transform:translateZ(0) scale(1.06)}}
 @media(prefers-reduced-motion:reduce){html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual::after,html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual::after{animation:none;opacity:.6}}
+
+
+/* Flagship cinematic refinement — strictly limited to Voice and Automation cards. */
+html[data-theme] body #main-content #skills .skill-card.skill-flip-card.skill-card--voice,
+html[data-theme] body #main-content #skills .skill-card.skill-flip-card.skill-card--automation{
+  --cinema-accent:#E8C07D;
+  --cinema-accent-bright:#F5B971;
+  --cinema-cta-border:rgba(232,192,125,.35);
+  --cinema-rim:rgba(245,158,11,.16);
+  min-height:406px!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  border-radius:22px!important;
+  box-shadow:0 26px 66px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.025)!important;
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s ease,border-color .3s ease!important;
+}
+html[data-theme] body #main-content #skills .skill-card.skill-flip-card.skill-card--voice{
+  --cinema-accent:#E8C07D;
+  --cinema-accent-bright:#F5B971;
+  --cinema-cta-border:rgba(232,192,125,.35);
+  --cinema-rim:rgba(245,158,11,.16);
+  background:radial-gradient(ellipse 76% 50% at 50% 34%,rgba(245,158,11,.16),transparent 72%),linear-gradient(145deg,#0B0B0D 0%,#12100E 56%,#090909 100%)!important;
+}
+html[data-theme] body #main-content #skills .skill-card.skill-flip-card.skill-card--automation{
+  --cinema-accent:#93C5FD;
+  --cinema-accent-bright:#DCE7F7;
+  --cinema-cta-border:rgba(147,197,253,.35);
+  --cinema-rim:rgba(96,165,250,.16);
+  background:radial-gradient(ellipse 76% 50% at 50% 34%,rgba(96,165,250,.16),transparent 72%),linear-gradient(145deg,#090B10 0%,#0F131A 56%,#080A0F 100%)!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-face,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-face{
+  background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 42%)!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-back,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-back{
+  justify-content:center!important;
+  padding:26px!important;
+  background:linear-gradient(155deg,rgba(24,22,19,.98),rgba(9,10,13,.99))!important;
+}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-back{
+  background:linear-gradient(155deg,rgba(17,23,32,.98),rgba(8,10,15,.99))!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-front-top,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-front-top{
+  position:relative;z-index:5;min-height:31px;padding-bottom:8px;
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-front-top .skill-flip-index,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-front-top .skill-flip-index{
+  display:inline-flex;align-items:center;
+  color:rgba(255,255,255,.64)!important;-webkit-text-fill-color:rgba(255,255,255,.64)!important;
+  font:500 .64rem/1.2 'IBM Plex Mono',monospace!important;letter-spacing:.16em!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-front-top .skill-flip-index::before,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-front-top .skill-flip-index::before{
+  content:"";display:inline-block;width:6px;height:6px;margin:0 8px 1px 0;border-radius:50%;
+  background:var(--cinema-accent);box-shadow:0 0 8px var(--cinema-accent);
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-front-top .skill-flip-index::after,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-front-top .skill-flip-index::after{
+  color:rgba(255,255,255,.56)!important;letter-spacing:.16em;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-card-kicker::after,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-card-kicker::after{
+  color:rgba(255,255,255,.44)!important;font:500 .58rem/1.2 'IBM Plex Mono',monospace!important;letter-spacing:.16em!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual{
+  position:relative;z-index:1;display:grid;place-items:center;
+  flex:0 0 138px!important;width:calc(100% + 40px)!important;height:138px!important;
+  margin:-22px -20px -6px!important;overflow:hidden!important;
+  background:radial-gradient(ellipse at 50% 54%,var(--cinema-rim),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.018),transparent 78%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 59%,rgba(0,0,0,.82) 81%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 59%,rgba(0,0,0,.82) 81%,transparent 100%);
+  pointer-events:none;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual::before,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual::before{
+  inset:8% 17% 8%!important;filter:blur(20px)!important;opacity:.62!important;pointer-events:none;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual img,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual img{
+  width:148px!important;height:148px!important;object-fit:contain;
+  -webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 62%,rgba(0,0,0,.9) 84%,transparent 100%);
+  mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 62%,rgba(0,0,0,.9) 84%,transparent 100%);
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.55));
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual img{
+  filter:grayscale(.48) sepia(.36) saturate(.78) drop-shadow(0 14px 22px rgba(0,0,0,.55));
+  animation-duration:6.2s!important;
+}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual img{
+  filter:grayscale(.48) saturate(.78) hue-rotate(10deg) drop-shadow(0 14px 22px rgba(0,0,0,.55));
+  animation-duration:6.6s!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-front h3,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-front h3{
+  color:#F8FAFC!important;-webkit-text-fill-color:#F8FAFC!important;
+  font:600 clamp(1.34rem,2vw,1.72rem)/1.08 Fraunces,Georgia,serif!important;
+  letter-spacing:-.035em!important;text-shadow:0 2px 18px rgba(0,0,0,.28);
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-front h3::after,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-front h3::after{
+  display:block;margin-top:8px;color:rgba(255,255,255,.63);-webkit-text-fill-color:rgba(255,255,255,.63);
+  font:400 .76rem/1.35 Inter,Arial,sans-serif;letter-spacing:.005em;text-shadow:none;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-front h3::after{content:"Deep-voice narration, ads & character dubbing"}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-front h3::after{content:"n8n workflows, webhooks & AI agent systems"}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-card-tags,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-card-tags{
+  gap:6px!important;margin-top:2px!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-card-tags span,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-card-tags span{
+  min-height:24px;padding:5px 9px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:999px!important;
+  background:rgba(255,255,255,.04)!important;color:rgba(255,255,255,.72)!important;-webkit-text-fill-color:rgba(255,255,255,.72)!important;
+  font:500 11px/1.15 Inter,Arial,sans-serif!important;letter-spacing:.025em!important;box-shadow:none!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-cue:not(.skill-flip-cue--back),
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-cue:not(.skill-flip-cue--back){
+  width:auto!important;margin:0 0 2px auto!important;justify-content:flex-end!important;
+  color:rgba(255,255,255,.48)!important;-webkit-text-fill-color:rgba(255,255,255,.48)!important;
+  font:500 .65rem/1.25 Inter,Arial,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-cue:not(.skill-flip-cue--back)::before,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-cue:not(.skill-flip-cue--back)::before{
+  content:"Details";font:500 .65rem/1.25 Inter,Arial,sans-serif;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-cue:not(.skill-flip-cue--back)::after,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-cue:not(.skill-flip-cue--back)::after{
+  content:"↻";font:500 .82rem/1 Inter,Arial,sans-serif;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-back-title,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-back-title{
+  color:#F8FAFC!important;-webkit-text-fill-color:#F8FAFC!important;
+  font:600 .7rem/1.3 'IBM Plex Mono',monospace!important;letter-spacing:.14em!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-back .skill-level,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-back .skill-level{
+  border:1px solid var(--cinema-cta-border)!important;background:rgba(255,255,255,.055)!important;
+  color:var(--cinema-accent-bright)!important;-webkit-text-fill-color:var(--cinema-accent-bright)!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-back .skill-desc,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-back .skill-desc{
+  color:rgba(255,255,255,.77)!important;-webkit-text-fill-color:rgba(255,255,255,.77)!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-explore-link,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-explore-link{
+  position:relative!important;z-index:10!important;pointer-events:auto!important;isolation:isolate;
+  align-self:stretch!important;display:flex!important;align-items:center;justify-content:space-between;gap:12px;
+  width:auto!important;min-height:48px;margin:0 16px 16px!important;padding:12px 16px!important;
+  border:1px solid var(--cinema-cta-border)!important;border-radius:12px!important;
+  background:rgba(255,255,255,.06)!important;color:#F8FAFC!important;-webkit-text-fill-color:#F8FAFC!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;
+  font:600 .76rem/1.2 Inter,Arial,sans-serif!important;letter-spacing:.01em!important;
+  text-decoration:none!important;transition:background .24s ease,color .24s ease,border-color .24s ease,transform .24s ease,box-shadow .24s ease!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-explore-link span,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-explore-link span{
+  color:inherit!important;-webkit-text-fill-color:currentColor!important;transition:transform .24s ease!important;
+}
+html[data-theme] body #main-content #skills .skill-card--voice[data-flipped="true"] .skill-explore-link,
+html[data-theme] body #main-content #skills .skill-card--automation[data-flipped="true"] .skill-explore-link{
+  opacity:0;visibility:hidden;pointer-events:none;
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html[data-theme] body #main-content #skills .skill-card--voice:hover,
+  html[data-theme] body #main-content #skills .skill-card--automation:hover{
+    transform:perspective(1200px) rotateX(var(--skill-tilt-x,0deg)) rotateY(var(--skill-tilt-y,0deg)) translateY(-2px)!important;
+  }
+  html[data-theme] body #main-content #skills .skill-card--voice:hover{box-shadow:0 30px 72px rgba(0,0,0,.48),0 0 30px rgba(232,192,125,.11),inset 0 1px 0 rgba(255,255,255,.18)!important}
+  html[data-theme] body #main-content #skills .skill-card--automation:hover{box-shadow:0 30px 72px rgba(0,0,0,.48),0 0 30px rgba(96,165,250,.12),inset 0 1px 0 rgba(255,255,255,.18)!important}
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-explore-link:hover,
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-explore-link:focus-visible{background:linear-gradient(115deg,#E8C07D,#F5B971)!important;border-color:#F5B971!important;color:#0B0B0D!important;-webkit-text-fill-color:#0B0B0D!important;box-shadow:0 8px 26px rgba(232,192,125,.16)!important;transform:translateY(-1px)!important}
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-explore-link:hover,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-explore-link:focus-visible{background:linear-gradient(115deg,#93C5FD,#DCE7F7)!important;border-color:#DCE7F7!important;color:#0B0B0D!important;-webkit-text-fill-color:#0B0B0D!important;box-shadow:0 8px 26px rgba(147,197,253,.15)!important;transform:translateY(-1px)!important}
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-explore-link:hover span,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-explore-link:hover span{transform:translateX(5px)!important}
+  html[data-theme] body #main-content #skills .skill-card--voice:hover::after,
+  html[data-theme] body #main-content #skills .skill-card--automation:hover::after{opacity:.34;transform:translate3d(18%,0,1px) rotate(8deg)}
+}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-explore-link:active,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-explore-link:active{background:linear-gradient(115deg,var(--cinema-accent),var(--cinema-accent-bright))!important;color:#0B0B0D!important;-webkit-text-fill-color:#0B0B0D!important}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-explore-link:focus-visible,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-explore-link:focus-visible{outline:2px solid var(--cinema-accent-bright)!important;outline-offset:3px}
+@media(max-width:760px),(pointer:coarse){
+  html[data-theme] body #main-content #skills .skill-card.skill-flip-card.skill-card--voice,
+  html[data-theme] body #main-content #skills .skill-card.skill-flip-card.skill-card--automation{min-height:388px!important}
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-face,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-face{padding:17px!important;gap:8px!important}
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual{flex-basis:122px!important;height:122px!important;width:calc(100% + 34px)!important;margin:-17px -17px -5px!important}
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual img,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual img{width:132px!important;height:132px!important}
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-explore-link,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-explore-link{min-height:46px;margin:0 13px 13px!important;padding:11px 13px!important}
+}
+@media(max-width:380px){
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual{flex-basis:108px!important;height:108px!important}
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual img,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual img{width:120px!important;height:120px!important}
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-front h3::after,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-front h3::after{font-size:.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-theme] body #main-content #skills .skill-card--voice,
+  html[data-theme] body #main-content #skills .skill-card--automation,
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-explore-link,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-explore-link,
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-explore-link span,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-explore-link span{transition:none!important;animation:none!important}
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual::before,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual::before,
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual::after,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual::after,
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual img,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual img{animation:none!important}
+}
+
+
+/* Final preview refinements: keep the existing Skills grid and fit compact copy cleanly. */
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-cue:not(.skill-flip-cue--back),
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-cue:not(.skill-flip-cue--back){font-size:0!important}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-front h3::after,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-front h3::after{font-size:clamp(.64rem,.72vw,.72rem);white-space:nowrap}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual{flex-basis:154px!important;height:154px!important}
+html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual img,
+html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual img{width:170px!important;height:170px!important}
+@media(max-width:760px){
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual{flex-basis:122px!important;height:122px!important;width:calc(100% + 34px)!important;margin:-17px -17px -5px!important}
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual img,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual img{width:136px!important;height:136px!important}
+}
+@media(max-width:380px){
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual{flex-basis:108px!important;height:108px!important}
+  html[data-theme] body #main-content #skills .skill-card--voice .skill-card-visual img,
+  html[data-theme] body #main-content #skills .skill-card--automation .skill-card-visual img{width:120px!important;height:120px!important}
+}
+
+/* Compact poster taglines stay legible on the existing four-column card width. */
+html[data-theme] body #main-content #skills .skill-card--voice .skill-flip-front h3::after{content:"Deep voice · ads · character dubbing"}
+html[data-theme] body #main-content #skills .skill-card--automation .skill-flip-front h3::after{content:"n8n · webhooks · AI agent systems"}
