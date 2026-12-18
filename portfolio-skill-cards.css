@@ -129,7 +129,7 @@ html[data-theme] body #main-content #skills .skill-card--automation .skill-explo
 #main-content #skills .skill-explore-link{position:relative;z-index:3;transform:translateZ(30px);transform-style:preserve-3d}
 #main-content #skills .skill-card:after{content:"";position:absolute;inset:-45% -70%;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.22) 49%,rgba(255,255,255,.04) 53%,transparent 60%);transform:translate3d(-18%,0,1px) rotate(8deg);transition:opacity .28s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
 #main-content #skills .skill-card--voice .skill-card-visual:before{animation:skill-mic-rings 4s ease-out infinite}
-#main-content #skills .skill-card--automation .skill-card-visual:before{animation:skill-chip-orbit 8s linear infinite,skill-core-breathe 3.6s ease-in-out infinite}
+#main-content #skills .skill-card--automation .skill-card-visual:before{animation:skill-chip-orbit 8s ease-in-out infinite}
 #main-content #skills .skill-card--finance .skill-card-visual svg{animation:skill-finance-float 4.8s ease-in-out infinite}
 #main-content #skills .skill-card--excel .skill-card-visual svg{animation:skill-excel-float 5.2s ease-in-out infinite}
 #main-content #skills .skill-card--finance .skill-card-visual:after{background:linear-gradient(100deg,transparent,rgba(255,239,175,.7),transparent);height:72%;left:14%;right:14%;bottom:14%;border-radius:12px;filter:blur(3px);opacity:0;animation:skill-chart-glint 4.8s ease-in-out infinite}
@@ -144,10 +144,9 @@ html[data-theme] body #main-content #skills .skill-card--automation .skill-explo
 @keyframes skill-pedestal{0%,100%{transform:translateZ(2px) scaleX(.84);opacity:.64}50%{transform:translateZ(2px) scaleX(1.08);opacity:1}}
 @keyframes skill-levitate{0%,100%{transform:translate3d(0,1px,10px) rotate(-1deg)}50%{transform:translate3d(0,-7px,16px) rotate(1deg)}}
 @keyframes skill-chip-float{0%,100%{transform:translate3d(0,1px,10px) rotateY(-2deg)}50%{transform:translate3d(0,-6px,18px) rotateY(2deg)}}
-@keyframes skill-mic-rings{0%{box-shadow:0 0 0 0 rgba(73,241,181,.34)}75%,100%{box-shadow:0 0 0 15px rgba(73,241,181,0),0 0 0 27px rgba(73,241,181,0)}}
+@keyframes skill-mic-rings{0%,100%{transform:translateZ(0) scale(.96);opacity:.62}50%{transform:translateZ(0) scale(1.04);opacity:.9}}
 @keyframes skill-soundwave{0%{transform:translateZ(4px) scale(.72);opacity:.7}75%,100%{transform:translateZ(4px) scale(1.16);opacity:0}}
-@keyframes skill-chip-orbit{0%,100%{filter:blur(13px) hue-rotate(0deg)}50%{filter:blur(16px) hue-rotate(18deg)}}
-@keyframes skill-core-breathe{0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes skill-chip-orbit{0%,100%{transform:translateZ(0) scale(.97);opacity:.7}50%{transform:translateZ(0) scale(1.04);opacity:1}}
 @keyframes skill-orbit{to{transform:rotate(360deg)}}
 @keyframes skill-finance-float{0%,100%{transform:translate3d(0,1px,10px)}50%{transform:translate3d(0,-5px,17px)}}
 @keyframes skill-finance-aura{0%,100%{opacity:.56}50%{opacity:1}}
