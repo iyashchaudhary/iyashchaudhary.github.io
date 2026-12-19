@@ -263,3 +263,138 @@ html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-next-mileston
   #experience .exp-role-card,#experience .exp-role-chevron,#focus .focus-roadmap-card{transition:none!important}
   #focus .focus-roadmap-card:hover{transform:none}
 }
+
+/* Day Mode contrast repair: scoped to Experience and Current Focus only. */
+html:is([data-theme="light"],[data-theme="morning"]) #experience .experience-proof-item{
+  background:rgba(255,255,255,.90)!important;border:1px solid rgba(15,23,42,.12)!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .experience-proof-item strong{
+  color:#0F172A!important;-webkit-text-fill-color:#0F172A!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .experience-proof-item span{
+  color:#475569!important;-webkit-text-fill-color:#475569!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .sec-desc{
+  color:#0F172A!important;-webkit-text-fill-color:#0F172A!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-card{
+  background:rgba(255,255,255,.92)!important;border:1px solid rgba(15,23,42,.12)!important;
+  box-shadow:0 14px 34px -25px rgba(15,23,42,.3),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-title-org strong{
+  color:#0F172A!important;-webkit-text-fill-color:#0F172A!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-title-org>span,
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-date-line,
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-description{
+  color:#334155!important;-webkit-text-fill-color:#334155!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-category{
+  color:#1E293B!important;-webkit-text-fill-color:#1E293B!important;
+  background:rgba(245,158,11,.13)!important;border-color:rgba(161,98,7,.24)!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-status{
+  color:#334155!important;-webkit-text-fill-color:#334155!important;
+  background:#E2E8F0!important;border-color:#CBD5E1!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-status.is-active{
+  color:#065F46!important;-webkit-text-fill-color:#065F46!important;
+  background:#D1FAE5!important;border-color:#A7F3D0!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-highlight{
+  color:#0F172A!important;-webkit-text-fill-color:#0F172A!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-highlight>span{
+  color:#92400E!important;-webkit-text-fill-color:#92400E!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-skills span{
+  color:#334155!important;-webkit-text-fill-color:#334155!important;
+  background:#F1F5F9!important;border-color:#CBD5E1!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-chevron{
+  color:#92400E!important;-webkit-text-fill-color:#92400E!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-dashboard{
+  background:rgba(255,255,255,.88)!important;border-color:rgba(15,23,42,.12)!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-roadmap-kicker{
+  color:#1E293B!important;-webkit-text-fill-color:#1E293B!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-roadmap-window{
+  color:#0F172A!important;-webkit-text-fill-color:#0F172A!important;
+  background:rgba(255,255,255,.90)!important;border-color:#CBD5E1!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-roadmap-card{
+  background:rgba(255,255,255,.92)!important;
+  border-color:color-mix(in srgb,var(--focus-accent) 36%,rgba(15,23,42,.12))!important;
+  box-shadow:0 14px 34px -25px rgba(15,23,42,.28),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-roadmap-card[data-accent="blue"]{--focus-accent-ink:#1D4ED8}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-roadmap-card[data-accent="violet"]{--focus-accent-ink:#5B21B6}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-roadmap-card[data-accent="amber"]{--focus-accent-ink:#92400E}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-roadmap-card[data-accent="teal"]{--focus-accent-ink:#0F766E}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-roadmap-card h3{
+  color:#0F172A!important;-webkit-text-fill-color:#0F172A!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-card-subtitle,
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-card-description,
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-card-window,
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-progress-label,
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-progress-honesty{
+  color:#334155!important;-webkit-text-fill-color:#334155!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-progress-label strong{
+  color:var(--focus-accent-ink,#1D4ED8)!important;-webkit-text-fill-color:var(--focus-accent-ink,#1D4ED8)!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-card-status.is-active{
+  color:#065F46!important;-webkit-text-fill-color:#065F46!important;background:#D1FAE5!important;border-color:#A7F3D0!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-card-status.is-learning{
+  color:#5B21B6!important;-webkit-text-fill-color:#5B21B6!important;background:#EDE9FE!important;border-color:#DDD6FE!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-card-status.is-preparing{
+  color:#92400E!important;-webkit-text-fill-color:#92400E!important;background:#FEF3C7!important;border-color:#FDE68A!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-card-status.is-completed{
+  color:#334155!important;-webkit-text-fill-color:#334155!important;background:#E2E8F0!important;border-color:#CBD5E1!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-next-milestone{
+  background:#F8FAFC!important;border:1px solid #CBD5E1!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-next-milestone>span{
+  color:#475569!important;-webkit-text-fill-color:#475569!important;
+}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-next-milestone strong{
+  color:#0F172A!important;-webkit-text-fill-color:#0F172A!important;
+}
+
+/* Beat the legacy global ivory-text !important rule, limited to these two sections. */
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .experience-proof-item strong{color:#0F172A!important;-webkit-text-fill-color:#0F172A!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .experience-proof-item span{color:#475569!important;-webkit-text-fill-color:#475569!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .sec-desc{color:#0F172A!important;-webkit-text-fill-color:#0F172A!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-title-org strong{color:#0F172A!important;-webkit-text-fill-color:#0F172A!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-title-org>span,
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-date-line,
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-description{color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-category{color:#1E293B!important;-webkit-text-fill-color:#1E293B!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-status{color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-status.is-active{color:#065F46!important;-webkit-text-fill-color:#065F46!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-highlight{color:#0F172A!important;-webkit-text-fill-color:#0F172A!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-highlight>span{color:#92400E!important;-webkit-text-fill-color:#92400E!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-skills span{color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-chevron{color:#92400E!important;-webkit-text-fill-color:#92400E!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-roadmap-kicker{color:#1E293B!important;-webkit-text-fill-color:#1E293B!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-roadmap-window{color:#0F172A!important;-webkit-text-fill-color:#0F172A!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-roadmap-card h3{color:#0F172A!important;-webkit-text-fill-color:#0F172A!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-card-subtitle,
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-card-description,
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-card-window,
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-progress-label,
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-progress-honesty{color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-progress-label strong{color:var(--focus-accent-ink,#1D4ED8)!important;-webkit-text-fill-color:var(--focus-accent-ink,#1D4ED8)!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-card-status.is-active{color:#065F46!important;-webkit-text-fill-color:#065F46!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-card-status.is-learning{color:#5B21B6!important;-webkit-text-fill-color:#5B21B6!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-card-status.is-preparing{color:#92400E!important;-webkit-text-fill-color:#92400E!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-card-status.is-completed{color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-next-milestone>span{color:#475569!important;-webkit-text-fill-color:#475569!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-next-milestone strong{color:#0F172A!important;-webkit-text-fill-color:#0F172A!important}

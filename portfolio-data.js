@@ -132,8 +132,8 @@ const EXPERIENCE_DATA = [
     duration: "8 mos",
     status: "Completed",
     category: "Video Editing & Content",
-    desc: "Edited and published short-form video content across Instagram and YouTube.",
-    highlight: "Edited 50+ viral videos generating 2M+ combined views across Instagram & YouTube",
+    desc: "Edited and published short-form video content on Instagram.",
+    highlight: "Edited 50+ viral videos generating 2M+ combined views on Instagram",
     skills: ["Video Editing", "Instagram Marketing", "Content"]
   },
   {
