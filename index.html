@@ -1931,7 +1931,7 @@ html[data-theme="dark"] .peak-tilt:hover{box-shadow:0 28px 70px -34px rgba(0,0,0
   <script src="portfolio-detail-views.js?v=20261218-2" defer></script>
   <script src="portfolio-interaction-enhancements.js?v=20261218-2" defer></script>
   <link rel="stylesheet" href="portfolio-proof-vault.css?v=20261218-3">
-  <link rel="stylesheet" href="portfolio-visual-fixes.css?v=20261218-3">
+  <link rel="stylesheet" href="portfolio-visual-fixes.css?v=20261219-1">
 </head>
 <body>
 
@@ -2231,8 +2231,12 @@ html[data-theme="dark"] .peak-tilt:hover{box-shadow:0 28px 70px -34px rgba(0,0,0
   <section class="section bento-card bento-span-5 scene" id="experience" data-scene="experience">
     <div class="wrap">
       <div class="sec-head reveal"><span class="sec-num">02</span><h2 data-en="Experience" data-hi="अनुभव">Experience</h2></div>
-      <p class="sec-desc reveal" data-en="Current work across voice performance, AI automation and campus societies. Open a card to explore each chapter." data-hi="वॉइस परफ़ॉर्मेंस, AI ऑटोमेशन और कैंपस सोसाइटीज़ में मौजूदा काम। किसी कार्ड को खोलकर हर अध्याय देखें।">Current work across voice performance, AI automation and campus societies. Open a card to explore each chapter.</p>
-
+      <p class="sec-desc reveal" data-en="Strategy, editing and campus-team experience. Open a role to see the work, outcomes and skills behind it." data-hi="रणनीति, वीडियो एडिटिंग और कॉलेज टीमों का अनुभव। काम, उपलब्धियों और कौशल की जानकारी के लिए कोई भूमिका खोलें।">Strategy, editing and campus-team experience. Open a role to see the work, outcomes and skills behind it.</p>
+      <div class="experience-proof-strip reveal" aria-label="Experience highlights">
+        <div class="experience-proof-item"><strong>50+ Viral Videos · 2M+ Views</strong><span>Instagram &amp; YouTube</span></div>
+        <div class="experience-proof-item"><strong>2,758+ LinkedIn Followers</strong><span>Building in public</span></div>
+        <div class="experience-proof-item"><strong>5 Active/Past Roles</strong><span>Consulting · Freelance · Campus</span></div>
+      </div>
       <div class="exp-track" id="experience-track">
         <!-- experience nodes rendered by JS -->
       </div>
@@ -2244,7 +2248,7 @@ html[data-theme="dark"] .peak-tilt:hover{box-shadow:0 28px 70px -34px rgba(0,0,0
     <div class="wrap">
       <div class="sec-head reveal"><span class="sec-num">03</span><h2 data-en="Current Focus" data-hi="वर्तमान फोकस">Current Focus</h2></div>
 
-      <div class="glass-card reveal" id="focus-container">
+      <div class="focus-dashboard reveal" id="focus-container">
         <!-- focus content rendered by JS -->
       </div>
     </div>
@@ -2540,44 +2544,47 @@ html[data-theme="dark"] .peak-tilt:hover{box-shadow:0 28px 70px -34px rgba(0,0,0
     // Experience
     const expTrack = document.getElementById('experience-track');
     if(expTrack && window.EXPERIENCE_DATA) {
-      const experienceGroups = [
-        { key: 'voice', title: 'Voice Over & Dubbing', eyebrow: 'VOICE STUDIO' },
-        { key: 'automation', title: 'AI Automation & Finance', eyebrow: 'CURRENT BUILD' }
-      ];
-      const groupedExperience = experienceGroups.map(group => {
-        const entries = window.EXPERIENCE_DATA.filter(exp => exp.group === group.key);
-        if (!entries.length) return '';
-        const preview = entries[0].org;
-        return `<details class="exp-collection">
-          <summary class="exp-collection-summary">
-            <span class="exp-collection-mark" aria-hidden="true">${group.key === 'voice' ? '◖' : '↗'}</span>
-            <span class="exp-collection-copy"><span class="exp-collection-eyebrow">${group.eyebrow}</span><span class="exp-collection-title">${group.title}</span><span class="exp-collection-preview">${esc(preview)}</span></span>
-            <span class="exp-collection-count">${entries.length} ${entries.length === 1 ? 'role' : 'roles'}</span>
-            <span class="exp-collection-toggle" aria-hidden="true">+</span>
+      expTrack.innerHTML = window.EXPERIENCE_DATA.map((exp, index) => {
+        const skills = Array.isArray(exp.skills) ? exp.skills : (Array.isArray(exp.tags) ? exp.tags : []);
+        const status = exp.status || 'Completed';
+        return `<details class="exp-role-card" id="experience-role-${index + 1}">
+          <summary class="exp-role-summary">
+            <span class="exp-role-category">${esc(exp.category || 'Experience')}</span>
+            <span class="exp-role-title-org"><strong>${esc(exp.role || exp.title || '')}</strong><span>${esc(exp.org || exp.organization || '')}</span></span>
+            <span class="exp-role-date-line"><span>${esc(exp.date || exp.dateRange || '')}</span>${exp.duration ? `<span>${esc(exp.duration)}</span>` : ''}</span>
+            <span class="exp-role-status ${status === 'Active' ? 'is-active' : 'is-completed'}">${esc(status)}</span>
+            <span class="exp-role-chevron" aria-hidden="true">+</span>
           </summary>
-          <div class="exp-collection-body">${entries.map(exp => `<article class="exp-role">
-            <div class="exp-role-heading"><h3>${esc(exp.role)}</h3><span class="exp-role-date">${esc(exp.date)}</span></div>
-            <div class="exp-role-org">${esc(exp.org)}</div>
-            <p>${esc(exp.desc)}</p>
-            ${exp.image ? `<button class="portfolio-inline-image" type="button" onclick="openImageLightbox('${exp.image}', '${esc(exp.imageAlt || exp.role)}')"><img src="${exp.image}" alt="${esc(exp.imageAlt || exp.role)}" loading="lazy"></button>` : ''}
-          </article>`).join('')}</div>
+          <div class="exp-role-details">
+            ${exp.desc ? `<p class="exp-role-description">${esc(exp.desc)}</p>` : ''}
+            ${exp.highlight ? `<div class="exp-role-highlight"><span>KEY IMPACT</span><strong>${esc(exp.highlight)}</strong></div>` : ''}
+            ${exp.image ? `<div class="exp-role-media"><img src="${esc(exp.image)}" alt="${esc(exp.imageAlt || exp.role || 'Experience image')}" loading="lazy"></div>` : ''}
+            ${skills.length ? `<div class="exp-role-skills" aria-label="Skills">${skills.map(skill => `<span>${esc(skill)}</span>`).join('')}</div>` : ''}
+          </div>
         </details>`;
-      }).join('');
-      expTrack.innerHTML = groupedExperience || '<p class="exp-empty">Experience entries will appear here as they are added.</p>';
+      }).join('') || '<p class="exp-empty">Experience entries will appear here as they are added.</p>';
     }
 
     // Focus
     const focusContainer = document.getElementById('focus-container');
     if(focusContainer && window.FOCUS_DATA) {
+      const safeAccent = value => ['blue', 'violet', 'amber', 'teal'].includes(String(value || '').toLowerCase()) ? String(value).toLowerCase() : 'blue';
+      const safeStatus = value => ['Active', 'Learning', 'Preparing', 'Completed'].includes(value) ? value : 'Active';
       focusContainer.innerHTML = `
-        <p class="focus-window"><strong>Window:</strong> ${esc(window.FOCUS_DATA.window)}</p>
-        <div class="focus-grid">
-          ${window.FOCUS_DATA.items.map(item => `
-            <div class="focus-item">
-              <div class="fi-label">${esc(item.label)}</div>
-              <div class="fi-value">${esc(item.value)}</div>
-              <div class="fi-desc">${esc(item.desc)}</div>
-            </div>`).join('')}
+        <div class="focus-roadmap-heading"><span class="focus-roadmap-kicker">CURRENT WINDOW:</span><span class="focus-roadmap-window">${esc(window.FOCUS_DATA.window || '2026–2027')}</span></div>
+        <div class="focus-roadmap-grid">
+          ${(Array.isArray(window.FOCUS_DATA.items) ? window.FOCUS_DATA.items : []).map(item => {
+            const status = safeStatus(item.status || 'Active');
+            const progress = item.progress !== null && item.progress !== undefined && item.progress !== '' && Number.isFinite(Number(item.progress)) ? Math.max(0, Math.min(100, Number(item.progress))) : null;
+            return `<article class="focus-roadmap-card" data-accent="${safeAccent(item.accent)}">
+              <div class="focus-card-topline"><span class="focus-card-status is-${status.toLowerCase()}">${esc(status)}</span><span class="focus-card-window">${esc(item.timeline || item.window || '')}</span></div>
+              <h3>${esc(item.label || item.title || '')}</h3>
+              ${item.subtitle ? `<p class="focus-card-subtitle">${esc(item.subtitle)}</p>` : ''}
+              <p class="focus-card-description">${esc(item.desc || item.description || '')}</p>
+              ${progress === null ? `<div class="focus-progress-honesty">${esc(item.progressLabel || 'Progress is not expressed as a percentage')}</div>` : `<div class="focus-progress-block"><div class="focus-progress-label"><span>${esc(item.progressLabel || 'Progress')}</span><strong>${progress}%</strong></div><div class="focus-progress-track" role="progressbar" aria-label="${esc(item.progressLabel || item.label || 'Progress')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width:${progress}%"></span></div></div>`}
+              ${item.nextMilestone ? `<div class="focus-next-milestone"><span>NEXT MILESTONE</span><strong>${esc(item.nextMilestone)}</strong></div>` : ''}
+            </article>`;
+          }).join('')}
         </div>`;
     }
 

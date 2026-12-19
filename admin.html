@@ -101,10 +101,14 @@
   .port-list-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);min-width:0}
   .port-list-item>span{min-width:0;overflow-wrap:anywhere}
   .port-list-actions{display:flex;gap:6px;flex:0 0 auto}
+  .port-list-item.port-sortable .port-list-actions{flex-wrap:wrap;justify-content:flex-end;max-width:370px}
+  .port-list-item.port-sortable .port-list-actions .btn{padding:7px 9px;font-size:.7rem}
+  #port-focus-fields input[type=range]{width:100%;accent-color:var(--pink);padding:0}
+  #p-f-progress-value{display:block;color:var(--pink-soft);font-size:.8rem;font-weight:700;text-align:right}
   .port-image-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;padding:8px;border:1px solid var(--line);border-radius:10px;margin:8px 0}
   .port-image-row label{margin:0 0 5px}
   .port-image-row input{min-width:0}
-  @media(max-width:620px){.voice-list-item{grid-template-columns:1fr}.voice-list-actions{justify-content:flex-start}.port-image-row{grid-template-columns:1fr}.port-list-item{align-items:flex-start}.port-list-actions .btn{padding:7px 9px!important}}
+  @media(max-width:620px){.voice-list-item{grid-template-columns:1fr}.voice-list-actions{justify-content:flex-start}.port-image-row{grid-template-columns:1fr}.port-list-item{align-items:flex-start}.port-list-actions .btn{padding:7px 9px!important}.port-list-item.port-sortable{flex-direction:column}.port-list-item.port-sortable .port-list-actions{justify-content:flex-start;max-width:none}}
 
 
     .edit-media-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 16px}
@@ -387,14 +391,15 @@ function validatePublishPayload(filename, payload){
         </div>
 
         <div id="port-experience-fields" style="display:none;">
-          <label class="first">Role Name</label>
-          <input type="text" id="p-e-role" placeholder="e.g. Design & Content Team Member">
-          <label>Organization / College</label>
-          <input type="text" id="p-e-org" placeholder="e.g. TEDxSVC · Sri Venkateswara College">
-          <label>Duration</label>
-          <input type="text" id="p-e-date" placeholder="e.g. Sep 2025 – Feb 2026 · 6 mos">
-          <label>Brief Description</label>
-          <textarea id="p-e-desc"></textarea>
+          <button class="btn ghost" type="button" onclick="newPortfolioItem('experience')">＋ Add New Experience</button>
+          <label class="first" for="p-e-role">Title</label><input type="text" id="p-e-role" placeholder="e.g. Design & Content Team Member">
+          <label for="p-e-org">Organization</label><input type="text" id="p-e-org" placeholder="e.g. TEDxSVC · Sri Venkateswara College">
+          <div class="row2"><div><label for="p-e-date">Date Range</label><input type="text" id="p-e-date" placeholder="Sep 2025 – Feb 2026"></div><div><label for="p-e-duration">Duration</label><input type="text" id="p-e-duration" placeholder="6 mos"></div></div>
+          <div class="row2"><div><label for="p-e-status">Status</label><select id="p-e-status"><option>Active</option><option>Completed</option></select></div><div><label for="p-e-category">Category Tag</label><input type="text" id="p-e-category" placeholder="Campus Society"></div></div>
+          <label for="p-e-desc">Short Description</label><textarea id="p-e-desc" maxlength="500"></textarea>
+          <label for="p-e-highlight">Key Metric / Highlight (optional)</label><input type="text" id="p-e-highlight" maxlength="240" placeholder="Edited 50+ viral videos · 2M+ views">
+          <label for="p-e-skills">Skill Tags (comma separated)</label><input type="text" id="p-e-skills" placeholder="Video Editing, Instagram Marketing, Content">
+          <div class="hint">Editing preserves legacy group, image and imageAlt properties not shown in this form.</div>
         </div>
 
         <div id="port-credentials-fields" style="display:none;">
@@ -444,10 +449,16 @@ function validatePublishPayload(filename, payload){
           <div class="hint">Automation screenshots upload under <code>assets/</code>.</div>
         </div>
         <div id="port-focus-fields" style="display:none;">
-          <label class="first">Focus window</label><input type="text" id="p-f-window" placeholder="e.g. 2026 – 2027">
-          <label>Focus item label</label><input type="text" id="p-f-label">
-          <label>Value / status</label><input type="text" id="p-f-value">
-          <label>Description</label><textarea id="p-f-desc"></textarea>
+          <button class="btn ghost" type="button" onclick="newPortfolioItem('focus')">＋ Add New Focus Track</button>
+          <label class="first" for="p-f-window">Roadmap Window</label><input type="text" id="p-f-window" placeholder="2026 – 2027">
+          <label for="p-f-label">Track Title</label><input type="text" id="p-f-label" placeholder="e.g. AI Automation (n8n)">
+          <label for="p-f-subtitle">Subtitle</label><input type="text" id="p-f-subtitle" placeholder="Learning Sprint">
+          <div class="row2"><div><label for="p-f-status">Status</label><select id="p-f-status"><option>Active</option><option>Learning</option><option>Preparing</option><option>Completed</option></select></div><div><label for="p-f-timeline">Timeline / Window Label</label><input type="text" id="p-f-timeline" placeholder="~60 Days Remaining"></div></div>
+          <label for="p-f-desc">Description</label><textarea id="p-f-desc" maxlength="700"></textarea>
+          <label for="p-f-next">Next Milestone</label><input type="text" id="p-f-next" maxlength="220">
+          <label for="p-f-progress-label">Progress Label / Qualitative Signal</label><input type="text" id="p-f-progress-label" placeholder="Building Strong CGPA">
+          <div class="row2"><div><label for="p-f-accent">Accent Color</label><select id="p-f-accent"><option value="blue">Blue</option><option value="violet">Violet</option><option value="amber">Amber</option><option value="teal">Teal</option></select></div><div><label><input type="checkbox" id="p-f-progress-enabled" style="width:auto" onchange="toggleFocusProgress()"> Use a numeric progress estimate</label><input type="range" id="p-f-progress" min="0" max="100" step="1" value="0" aria-label="Progress percentage" oninput="updateFocusProgressLabel()"><output id="p-f-progress-value" for="p-f-progress">0%</output></div></div>
+          <div class="hint">Leave the checkbox off unless a percentage is honest and meaningful. The public card will show qualitative progress otherwise.</div>
         </div>
         <div id="port-timeline-fields" style="display:none;">
           <label class="first">Timeline year</label>
@@ -1057,11 +1068,38 @@ body { overflow-x:clip; }
     if(t==='timeline')return timelineNode(document.getElementById('p-t-year').value)?.entries||[];
     return [];
   }
+  function updateFocusProgressLabel(){const slider=document.getElementById('p-f-progress'),label=document.getElementById('p-f-progress-value');if(slider&&label)label.textContent=slider.value+'%';}
+  function toggleFocusProgress(){const enabled=document.getElementById('p-f-progress-enabled')?.checked,slider=document.getElementById('p-f-progress');if(slider)slider.disabled=!enabled;updateFocusProgressLabel();}
+  function savePortCollectionDraft(type,items){
+    window._portCollectionDraft={type,items:JSON.parse(JSON.stringify(items)),window:type==='focus'?document.getElementById('p-f-window').value.trim():undefined};
+    window._portCollectionOnly=true;window._isEditingPort=false;window._isDeletingPort=false;window._portEditIdx=undefined;
+    generatePortfolio();savePortfolioDraft();populatePortList();
+    setCmsStatus('Collection change saved as a local draft. Preview it, then use the existing backup-first Publish flow when ready.','info');
+  }
+  function movePortItem(idx,direction){
+    const type=document.getElementById('port-select').value,items=currentPortList();
+    if(!['experience','focus'].includes(type)||idx+direction<0||idx+direction>=items.length)return;
+    [items[idx],items[idx+direction]]=[items[idx+direction],items[idx]];savePortCollectionDraft(type,items);
+  }
+  function newPortfolioItem(type){
+    window._isEditingPort=false;window._isDeletingPort=false;window._portEditIdx=undefined;window._portCollectionOnly=false;document.getElementById('btn-generate').textContent='Generate Preview';
+    if(type==='experience'){
+      ['p-e-role','p-e-org','p-e-date','p-e-duration','p-e-category','p-e-desc','p-e-highlight','p-e-skills'].forEach(id=>document.getElementById(id).value='');document.getElementById('p-e-status').value='Completed';setPortfolioImageFields('','');
+    }else if(type==='focus'){
+      ['p-f-label','p-f-subtitle','p-f-timeline','p-f-desc','p-f-next','p-f-progress-label'].forEach(id=>document.getElementById(id).value='');document.getElementById('p-f-window').value=window.FOCUS_DATA?.window||'2026 – 2027';document.getElementById('p-f-status').value='Active';document.getElementById('p-f-accent').value='blue';document.getElementById('p-f-progress-enabled').checked=false;document.getElementById('p-f-progress').value=0;toggleFocusProgress();
+    }
+  }
+  function duplicatePortItem(idx){
+    const type=document.getElementById('port-select').value,items=currentPortList(),original=items[idx];
+    if(!['experience','focus'].includes(type)||!original)return;
+    const copy=JSON.parse(JSON.stringify(original)),base=String(copy.id||copy.role||copy.label||'item').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'item';
+    copy.id=`${base}-copy-${Date.now().toString(36)}`;items.splice(idx+1,0,copy);savePortCollectionDraft(type,items);
+  }
   function onPortTypeChange() {
     const t=document.getElementById('port-select').value;
     ['journey','experience','credentials','skills','automation','focus','timeline'].forEach(type=>{const el=document.getElementById('port-'+type+'-fields');if(el)el.style.display=t===type?'':'none';});
     window._isEditingPort=false;window._portEditIdx=undefined;window._isDeletingPort=false;
-    if(t==='focus')document.getElementById('p-f-window').value=window.FOCUS_DATA?.window||'';
+    if(t==='focus'){document.getElementById('p-f-window').value=window.FOCUS_DATA?.window||'2026 – 2027';document.getElementById('p-f-progress-enabled').checked=false;document.getElementById('p-f-progress').value=0;toggleFocusProgress();}
     uploadedPortfolioFilename=null;
     if(!window._isEditingPort){setPortfolioImageFields('', '');window._portJourneyImages=[];renderJourneyImages();}
     populatePortList();
@@ -1080,11 +1118,15 @@ body { overflow-x:clip; }
     if(!items.length){wrap.style.display='none';return;}
     wrap.style.display='block';
     items.forEach((item,idx)=>{
-      const row=document.createElement('div');row.className='port-list-item';
+      const sortable=['experience','focus'].includes(document.getElementById('port-select').value);
+      const row=document.createElement('div');row.className='port-list-item'+(sortable?' port-sortable':'');
       const label=document.createElement('span');
       label.textContent=String(item.title||item.role||item.label||item.category||item.course||('Item '+(idx+1)));
       const actions=document.createElement('div');actions.className='port-list-actions';
       const edit=document.createElement('button');edit.type='button';edit.className='btn';edit.textContent='Edit';edit.setAttribute('aria-label','Edit '+label.textContent);edit.addEventListener('click',()=>loadPortItem(idx));
+      if(sortable){const duplicate=document.createElement('button');duplicate.type='button';duplicate.className='btn';duplicate.textContent='Duplicate';duplicate.setAttribute('aria-label','Duplicate '+label.textContent);duplicate.addEventListener('click',()=>duplicatePortItem(idx));
+        const up=document.createElement('button');up.type='button';up.className='btn';up.textContent='↑';up.setAttribute('aria-label','Move '+label.textContent+' up');up.disabled=idx===0;up.addEventListener('click',()=>movePortItem(idx,-1));
+        const down=document.createElement('button');down.type='button';down.className='btn';down.textContent='↓';down.setAttribute('aria-label','Move '+label.textContent+' down');down.disabled=idx===items.length-1;down.addEventListener('click',()=>movePortItem(idx,1));actions.append(duplicate,up,down);}
       const del=document.createElement('button');del.type='button';del.className='btn';del.style.cssText='background:#8b0000;border-color:#8b0000';del.textContent='Delete';del.setAttribute('aria-label','Delete '+label.textContent);del.addEventListener('click',()=>deletePortItem(idx));
       actions.append(edit,del);row.append(label,actions);list.appendChild(row);
     });
@@ -1114,26 +1156,36 @@ body { overflow-x:clip; }
   function loadPortItem(idx) {
     const t=document.getElementById('port-select').value;let item=currentPortList()[idx];if(!item)return;
     if(t==='journey'){document.getElementById('p-j-title').value=item.title||'';document.getElementById('p-j-date').value=item.date||'';document.getElementById('p-j-text').value=(item.paragraphs||[]).join('\n');renderJourneyImages(item.images||[]);setPortfolioImageFields('', '');}
-    else if(t==='experience'){document.getElementById('p-e-role').value=item.role||'';document.getElementById('p-e-org').value=item.org||'';document.getElementById('p-e-date').value=item.date||'';document.getElementById('p-e-desc').value=item.desc||'';setPortfolioImageFields(item.image||'',item.imageAlt||'');}
+    else if(t==='experience'){document.getElementById('p-e-role').value=item.role||item.title||'';document.getElementById('p-e-org').value=item.org||item.organization||'';document.getElementById('p-e-date').value=item.date||item.dateRange||'';document.getElementById('p-e-duration').value=item.duration||'';document.getElementById('p-e-status').value=item.status||'Completed';document.getElementById('p-e-category').value=item.category||'';document.getElementById('p-e-desc').value=item.desc||'';document.getElementById('p-e-highlight').value=item.highlight||'';document.getElementById('p-e-skills').value=(item.skills||item.tags||[]).join(', ');setPortfolioImageFields(item.image||'',item.imageAlt||'');}
     else if(t==='skills'){document.getElementById('p-s-title').value=item.title||'';document.getElementById('p-s-level').value=item.level||'';document.getElementById('p-s-desc').value=item.desc||'';setPortfolioImageFields(item.image||'',item.imageAlt||'');}
     else if(t==='credentials'){const folio=document.getElementById('p-c-folio').value;document.getElementById('p-c-title').value=item.title||'';document.getElementById('p-c-status').value=item.status||'';document.getElementById('p-c-issuer').value=item.issuer||'';document.getElementById('p-c-desc').value=item.desc||'';document.getElementById('p-c-img').value=item.certImg||'';document.getElementById('p-c-verify').value=item.verifyUrl||'';document.getElementById('p-c-skills').value=(item.skills||[]).join(', ');setPortfolioImageFields(item.certImg||'',item.certAlt||'');}
     else if(t==='automation'){document.getElementById('p-a-title').value=item.title||'';document.getElementById('p-a-status').value=item.status||'';document.getElementById('p-a-trigger').value=item.trigger||'';document.getElementById('p-a-process').value=item.process||'';document.getElementById('p-a-output').value=item.output||'';document.getElementById('p-a-problem').value=item.problem||'';document.getElementById('p-a-impact').value=item.impact||'';document.getElementById('p-a-impact-note').value=item.impactNote||'';document.getElementById('p-a-tools').value=(item.tools||[]).join(', ');document.getElementById('p-a-demo').value=item.demoUrl||'';document.getElementById('p-a-repo').value=item.repoUrl||'';document.getElementById('p-a-screenshot-alt').value=item.screenshotAlt||'';setPortfolioImageFields(item.screenshot||'',item.screenshotAlt||'');}
-    else if(t==='focus'){document.getElementById('p-f-window').value=window.FOCUS_DATA?.window||'';document.getElementById('p-f-label').value=item.label||'';document.getElementById('p-f-value').value=item.value||'';document.getElementById('p-f-desc').value=item.desc||'';}
+    else if(t==='focus'){document.getElementById('p-f-window').value=window.FOCUS_DATA?.window||'';document.getElementById('p-f-label').value=item.label||item.title||'';document.getElementById('p-f-subtitle').value=item.subtitle||'';document.getElementById('p-f-status').value=item.status||'Active';document.getElementById('p-f-timeline').value=item.timeline||item.window||'';document.getElementById('p-f-desc').value=item.desc||item.description||'';document.getElementById('p-f-next').value=item.nextMilestone||'';document.getElementById('p-f-progress-label').value=item.progressLabel||'';document.getElementById('p-f-accent').value=['blue','violet','amber','teal'].includes(item.accent)?item.accent:'blue';const numeric=item.progress!==null&&item.progress!==undefined&&item.progress!==''&&Number.isFinite(Number(item.progress));document.getElementById('p-f-progress-enabled').checked=numeric;document.getElementById('p-f-progress').value=numeric?Math.max(0,Math.min(100,Number(item.progress))):0;toggleFocusProgress();}
     else if(t==='timeline'){document.getElementById('p-t-category').value=item.category||'';document.getElementById('p-t-title').value=item.title||'';document.getElementById('p-t-text').value=item.text||'';setPortfolioImageFields(item.image||'',item.imageAlt||'');document.getElementById('p-t-image-alt').value=item.imageAlt||'';}
-    window._portEditIdx=idx;window._isEditingPort=true;document.getElementById('btn-generate').textContent='Update & Generate';
+    window._portCollectionOnly=false;window._portEditIdx=idx;window._isEditingPort=true;document.getElementById('btn-generate').textContent='Update & Generate';
   }
   function deletePortItem(idx) {
     const item=currentPortList()[idx],title=String(item?.title||item?.role||item?.label||item?.category||'this item');
     if(!confirm(`Delete “${title}”? The change will be published only through the shared backup-first GitHub flow.`))return;
+    const type=document.getElementById('port-select').value;
+    if(['experience','focus'].includes(type)){const items=currentPortList();items.splice(idx,1);savePortCollectionDraft(type,items);return;}
     window._portDeleteIdx=idx;window._isDeletingPort=true;window._isEditingPort=false;document.getElementById('output').value='null';publishToGitHub();
   }
   function generatePortfolio() {
     const t=document.getElementById('port-select').value;let item={};
-    if(t==='journey'){
+    if(window._portCollectionOnly&&['experience','focus'].includes(t))item={_portfolioCollectionOnly:true};
+    else if(t==='experience'){
+      const old=window._isEditingPort?currentPortList()[window._portEditIdx]:null,role=document.getElementById('p-e-role').value.trim(),base=role.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'experience';
+      item={...(old||{}),id:old?.id||`${base}-${Date.now().toString(36)}`,role,org:document.getElementById('p-e-org').value.trim(),date:document.getElementById('p-e-date').value.trim(),duration:document.getElementById('p-e-duration').value.trim(),status:document.getElementById('p-e-status').value,category:document.getElementById('p-e-category').value.trim(),desc:document.getElementById('p-e-desc').value.trim(),highlight:document.getElementById('p-e-highlight').value.trim(),skills:document.getElementById('p-e-skills').value.split(',').map(s=>s.trim()).filter(Boolean)};
+      const image=portfolioImageSrc();if(image){item.image=image;item.imageAlt=document.getElementById('p-image-alt').value.trim();}
+    }
+    else if(t==='focus'){
+      const old=window._isEditingPort?currentPortList()[window._portEditIdx]:null,label=document.getElementById('p-f-label').value.trim(),progress=document.getElementById('p-f-progress-enabled').checked?Number(document.getElementById('p-f-progress').value):null,progressLabel=document.getElementById('p-f-progress-label').value.trim();
+      item={...(old||{}),id:old?.id||label.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||`focus-${Date.now().toString(36)}`,_focusWindow:document.getElementById('p-f-window').value.trim(),label,subtitle:document.getElementById('p-f-subtitle').value.trim(),status:document.getElementById('p-f-status').value,progress,progressLabel:progressLabel||(progress===null?'Progress is not expressed as a percentage':`${progress}% complete`),timeline:document.getElementById('p-f-timeline').value.trim(),desc:document.getElementById('p-f-desc').value.trim(),nextMilestone:document.getElementById('p-f-next').value.trim(),accent:document.getElementById('p-f-accent').value};
+    }
+    else if(t==='journey'){
       const images=(window._portJourneyImages||[]).map(image=>({src:String(image.src||'').trim(),alt:String(image.alt||'').trim()})).filter(image=>image.src);
       item={title:document.getElementById('p-j-title').value.trim(),date:document.getElementById('p-j-date').value.trim(),paragraphs:document.getElementById('p-j-text').value.split(/\n+/).map(s=>s.trim()).filter(Boolean)};if(images.length)item.images=images;
-    }else if(t==='experience'){
-      item={role:document.getElementById('p-e-role').value.trim(),org:document.getElementById('p-e-org').value.trim(),date:document.getElementById('p-e-date').value.trim(),desc:document.getElementById('p-e-desc').value.trim()};const image=portfolioImageSrc();if(image){item.image=image;item.imageAlt=document.getElementById('p-image-alt').value.trim();}
     }else if(t==='credentials'){
       item={title:document.getElementById('p-c-title').value.trim(),status:document.getElementById('p-c-status').value.trim(),issuer:document.getElementById('p-c-issuer').value.trim(),desc:document.getElementById('p-c-desc').value.trim()};const image=portfolioImageSrc()||document.getElementById('p-c-img').value.trim();if(image){item.certImg=image;item.certAlt=document.getElementById('p-image-alt').value.trim()||item.title+' certificate';}const verify=document.getElementById('p-c-verify').value.trim();if(verify)item.verifyUrl=verify;const skills=document.getElementById('p-c-skills').value.split(',').map(s=>s.trim()).filter(Boolean);if(skills.length)item.skills=skills;
     }else if(t==='skills'){
@@ -1141,8 +1193,6 @@ body { overflow-x:clip; }
     }else if(t==='automation'){
       const old=currentPortList()[window._portEditIdx];const screenshot=window._portRemoveImage?'':(portfolioImageSrc()||old?.screenshot||'');
       item={id:old?.id||document.getElementById('p-a-title').value.trim().toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||`automation-${Date.now()}`,title:document.getElementById('p-a-title').value.trim(),status:document.getElementById('p-a-status').value.trim(),trigger:document.getElementById('p-a-trigger').value.trim(),process:document.getElementById('p-a-process').value.trim(),output:document.getElementById('p-a-output').value.trim(),problem:document.getElementById('p-a-problem').value.trim(),impact:document.getElementById('p-a-impact').value.trim(),impactNote:document.getElementById('p-a-impact-note').value.trim(),tools:document.getElementById('p-a-tools').value.split(',').map(s=>s.trim()).filter(Boolean),demoUrl:document.getElementById('p-a-demo').value.trim(),repoUrl:document.getElementById('p-a-repo').value.trim(),screenshot,screenshotAlt:document.getElementById('p-a-screenshot-alt').value.trim()};
-    }else if(t==='focus'){
-      item={_focusWindow:document.getElementById('p-f-window').value.trim(),label:document.getElementById('p-f-label').value.trim(),value:document.getElementById('p-f-value').value.trim(),desc:document.getElementById('p-f-desc').value.trim()};
     }else if(t==='timeline'){
       item={category:document.getElementById('p-t-category').value.trim(),title:document.getElementById('p-t-title').value.trim(),text:document.getElementById('p-t-text').value.trim()};const image=portfolioImageSrc();if(image){item.image=image;item.imageAlt=(document.getElementById('p-t-image-alt').value||document.getElementById('p-image-alt').value).trim();}
     }
@@ -1289,9 +1339,9 @@ body { overflow-x:clip; }
       required.forEach(id=>{ if(!document.getElementById(id)?.value.trim()) issues.push(`${id.replace(/^s-/,'').replaceAll('-',' ')} is missing.`); });
     } else if(currentMode==='portfolio'){
       const type = document.getElementById('port-select').value;
-      const titleId = type==='journey' ? 'p-j-title' : type==='experience' ? 'p-e-role' : type==='skills' ? 'p-s-title' : type==='credentials' ? 'p-c-title' : type==='automation' ? 'p-a-title' : type==='timeline' ? 'p-t-title' : 'p-f-label';
-      const optionalFocusWindowOnly=type==='focus'&&!document.getElementById('p-f-label').value.trim();
-      if(!optionalFocusWindowOnly&&document.getElementById(titleId) && !document.getElementById(titleId).value.trim()) issues.push('Primary title is missing.');
+      if(type==='experience'&&!window._portCollectionOnly){[['p-e-role','Role title'],['p-e-org','Organization'],['p-e-date','Date range'],['p-e-desc','Short description']].forEach(([id,name])=>{if(!document.getElementById(id).value.trim())issues.push(name+' is required.');});}
+      else if(type==='focus'&&!window._portCollectionOnly){[['p-f-label','Track title'],['p-f-window','Roadmap window'],['p-f-desc','Description']].forEach(([id,name])=>{if(!document.getElementById(id).value.trim())issues.push(name+' is required.');});if(document.getElementById('p-f-progress-enabled').checked){const progress=Number(document.getElementById('p-f-progress').value);if(!Number.isInteger(progress)||progress<0||progress>100)issues.push('Progress must be a whole number from 0 to 100.');}}
+      else if(!window._portCollectionOnly){const titleId = type==='journey' ? 'p-j-title' : type==='skills' ? 'p-s-title' : type==='credentials' ? 'p-c-title' : type==='automation' ? 'p-a-title' : type==='timeline' ? 'p-t-title' : 'p-f-label';if(document.getElementById(titleId) && !document.getElementById(titleId).value.trim()) issues.push('Primary title is missing.');}
       if(document.getElementById('p-image-src')?.value.trim() && !document.getElementById('p-image-alt')?.value.trim()) issues.push('Uploaded image alt text is missing.');
     } else if(currentMode==='voice'){
       try{validateVoiceDemos(voiceDemosDraft);}catch(error){issues.push(error.message);}
@@ -1505,11 +1555,19 @@ body { overflow-x:clip; }
           if(window._isDeletingPort)node.entries.splice(window._portDeleteIdx,1);
           else if(window._isEditingPort)node.entries.splice(window._portEditIdx,1,Object.assign({},node.entries[window._portEditIdx],payload));
           else node.entries.push(payload);
-        }else if(pt==='focus'){
-          window.FOCUS_DATA=window.FOCUS_DATA||{window:'',items:[]};window.FOCUS_DATA.items=Array.isArray(window.FOCUS_DATA.items)?window.FOCUS_DATA.items:[];
-          if(payload._focusWindow!==undefined)window.FOCUS_DATA.window=payload._focusWindow;
-          if(window._isDeletingPort)window.FOCUS_DATA.items.splice(window._portDeleteIdx,1);
-          else if(payload.label){delete payload._focusWindow;if(window._isEditingPort)window.FOCUS_DATA.items.splice(window._portEditIdx,1,Object.assign({},window.FOCUS_DATA.items[window._portEditIdx],payload));else window.FOCUS_DATA.items.push(payload);}
+        }else if(pt==='experience'||pt==='focus'){
+          if(pt==='focus'){window.FOCUS_DATA=window.FOCUS_DATA||{window:'',items:[]};window.FOCUS_DATA.items=Array.isArray(window.FOCUS_DATA.items)?window.FOCUS_DATA.items:[];}
+          const target=pt==='experience'?(window.EXPERIENCE_DATA=Array.isArray(window.EXPERIENCE_DATA)?window.EXPERIENCE_DATA:[]):window.FOCUS_DATA.items;
+          const collectionDraft=window._portCollectionDraft?.type===pt?window._portCollectionDraft:null;
+          if(collectionDraft&&Array.isArray(collectionDraft.items))target.splice(0,target.length,...collectionDraft.items);
+          if(pt==='focus'&&collectionDraft?.window)window.FOCUS_DATA.window=collectionDraft.window;
+          if(pt==='focus'&&payload._focusWindow!==undefined)window.FOCUS_DATA.window=payload._focusWindow;
+          delete payload._focusWindow;
+          if(window._portCollectionOnly||payload._portfolioCollectionOnly){}
+          else if(window._isDeletingPort)target.splice(window._portDeleteIdx,1);
+          else if(window._isEditingPort)target.splice(window._portEditIdx,1,Object.assign({},target[window._portEditIdx],payload));
+          else target.push(payload);
+          window._portCollectionDraft=null;window._portCollectionOnly=false;
         }else{
           let target;
           if(portVar.includes('.')){const parts=portVar.split('.');target=window[parts[0]][parts[1]];}
@@ -1577,7 +1635,8 @@ body { overflow-x:clip; }
   const PORTFOLIO_DRAFT_KEY='uy_portfolio_manager_draft';
   function savePortfolioDraft(){
     const values={};document.querySelectorAll('#port-wrap input:not([type=file]),#port-wrap textarea,#port-wrap select').forEach(el=>{if(el.id)values[el.id]=el.value;});
-    const draft={values,journeyImages:window._portJourneyImages||[],editIdx:window._portEditIdx,editing:!!window._isEditingPort,year:document.getElementById('p-t-year').value,at:new Date().toISOString()};
+    if(window._portCollectionDraft?.type==='focus')window._portCollectionDraft.window=document.getElementById('p-f-window').value.trim();
+    const draft={values,journeyImages:window._portJourneyImages||[],editIdx:window._portEditIdx,editing:!!window._isEditingPort,year:document.getElementById('p-t-year').value,collectionDraft:window._portCollectionDraft||null,collectionOnly:!!window._portCollectionOnly,focusProgressEnabled:!!document.getElementById('p-f-progress-enabled')?.checked,at:new Date().toISOString()};
     localStorage.setItem(PORTFOLIO_DRAFT_KEY,JSON.stringify(draft));document.getElementById('draft-note').textContent='Portfolio draft saved';setCmsStatus('Portfolio Manager draft saved locally. Your live site was not changed.','ok');
   }
   function loadPortfolioDraft(){
@@ -1589,6 +1648,10 @@ body { overflow-x:clip; }
       onPortTypeChange();
       Object.entries(draft.values||{}).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&el.type!=='file')el.value=value;});
       renderJourneyImages(draft.journeyImages||[]);setPortfolioImageFields(draft.values?.['p-image-src']||'',draft.values?.['p-image-alt']||'');
+      window._portCollectionDraft=draft.collectionDraft||null;window._portCollectionOnly=!!draft.collectionOnly;
+      if(window._portCollectionDraft?.type==='experience'&&Array.isArray(window._portCollectionDraft.items))window.EXPERIENCE_DATA.splice(0,window.EXPERIENCE_DATA.length,...window._portCollectionDraft.items);
+      if(window._portCollectionDraft?.type==='focus'&&Array.isArray(window._portCollectionDraft.items)){window.FOCUS_DATA.items.splice(0,window.FOCUS_DATA.items.length,...window._portCollectionDraft.items);window.FOCUS_DATA.window=window._portCollectionDraft.window||draft.values?.['p-f-window']||window.FOCUS_DATA.window;}
+      document.getElementById('p-f-progress-enabled').checked=!!draft.focusProgressEnabled;toggleFocusProgress();
       window._portEditIdx=Number.isInteger(draft.editIdx)?draft.editIdx:undefined;window._isEditingPort=!!draft.editing;window._isDeletingPort=false;
       populatePortList();document.getElementById('draft-note').textContent='Portfolio draft restored';
     }catch(error){console.warn('Portfolio draft could not be restored:',error);}

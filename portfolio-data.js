@@ -111,25 +111,69 @@ window.JOURNEY_YEAR_DATA = JOURNEY_YEAR_DATA;
 // ---------- EXPERIENCE ----------
 const EXPERIENCE_DATA = [
   {
-    group: "voice",
-    role: "Voice Over & Dubbing",
-    org: "Voice Studio · Independent practice",
-    date: "Building · 2026",
-    desc: "Developing a voice portfolio across commercial, storytelling, documentary and character-dubbing formats."
+    id: "junior-consultant-180dc-arsd",
+    group: "strategy",
+    role: "Junior Consultant",
+    org: "180 Degrees Consulting ARSD",
+    date: "Sep 2026 – Present",
+    duration: "Current",
+    status: "Active",
+    category: "Strategy & Consulting",
+    desc: "Contributing to real strategy and consulting work with 180 Degrees Consulting ARSD.",
+    highlight: "",
+    skills: ["Strategy & Consulting"]
   },
   {
-    group: "automation",
-    role: "AI Automation & Finance",
-    org: "Independent projects · Current build",
-    date: "Building · 2026",
-    desc: "Building practical n8n workflows and AI-agent experiments alongside B.Com (Hons.) finance studies."
+    id: "freelance-video-editor",
+    group: "freelance",
+    role: "Freelance Video Editor",
+    org: "Freelance | Self-Employed",
+    date: "Jul 2025 – Feb 2026",
+    duration: "8 mos",
+    status: "Completed",
+    category: "Video Editing & Content",
+    desc: "Edited and published short-form video content across Instagram and YouTube.",
+    highlight: "Edited 50+ viral videos generating 2M+ combined views across Instagram & YouTube",
+    skills: ["Video Editing", "Instagram Marketing", "Content"]
   },
   {
+    id: "connecting-dreams-foundation-svc-design-content",
     group: "campus",
-    role: "Campus Societies",
-    org: "Connecting Dreams Foundation SVC · ASCEND (E-Cell) · TEDxSVC",
-    date: "2025 – 2026",
-    desc: "Contributed to campus communities at Sri Venkateswara College while studying at the University of Delhi."
+    role: "Design & Content Team Member",
+    org: "Connecting Dreams Foundation SVC",
+    date: "Sep 2025 – Jul 2026",
+    duration: "11 mos",
+    status: "Completed",
+    category: "Campus Society",
+    desc: "Created posters and reels for the society's annual event.",
+    highlight: "",
+    skills: ["Social Media Content", "Design", "Marketing"]
+  },
+  {
+    id: "ascend-e-cell-design-content",
+    group: "campus",
+    role: "Design & Content Team Member",
+    org: "ASCEND — E Cell, Sri Venkateswara College",
+    date: "Sep 2025 – Jul 2026",
+    duration: "11 mos",
+    status: "Completed",
+    category: "Campus Society",
+    desc: "Designed social media creatives and edited videos for the society's Instagram and events.",
+    highlight: "",
+    skills: ["Video Editing", "Design", "Instagram Marketing"]
+  },
+  {
+    id: "tedxsvc-design-content",
+    group: "campus",
+    role: "Design & Content Team Member",
+    org: "TEDxSVC",
+    date: "Sep 2025 – Feb 2026",
+    duration: "6 mos",
+    status: "Completed",
+    category: "Campus Society",
+    desc: "Contributed to the TEDxSVC design and content team.",
+    highlight: "",
+    skills: ["Instagram Marketing", "Content"]
   }
 ];
 window.EXPERIENCE_DATA = EXPERIENCE_DATA;
@@ -139,19 +183,52 @@ const FOCUS_DATA = {
   window: "2026 – 2027",
   items: [
     {
-      label: "CGPA",
-      value: "In progress",
-      desc: "Focused on building a strong academic record in B.Com (Hons.) at ARSD."
+      id: "academics-finance",
+      label: "Academics & Finance",
+      subtitle: "B.Com (Hons.) @ ARSD College, DU (2026–2029)",
+      status: "Active",
+      progress: null,
+      progressLabel: "Building Strong CGPA",
+      timeline: "2026–2029",
+      desc: "Core finance, accounting, valuation fundamentals & consulting prep.",
+      nextMilestone: "Build a strong academic foundation",
+      accent: "blue"
     },
     {
+      id: "ai-automation-n8n",
+      label: "AI Automation (n8n)",
+      subtitle: "Learning Sprint",
+      status: "Learning",
+      progress: 35,
+      progressLabel: "~35% Complete",
+      timeline: "~60 Days Remaining",
+      desc: "Learning n8n workflows, webhooks, API integrations & AI agents through hands-on builds.",
+      nextMilestone: "Complete core automation stack & ship first live client workflow",
+      accent: "violet"
+    },
+    {
+      id: "voice-studio-prelaunch",
       label: "Voice Studio",
-      value: "Building",
-      desc: "Developing a demo portfolio for commercial, storytelling, documentary and character-dubbing formats."
+      subtitle: "Pre-Launch / Demo Setup",
+      status: "Preparing",
+      progress: null,
+      progressLabel: "Preparing first 4 demos",
+      timeline: "Pre-launch",
+      desc: "Recording & enhancing my first 4 real voice demos—Master Reel, Commercial, Storytelling and Documentary—before opening commercial bookings.",
+      nextMilestone: "Record & upload 4 demos to #/voice",
+      accent: "amber"
     },
     {
-      label: "AI Automation",
-      value: "Building",
-      desc: "Learning hands-on n8n workflows and AI agents through practical projects."
+      id: "consulting-building-public",
+      label: "Consulting & Building in Public",
+      subtitle: "180DC ARSD + LinkedIn",
+      status: "Active",
+      progress: null,
+      progressLabel: "Active role & public learning",
+      timeline: "2026–2027",
+      desc: "Delivering real strategy work at 180 Degrees Consulting ARSD and sharing raw AI/tech/student insights with 2,758+ followers on LinkedIn.",
+      nextMilestone: "Share the next project or learning insight on LinkedIn",
+      accent: "teal"
     }
   ]
 };
