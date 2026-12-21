@@ -369,7 +369,7 @@ function validatePublishPayload(filename, payload){
         <label class="first">Which part of your portfolio?</label>
         <select id="port-select" onchange="onPortTypeChange()">
           <option value="journey">🛤️ Journey Milestone</option>
-          <option value="experience">💼 Experience Node</option>
+          <option value="experience">💼 Experience Node + Stats</option>
           <option value="credentials">📜 Credentials / Folio</option>
           <option value="skills">⚡ Skills</option>
           <option value="automation">⚙️ Automation Lab</option>
@@ -391,13 +391,21 @@ function validatePublishPayload(filename, payload){
         </div>
 
         <div id="port-experience-fields" style="display:none;">
+          <fieldset><legend>Experience Stats Strip Editor</legend>
+            <div class="row2"><div><label class="first" for="p-stat-label">Label</label><input id="p-stat-label" type="text" placeholder="2,758+ LinkedIn Followers"></div><div><label class="first" for="p-stat-sublabel">Sublabel</label><input id="p-stat-sublabel" type="text" placeholder="Building in public"></div></div>
+            <label for="p-stat-order">Order</label><input id="p-stat-order" type="number" min="1" step="1" value="1">
+            <div class="actions"><button class="btn" type="button" onclick="saveExperienceStat()">Add / Update stat</button><button class="btn ghost" type="button" onclick="resetExperienceStatForm()">Clear</button></div>
+            <div id="experience-stats-list" class="voice-list"></div>
+          </fieldset>
           <button class="btn ghost" type="button" onclick="newPortfolioItem('experience')">＋ Add New Experience</button>
           <label class="first" for="p-e-role">Title</label><input type="text" id="p-e-role" placeholder="e.g. Design & Content Team Member">
           <label for="p-e-org">Organization</label><input type="text" id="p-e-org" placeholder="e.g. TEDxSVC · Sri Venkateswara College">
           <div class="row2"><div><label for="p-e-date">Date Range</label><input type="text" id="p-e-date" placeholder="Sep 2025 – Feb 2026"></div><div><label for="p-e-duration">Duration</label><input type="text" id="p-e-duration" placeholder="6 mos"></div></div>
           <div class="row2"><div><label for="p-e-status">Status</label><select id="p-e-status"><option>Active</option><option>Completed</option></select></div><div><label for="p-e-category">Category Tag</label><input type="text" id="p-e-category" placeholder="Campus Society"></div></div>
-          <label for="p-e-desc">Short Description</label><textarea id="p-e-desc" maxlength="500"></textarea>
-          <label for="p-e-highlight">Key Metric / Highlight (optional)</label><input type="text" id="p-e-highlight" maxlength="240" placeholder="Edited 50+ viral videos · 2M+ views">
+          <label for="p-e-desc">Short Summary</label><textarea id="p-e-desc" maxlength="500"></textarea>
+          <label for="p-e-details">Expanded Details (optional)</label><textarea id="p-e-details" maxlength="1200"></textarea>
+          <label for="p-e-highlight">Key Impact (optional)</label><input type="text" id="p-e-highlight" maxlength="240">
+          <label for="p-e-accent">Accent Color</label><input type="color" id="p-e-accent" value="#60A5FA" style="width:70px;height:42px;padding:3px">
           <label for="p-e-skills">Skill Tags (comma separated)</label><input type="text" id="p-e-skills" placeholder="Video Editing, Instagram Marketing, Content">
           <div class="hint">Editing preserves legacy group, image and imageAlt properties not shown in this form.</div>
         </div>
@@ -608,6 +616,7 @@ body { overflow-x:clip; }
       updatePublishButtons();
       loadDraft();
       loadVoiceDraft();
+      window._experienceStatsDraft=JSON.parse(JSON.stringify(window.EXPERIENCE_STATS_DATA||[]));renderExperienceStats();
       renderPublishHistory();
       const params = new URLSearchParams(location.search);
       if(params.get('mode') === 'edit' && params.get('day')) loadEntryFromData(parseInt(params.get('day')));
@@ -1057,10 +1066,18 @@ body { overflow-x:clip; }
     if(!node&&create){node={year:String(year),entries:[]};window.JOURNEY_YEAR_DATA=window.JOURNEY_YEAR_DATA||[];window.JOURNEY_YEAR_DATA.push(node);}
     return node;
   }
+  function statsDraft(){return window._experienceStatsDraft||JSON.parse(JSON.stringify(window.EXPERIENCE_STATS_DATA||[]));}
+  function renderExperienceStats(){const el=document.getElementById('experience-stats-list');if(!el)return;window._experienceStatsDraft=statsDraft();el.innerHTML=window._experienceStatsDraft.slice().sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)).map((x,i)=>`<div class="port-list-item port-sortable"><span>${esc(x.label)} · ${esc(x.sublabel)} · Order ${x.order}</span><div class="port-list-actions"><button class="btn" type="button" onclick="editExperienceStat(${i})">Edit</button><button class="btn" type="button" onclick="moveExperienceStat(${i},-1)">↑</button><button class="btn" type="button" onclick="moveExperienceStat(${i},1)">↓</button><button class="btn" type="button" onclick="deleteExperienceStat(${i})">Delete</button></div></div>`).join('');}
+  function resetExperienceStatForm(){['p-stat-label','p-stat-sublabel'].forEach(id=>document.getElementById(id).value='');document.getElementById('p-stat-order').value=Math.max(1,statsDraft().length+1);window._experienceStatEdit=-1;}
+  function saveExperienceStat(){const label=document.getElementById('p-stat-label').value.trim(),sublabel=document.getElementById('p-stat-sublabel').value.trim();if(!label||!sublabel)return alert('Add both a label and sublabel.');const items=statsDraft(),order=Math.max(1,Number(document.getElementById('p-stat-order').value)||items.length+1),idx=Number.isInteger(window._experienceStatEdit)?window._experienceStatEdit:-1,item={label,sublabel,order};if(idx>=0)items[idx]=item;else items.push(item);items.sort((a,b)=>(a.order||0)-(b.order||0)).forEach((x,i)=>x.order=i+1);window._experienceStatsDraft=items;window._portCollectionDraft={type:'experience-stats',items:JSON.parse(JSON.stringify(items))};window._portCollectionOnly=true;window._isEditingPort=false;generatePortfolio();savePortfolioDraft();renderExperienceStats();resetExperienceStatForm();}
+  function editExperienceStat(i){const x=statsDraft()[i];if(!x)return;document.getElementById('p-stat-label').value=x.label;document.getElementById('p-stat-sublabel').value=x.sublabel;document.getElementById('p-stat-order').value=x.order;window._experienceStatEdit=i;}
+  function moveExperienceStat(i,d){const a=statsDraft().slice().sort((x,y)=>(x.order||0)-(y.order||0)),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];a.forEach((x,n)=>x.order=n+1);window._experienceStatsDraft=a;window._portCollectionDraft={type:'experience-stats',items:JSON.parse(JSON.stringify(a))};window._portCollectionOnly=true;generatePortfolio();savePortfolioDraft();renderExperienceStats();}
+  function deleteExperienceStat(i){const a=statsDraft().slice().sort((x,y)=>(x.order||0)-(y.order||0));a.splice(i,1);a.forEach((x,n)=>x.order=n+1);window._experienceStatsDraft=a;window._portCollectionDraft={type:'experience-stats',items:JSON.parse(JSON.stringify(a))};window._portCollectionOnly=true;generatePortfolio();savePortfolioDraft();renderExperienceStats();}
   function currentPortList(){
     const t=document.getElementById('port-select').value;
     if(t==='journey')return window.JOURNEY_DATA||[];
     if(t==='experience')return window.EXPERIENCE_DATA||[];
+    if(t==='experience-stats')return statsDraft();
     if(t==='skills')return window.SKILLS_DATA||[];
     if(t==='credentials')return window.CREDENTIALS_DATA?.[document.getElementById('p-c-folio').value]||[];
     if(t==='automation')return window.AUTOMATION_PROJECTS||[];
@@ -1078,20 +1095,20 @@ body { overflow-x:clip; }
   }
   function movePortItem(idx,direction){
     const type=document.getElementById('port-select').value,items=currentPortList();
-    if(!['experience','focus'].includes(type)||idx+direction<0||idx+direction>=items.length)return;
+    if(!['experience','focus','experience-stats'].includes(type)||idx+direction<0||idx+direction>=items.length)return;
     [items[idx],items[idx+direction]]=[items[idx+direction],items[idx]];savePortCollectionDraft(type,items);
   }
   function newPortfolioItem(type){
     window._isEditingPort=false;window._isDeletingPort=false;window._portEditIdx=undefined;window._portCollectionOnly=false;document.getElementById('btn-generate').textContent='Generate Preview';
     if(type==='experience'){
-      ['p-e-role','p-e-org','p-e-date','p-e-duration','p-e-category','p-e-desc','p-e-highlight','p-e-skills'].forEach(id=>document.getElementById(id).value='');document.getElementById('p-e-status').value='Completed';setPortfolioImageFields('','');
+      ['p-e-role','p-e-org','p-e-date','p-e-duration','p-e-category','p-e-desc','p-e-details','p-e-highlight','p-e-skills'].forEach(id=>document.getElementById(id).value='');document.getElementById('p-e-status').value='Completed';document.getElementById('p-e-accent').value='#60A5FA';setPortfolioImageFields('','');
     }else if(type==='focus'){
       ['p-f-label','p-f-subtitle','p-f-timeline','p-f-desc','p-f-next','p-f-progress-label'].forEach(id=>document.getElementById(id).value='');document.getElementById('p-f-window').value=window.FOCUS_DATA?.window||'2026 – 2027';document.getElementById('p-f-status').value='Active';document.getElementById('p-f-accent').value='blue';document.getElementById('p-f-progress-enabled').checked=false;document.getElementById('p-f-progress').value=0;toggleFocusProgress();
     }
   }
   function duplicatePortItem(idx){
     const type=document.getElementById('port-select').value,items=currentPortList(),original=items[idx];
-    if(!['experience','focus'].includes(type)||!original)return;
+    if(!['experience','focus','experience-stats'].includes(type)||!original)return;
     const copy=JSON.parse(JSON.stringify(original)),base=String(copy.id||copy.role||copy.label||'item').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'item';
     copy.id=`${base}-copy-${Date.now().toString(36)}`;items.splice(idx+1,0,copy);savePortCollectionDraft(type,items);
   }
@@ -1099,6 +1116,7 @@ body { overflow-x:clip; }
     const t=document.getElementById('port-select').value;
     ['journey','experience','credentials','skills','automation','focus','timeline'].forEach(type=>{const el=document.getElementById('port-'+type+'-fields');if(el)el.style.display=t===type?'':'none';});
     window._isEditingPort=false;window._portEditIdx=undefined;window._isDeletingPort=false;
+    if(t==='experience')renderExperienceStats();
     if(t==='focus'){document.getElementById('p-f-window').value=window.FOCUS_DATA?.window||'2026 – 2027';document.getElementById('p-f-progress-enabled').checked=false;document.getElementById('p-f-progress').value=0;toggleFocusProgress();}
     uploadedPortfolioFilename=null;
     if(!window._isEditingPort){setPortfolioImageFields('', '');window._portJourneyImages=[];renderJourneyImages();}
@@ -1156,11 +1174,12 @@ body { overflow-x:clip; }
   function loadPortItem(idx) {
     const t=document.getElementById('port-select').value;let item=currentPortList()[idx];if(!item)return;
     if(t==='journey'){document.getElementById('p-j-title').value=item.title||'';document.getElementById('p-j-date').value=item.date||'';document.getElementById('p-j-text').value=(item.paragraphs||[]).join('\n');renderJourneyImages(item.images||[]);setPortfolioImageFields('', '');}
-    else if(t==='experience'){document.getElementById('p-e-role').value=item.role||item.title||'';document.getElementById('p-e-org').value=item.org||item.organization||'';document.getElementById('p-e-date').value=item.date||item.dateRange||'';document.getElementById('p-e-duration').value=item.duration||'';document.getElementById('p-e-status').value=item.status||'Completed';document.getElementById('p-e-category').value=item.category||'';document.getElementById('p-e-desc').value=item.desc||'';document.getElementById('p-e-highlight').value=item.highlight||'';document.getElementById('p-e-skills').value=(item.skills||item.tags||[]).join(', ');setPortfolioImageFields(item.image||'',item.imageAlt||'');}
+    else if(t==='experience'){document.getElementById('p-e-role').value=item.role||item.title||'';document.getElementById('p-e-org').value=item.org||item.organization||'';document.getElementById('p-e-date').value=item.date||item.dateRange||'';document.getElementById('p-e-duration').value=item.duration||'';document.getElementById('p-e-status').value=item.status||'Completed';document.getElementById('p-e-category').value=item.category||'';document.getElementById('p-e-desc').value=item.summary||item.desc||'';document.getElementById('p-e-details').value=item.details||item.expandedDetails||'';document.getElementById('p-e-accent').value=/^#[0-9a-f]{6}$/i.test(item.accent||'')?item.accent:'#60A5FA';document.getElementById('p-e-highlight').value=item.highlight||'';document.getElementById('p-e-skills').value=(item.skills||item.tags||[]).join(', ');setPortfolioImageFields(item.image||'',item.imageAlt||'');}
     else if(t==='skills'){document.getElementById('p-s-title').value=item.title||'';document.getElementById('p-s-level').value=item.level||'';document.getElementById('p-s-desc').value=item.desc||'';setPortfolioImageFields(item.image||'',item.imageAlt||'');}
     else if(t==='credentials'){const folio=document.getElementById('p-c-folio').value;document.getElementById('p-c-title').value=item.title||'';document.getElementById('p-c-status').value=item.status||'';document.getElementById('p-c-issuer').value=item.issuer||'';document.getElementById('p-c-desc').value=item.desc||'';document.getElementById('p-c-img').value=item.certImg||'';document.getElementById('p-c-verify').value=item.verifyUrl||'';document.getElementById('p-c-skills').value=(item.skills||[]).join(', ');setPortfolioImageFields(item.certImg||'',item.certAlt||'');}
     else if(t==='automation'){document.getElementById('p-a-title').value=item.title||'';document.getElementById('p-a-status').value=item.status||'';document.getElementById('p-a-trigger').value=item.trigger||'';document.getElementById('p-a-process').value=item.process||'';document.getElementById('p-a-output').value=item.output||'';document.getElementById('p-a-problem').value=item.problem||'';document.getElementById('p-a-impact').value=item.impact||'';document.getElementById('p-a-impact-note').value=item.impactNote||'';document.getElementById('p-a-tools').value=(item.tools||[]).join(', ');document.getElementById('p-a-demo').value=item.demoUrl||'';document.getElementById('p-a-repo').value=item.repoUrl||'';document.getElementById('p-a-screenshot-alt').value=item.screenshotAlt||'';setPortfolioImageFields(item.screenshot||'',item.screenshotAlt||'');}
-    else if(t==='focus'){document.getElementById('p-f-window').value=window.FOCUS_DATA?.window||'';document.getElementById('p-f-label').value=item.label||item.title||'';document.getElementById('p-f-subtitle').value=item.subtitle||'';document.getElementById('p-f-status').value=item.status||'Active';document.getElementById('p-f-timeline').value=item.timeline||item.window||'';document.getElementById('p-f-desc').value=item.desc||item.description||'';document.getElementById('p-f-next').value=item.nextMilestone||'';document.getElementById('p-f-progress-label').value=item.progressLabel||'';document.getElementById('p-f-accent').value=['blue','violet','amber','teal'].includes(item.accent)?item.accent:'blue';const numeric=item.progress!==null&&item.progress!==undefined&&item.progress!==''&&Number.isFinite(Number(item.progress));document.getElementById('p-f-progress-enabled').checked=numeric;document.getElementById('p-f-progress').value=numeric?Math.max(0,Math.min(100,Number(item.progress))):0;toggleFocusProgress();}
+    else if(t==='experience')renderExperienceStats();
+    if(t==='focus'){document.getElementById('p-f-window').value=window.FOCUS_DATA?.window||'';document.getElementById('p-f-label').value=item.label||item.title||'';document.getElementById('p-f-subtitle').value=item.subtitle||'';document.getElementById('p-f-status').value=item.status||'Active';document.getElementById('p-f-timeline').value=item.timeline||item.window||'';document.getElementById('p-f-desc').value=item.desc||item.description||'';document.getElementById('p-f-next').value=item.nextMilestone||'';document.getElementById('p-f-progress-label').value=item.progressLabel||'';document.getElementById('p-f-accent').value=['blue','violet','amber','teal'].includes(item.accent)?item.accent:'blue';const numeric=item.progress!==null&&item.progress!==undefined&&item.progress!==''&&Number.isFinite(Number(item.progress));document.getElementById('p-f-progress-enabled').checked=numeric;document.getElementById('p-f-progress').value=numeric?Math.max(0,Math.min(100,Number(item.progress))):0;toggleFocusProgress();}
     else if(t==='timeline'){document.getElementById('p-t-category').value=item.category||'';document.getElementById('p-t-title').value=item.title||'';document.getElementById('p-t-text').value=item.text||'';setPortfolioImageFields(item.image||'',item.imageAlt||'');document.getElementById('p-t-image-alt').value=item.imageAlt||'';}
     window._portCollectionOnly=false;window._portEditIdx=idx;window._isEditingPort=true;document.getElementById('btn-generate').textContent='Update & Generate';
   }
@@ -1168,15 +1187,15 @@ body { overflow-x:clip; }
     const item=currentPortList()[idx],title=String(item?.title||item?.role||item?.label||item?.category||'this item');
     if(!confirm(`Delete “${title}”? The change will be published only through the shared backup-first GitHub flow.`))return;
     const type=document.getElementById('port-select').value;
-    if(['experience','focus'].includes(type)){const items=currentPortList();items.splice(idx,1);savePortCollectionDraft(type,items);return;}
+    if(['experience','focus','experience-stats'].includes(type)){const items=currentPortList();items.splice(idx,1);savePortCollectionDraft(type,items);return;}
     window._portDeleteIdx=idx;window._isDeletingPort=true;window._isEditingPort=false;document.getElementById('output').value='null';publishToGitHub();
   }
   function generatePortfolio() {
     const t=document.getElementById('port-select').value;let item={};
-    if(window._portCollectionOnly&&['experience','focus'].includes(t))item={_portfolioCollectionOnly:true};
+    if(window._portCollectionOnly&&['experience','focus','experience-stats'].includes(t))item={_portfolioCollectionOnly:true};
     else if(t==='experience'){
       const old=window._isEditingPort?currentPortList()[window._portEditIdx]:null,role=document.getElementById('p-e-role').value.trim(),base=role.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'experience';
-      item={...(old||{}),id:old?.id||`${base}-${Date.now().toString(36)}`,role,org:document.getElementById('p-e-org').value.trim(),date:document.getElementById('p-e-date').value.trim(),duration:document.getElementById('p-e-duration').value.trim(),status:document.getElementById('p-e-status').value,category:document.getElementById('p-e-category').value.trim(),desc:document.getElementById('p-e-desc').value.trim(),highlight:document.getElementById('p-e-highlight').value.trim(),skills:document.getElementById('p-e-skills').value.split(',').map(s=>s.trim()).filter(Boolean)};
+      item={...(old||{}),id:old?.id||`${base}-${Date.now().toString(36)}`,role,org:document.getElementById('p-e-org').value.trim(),date:document.getElementById('p-e-date').value.trim(),duration:document.getElementById('p-e-duration').value.trim(),status:document.getElementById('p-e-status').value,category:document.getElementById('p-e-category').value.trim(),desc:document.getElementById('p-e-desc').value.trim(),summary:document.getElementById('p-e-desc').value.trim(),details:document.getElementById('p-e-details').value.trim(),accent:document.getElementById('p-e-accent').value,highlight:document.getElementById('p-e-highlight').value.trim(),skills:document.getElementById('p-e-skills').value.split(',').map(s=>s.trim()).filter(Boolean)};
       const image=portfolioImageSrc();if(image){item.image=image;item.imageAlt=document.getElementById('p-image-alt').value.trim();}
     }
     else if(t==='focus'){
@@ -1557,8 +1576,8 @@ body { overflow-x:clip; }
           else node.entries.push(payload);
         }else if(pt==='experience'||pt==='focus'){
           if(pt==='focus'){window.FOCUS_DATA=window.FOCUS_DATA||{window:'',items:[]};window.FOCUS_DATA.items=Array.isArray(window.FOCUS_DATA.items)?window.FOCUS_DATA.items:[];}
-          const target=pt==='experience'?(window.EXPERIENCE_DATA=Array.isArray(window.EXPERIENCE_DATA)?window.EXPERIENCE_DATA:[]):window.FOCUS_DATA.items;
-          const collectionDraft=window._portCollectionDraft?.type===pt?window._portCollectionDraft:null;
+          const collectionDraft=window._portCollectionDraft&&['experience','experience-stats','focus'].includes(window._portCollectionDraft.type)?window._portCollectionDraft:null;
+          const target=collectionDraft?.type==='experience-stats'?window.EXPERIENCE_STATS_DATA:pt==='experience'?(window.EXPERIENCE_DATA=Array.isArray(window.EXPERIENCE_DATA)?window.EXPERIENCE_DATA:[]):window.FOCUS_DATA.items;
           if(collectionDraft&&Array.isArray(collectionDraft.items))target.splice(0,target.length,...collectionDraft.items);
           if(pt==='focus'&&collectionDraft?.window)window.FOCUS_DATA.window=collectionDraft.window;
           if(pt==='focus'&&payload._focusWindow!==undefined)window.FOCUS_DATA.window=payload._focusWindow;
@@ -1603,6 +1622,7 @@ body { overflow-x:clip; }
           serializeVar('YASH_OS_DATA', YASH_OS_DATA, '// ---------- YASH OS / CURRENT STATE ----------\nconst YASH_OS_DATA = ') + '\n\n' +
           serializeVar('CURRENTLY_DATA', CURRENTLY_DATA, '// ---------- CURRENTLY ----------\nconst CURRENTLY_DATA = ') + '\n\n' +
           serializeVar('JOURNEY_YEAR_DATA', JOURNEY_YEAR_DATA, '// ---------- JOURNEY YEAR INDEX ----------\nconst JOURNEY_YEAR_DATA = ') + '\n\n' +
+          serializeVar('EXPERIENCE_STATS_DATA', EXPERIENCE_STATS_DATA, '// ---------- EXPERIENCE STATS ----------\nconst EXPERIENCE_STATS_DATA = ') + '\n\n' +
           serializeVar('EXPERIENCE_DATA', EXPERIENCE_DATA, '// ---------- EXPERIENCE ----------\nconst EXPERIENCE_DATA = ') + '\n\n' +
           serializeVar('FOCUS_DATA', FOCUS_DATA, '// ---------- CURRENT FOCUS ----------\nconst FOCUS_DATA = ') + '\n\n' +
           serializeVar('PURSUING_DATA', PURSUING_DATA, '// ---------- PURSUING ----------\nconst PURSUING_DATA = ') + '\n\n' +
@@ -1649,6 +1669,7 @@ body { overflow-x:clip; }
       Object.entries(draft.values||{}).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&el.type!=='file')el.value=value;});
       renderJourneyImages(draft.journeyImages||[]);setPortfolioImageFields(draft.values?.['p-image-src']||'',draft.values?.['p-image-alt']||'');
       window._portCollectionDraft=draft.collectionDraft||null;window._portCollectionOnly=!!draft.collectionOnly;
+      if(window._portCollectionDraft?.type==='experience-stats'&&Array.isArray(window._portCollectionDraft.items))window.EXPERIENCE_STATS_DATA.splice(0,window.EXPERIENCE_STATS_DATA.length,...window._portCollectionDraft.items);
       if(window._portCollectionDraft?.type==='experience'&&Array.isArray(window._portCollectionDraft.items))window.EXPERIENCE_DATA.splice(0,window.EXPERIENCE_DATA.length,...window._portCollectionDraft.items);
       if(window._portCollectionDraft?.type==='focus'&&Array.isArray(window._portCollectionDraft.items)){window.FOCUS_DATA.items.splice(0,window.FOCUS_DATA.items.length,...window._portCollectionDraft.items);window.FOCUS_DATA.window=window._portCollectionDraft.window||draft.values?.['p-f-window']||window.FOCUS_DATA.window;}
       document.getElementById('p-f-progress-enabled').checked=!!draft.focusProgressEnabled;toggleFocusProgress();

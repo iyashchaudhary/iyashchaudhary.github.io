@@ -109,36 +109,46 @@ const JOURNEY_YEAR_DATA = [
 window.JOURNEY_YEAR_DATA = JOURNEY_YEAR_DATA;
 
 // ---------- EXPERIENCE ----------
+const EXPERIENCE_STATS_DATA = [
+  { label: "2,758+ LinkedIn Followers", sublabel: "Building in public", order: 1 },
+  { label: "5 Active/Past Roles", sublabel: "Consulting · Freelance · Campus", order: 2 }
+];
+window.EXPERIENCE_STATS_DATA = EXPERIENCE_STATS_DATA;
 const EXPERIENCE_DATA = [
   {
     id: "junior-consultant-180dc-arsd",
     group: "strategy",
+    accent: "#60A5FA",
     role: "Junior Consultant",
     org: "180 Degrees Consulting ARSD",
     date: "Sep 2026 – Present",
     duration: "Current",
     status: "Active",
     category: "Strategy & Consulting",
-    desc: "Contributing to real strategy and consulting work with 180 Degrees Consulting ARSD.",
+    desc: "Contributing to strategy and consulting work with 180 Degrees Consulting ARSD.",
+    details: "Working with the campus chapter on structured research, problem-solving and practical recommendations.",
     highlight: "",
     skills: ["Strategy & Consulting"]
   },
   {
     id: "freelance-video-editor",
     group: "freelance",
+    accent: "#F59E0B",
     role: "Freelance Video Editor",
     org: "Freelance | Self-Employed",
     date: "Jul 2025 – Feb 2026",
     duration: "8 mos",
     status: "Completed",
     category: "Video Editing & Content",
-    desc: "Edited and published short-form video content on Instagram.",
-    highlight: "Edited 50+ viral videos generating 2M+ combined views on Instagram",
+    desc: "Edited short-form video content for digital platforms.",
+    details: "Handled editing and content preparation across freelance assignments.",
+    highlight: "",
     skills: ["Video Editing", "Instagram Marketing", "Content"]
   },
   {
     id: "connecting-dreams-foundation-svc-design-content",
     group: "campus",
+    accent: "#2DD4BF",
     role: "Design & Content Team Member",
     org: "Connecting Dreams Foundation SVC",
     date: "Sep 2025 – Jul 2026",
@@ -152,6 +162,7 @@ const EXPERIENCE_DATA = [
   {
     id: "ascend-e-cell-design-content",
     group: "campus",
+    accent: "#2DD4BF",
     role: "Design & Content Team Member",
     org: "ASCEND — E Cell, Sri Venkateswara College",
     date: "Sep 2025 – Jul 2026",
@@ -165,6 +176,7 @@ const EXPERIENCE_DATA = [
   {
     id: "tedxsvc-design-content",
     group: "campus",
+    accent: "#2DD4BF",
     role: "Design & Content Team Member",
     org: "TEDxSVC",
     date: "Sep 2025 – Feb 2026",

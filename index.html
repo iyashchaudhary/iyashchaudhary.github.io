@@ -1931,7 +1931,7 @@ html[data-theme="dark"] .peak-tilt:hover{box-shadow:0 28px 70px -34px rgba(0,0,0
   <script src="portfolio-detail-views.js?v=20261218-2" defer></script>
   <script src="portfolio-interaction-enhancements.js?v=20261218-2" defer></script>
   <link rel="stylesheet" href="portfolio-proof-vault.css?v=20261218-3">
-  <link rel="stylesheet" href="portfolio-visual-fixes.css?v=20261219-2">
+  <link rel="stylesheet" href="portfolio-visual-fixes.css?v=20261221-1">
 </head>
 <body>
 
@@ -2232,11 +2232,7 @@ html[data-theme="dark"] .peak-tilt:hover{box-shadow:0 28px 70px -34px rgba(0,0,0
     <div class="wrap">
       <div class="sec-head reveal"><span class="sec-num">02</span><h2 data-en="Experience" data-hi="अनुभव">Experience</h2></div>
       <p class="sec-desc reveal" data-en="Strategy, editing and campus-team experience. Open a role to see the work, outcomes and skills behind it." data-hi="रणनीति, वीडियो एडिटिंग और कॉलेज टीमों का अनुभव। काम, उपलब्धियों और कौशल की जानकारी के लिए कोई भूमिका खोलें।">Strategy, editing and campus-team experience. Open a role to see the work, outcomes and skills behind it.</p>
-      <div class="experience-proof-strip reveal" aria-label="Experience highlights">
-        <div class="experience-proof-item"><strong>50+ Viral Videos · 2M+ Views</strong><span>Instagram</span></div>
-        <div class="experience-proof-item"><strong>2,758+ LinkedIn Followers</strong><span>Building in public</span></div>
-        <div class="experience-proof-item"><strong>5 Active/Past Roles</strong><span>Consulting · Freelance · Campus</span></div>
-      </div>
+      <div class="experience-proof-strip reveal" id="experience-proof-strip" aria-label="Experience highlights"></div>
       <div class="exp-track" id="experience-track">
         <!-- experience nodes rendered by JS -->
       </div>
@@ -2541,25 +2537,32 @@ html[data-theme="dark"] .peak-tilt:hover{box-shadow:0 28px 70px -34px rgba(0,0,0
         if(card.open) timeline.querySelectorAll('.journey-year-card[open]').forEach(other=>{if(other!==card)other.open=false;});
       }));
     }
-    // Experience
+    // Experience highlights and full-width editorial cards
+    const proofStrip = document.getElementById('experience-proof-strip');
+    const stats = Array.isArray(window.EXPERIENCE_STATS_DATA) ? window.EXPERIENCE_STATS_DATA.slice().sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)) : [];
+    if(proofStrip) proofStrip.innerHTML = stats.map(stat=>`<div class="experience-proof-item"><strong>${esc(stat.label)}</strong><span>${esc(stat.sublabel)}</span></div>`).join('');
     const expTrack = document.getElementById('experience-track');
-    if(expTrack && window.EXPERIENCE_DATA) {
+    if(expTrack && Array.isArray(window.EXPERIENCE_DATA)) {
       expTrack.innerHTML = window.EXPERIENCE_DATA.map((exp, index) => {
         const skills = Array.isArray(exp.skills) ? exp.skills : (Array.isArray(exp.tags) ? exp.tags : []);
         const status = exp.status || 'Completed';
-        return `<details class="exp-role-card" id="experience-role-${index + 1}">
+        const summary = exp.summary || exp.desc || '';
+        const details = exp.details || exp.expandedDetails || '';
+        const accent = /^#[0-9a-f]{6}$/i.test(String(exp.accent||'')) ? exp.accent : '#60A5FA';
+        return `<details class="exp-role-card" id="experience-role-${index + 1}" style="--role-accent:${accent}">
           <summary class="exp-role-summary">
             <span class="exp-role-category">${esc(exp.category || 'Experience')}</span>
-            <span class="exp-role-title-org"><strong>${esc(exp.role || exp.title || '')}</strong><span>${esc(exp.org || exp.organization || '')}</span></span>
-            <span class="exp-role-date-line"><span>${esc(exp.date || exp.dateRange || '')}</span>${exp.duration ? `<span>${esc(exp.duration)}</span>` : ''}</span>
             <span class="exp-role-status ${status === 'Active' ? 'is-active' : 'is-completed'}">${esc(status)}</span>
             <span class="exp-role-chevron" aria-hidden="true">+</span>
+            <span class="exp-role-title-org"><strong>${esc(exp.role || exp.title || '')}</strong><span>${esc(exp.org || exp.organization || '')}</span></span>
+            <span class="exp-role-date-line"><span>${esc(exp.date || exp.dateRange || '')}</span>${exp.duration ? `<span>${esc(exp.duration)}</span>` : ''}</span>
+            ${summary ? `<span class="exp-role-summary-copy">${esc(summary)}</span>` : ''}
+            ${skills.length ? `<span class="exp-role-skills" aria-label="Skills">${skills.map(skill => `<span>${esc(skill)}</span>`).join('')}</span>` : ''}
           </summary>
           <div class="exp-role-details">
-            ${exp.desc ? `<p class="exp-role-description">${esc(exp.desc)}</p>` : ''}
+            ${details ? `<p class="exp-role-description">${esc(details)}</p>` : ''}
             ${exp.highlight ? `<div class="exp-role-highlight"><span>KEY IMPACT</span><strong>${esc(exp.highlight)}</strong></div>` : ''}
             ${exp.image ? `<div class="exp-role-media"><img src="${esc(exp.image)}" alt="${esc(exp.imageAlt || exp.role || 'Experience image')}" loading="lazy"></div>` : ''}
-            ${skills.length ? `<div class="exp-role-skills" aria-label="Skills">${skills.map(skill => `<span>${esc(skill)}</span>`).join('')}</div>` : ''}
           </div>
         </details>`;
       }).join('') || '<p class="exp-empty">Experience entries will appear here as they are added.</p>';

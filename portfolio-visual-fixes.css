@@ -398,3 +398,35 @@ html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section
 html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-card-status.is-completed{color:#334155!important;-webkit-text-fill-color:#334155!important}
 html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-next-milestone>span{color:#475569!important;-webkit-text-fill-color:#475569!important}
 html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#focus .focus-next-milestone strong{color:#0F172A!important;-webkit-text-fill-color:#0F172A!important}
+
+
+/* EXPERIENCE_EDITORIAL_V2 — stacked full-width role cards, openable without cramped columns. */
+#experience .exp-track{grid-template-columns:minmax(0,1fr);gap:13px}
+#experience .exp-role-card{position:relative;border-color:color-mix(in srgb,var(--role-accent,#60A5FA) 27%,rgba(255,255,255,.12));}
+#experience .exp-role-card::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--role-accent,#60A5FA),transparent 72%);pointer-events:none;opacity:.72}
+#experience .exp-role-summary{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:9px;min-height:0;padding:17px 19px;list-style:none}
+#experience .exp-role-summary::-webkit-details-marker{display:none}
+#experience .exp-role-category{order:0;align-self:flex-start;max-width:calc(100% - 115px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-color:color-mix(in srgb,var(--role-accent,#60A5FA) 34%,transparent);background:color-mix(in srgb,var(--role-accent,#60A5FA) 12%,transparent);color:var(--role-accent,#60A5FA)}
+#experience .exp-role-status{position:absolute;top:17px;right:52px;order:1}
+#experience .exp-role-chevron{position:absolute;top:15px;right:17px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:color-mix(in srgb,var(--role-accent,#60A5FA) 12%,transparent);color:var(--role-accent,#60A5FA);line-height:1}
+#experience .exp-role-title-org{order:2;display:grid;gap:4px;width:100%;padding-top:2px}
+#experience .exp-role-title-org strong{font-size:clamp(1rem,2.6vw,1.16rem);line-height:1.3}
+#experience .exp-role-date-line{order:3;display:flex;gap:5px 10px;flex-wrap:wrap;width:100%;font-size:.75rem}
+#experience .exp-role-summary-copy{order:4;display:block;width:100%;color:rgba(241,245,249,.8);font-size:.82rem;line-height:1.55}
+#experience .exp-role-summary .exp-role-skills{order:5;display:flex;width:100%;margin-top:1px}
+#experience .exp-role-summary .exp-role-skills span{padding:4px 8px;font-size:.66rem}
+#experience .exp-role-details{padding:0 19px 17px;border-top:1px solid rgba(255,255,255,.08)}
+#experience .exp-role-card[open] .exp-role-summary{padding-bottom:14px}
+#experience .exp-role-card[open] .exp-role-chevron{transform:rotate(45deg)}
+#experience .exp-role-summary:focus-visible{outline:2px solid var(--role-accent,#60A5FA);outline-offset:-3px;border-radius:16px}
+@media(max-width:680px){#experience .exp-role-summary{padding:15px 14px;gap:8px}#experience .exp-role-status{top:15px;right:47px}#experience .exp-role-chevron{top:13px;right:12px}#experience .exp-role-details{padding-right:14px;padding-left:14px}}
+@media(prefers-reduced-motion:reduce){#experience .exp-role-card{transition:none!important}}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-summary-copy{color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-date-line{color:#475569!important;-webkit-text-fill-color:#475569!important}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-date-line span:last-child{color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-status{color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-status.is-active{color:#065F46!important;-webkit-text-fill-color:#065F46!important}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-progress-label{color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-progress-label span{color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-date-line{color:#475569!important;-webkit-text-fill-color:#475569!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-date-line span:last-child{color:#334155!important;-webkit-text-fill-color:#334155!important}
