@@ -430,3 +430,28 @@ html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-progress-labe
 html:is([data-theme="light"],[data-theme="morning"]) #focus .focus-progress-label span{color:#334155!important;-webkit-text-fill-color:#334155!important}
 html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-date-line{color:#475569!important;-webkit-text-fill-color:#475569!important}
 html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-date-line span:last-child{color:#334155!important;-webkit-text-fill-color:#334155!important}
+
+
+/* EXPERIENCE_ICON_CONTRAST_V1 — visual accents and readable metadata, isolated to Experience. */
+#experience .exp-role-summary{padding-bottom:24px}
+#experience .exp-role-title-org{padding-right:104px;min-height:56px;justify-content:center}
+#experience .exp-role-icon{position:absolute;z-index:0;right:18px;top:54px;width:84px;height:84px;display:grid;place-items:center;pointer-events:none;border:1px solid color-mix(in srgb,var(--role-accent,#60A5FA) 36%,rgba(255,255,255,.48));border-radius:23px;color:var(--role-accent,#60A5FA);background:linear-gradient(145deg,rgba(255,255,255,.72),color-mix(in srgb,var(--role-accent,#60A5FA) 17%,rgba(15,23,42,.12)));box-shadow:0 16px 26px -17px color-mix(in srgb,var(--role-accent,#60A5FA) 58%,transparent),inset 1px 1px 0 rgba(255,255,255,.82),inset -5px -7px 14px rgba(15,23,42,.10);animation:experience-icon-float 5.2s ease-in-out infinite}
+#experience .exp-role-icon::before{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.62),transparent 46%);opacity:.75}
+#experience .exp-role-icon::after{content:"";position:absolute;left:17%;right:17%;bottom:-10px;height:10px;border-radius:50%;pointer-events:none;background:color-mix(in srgb,var(--role-accent,#60A5FA) 40%,transparent);filter:blur(8px);opacity:.65}
+#experience .exp-role-icon svg{position:relative;z-index:1;width:54px;height:54px;filter:drop-shadow(0 5px 6px color-mix(in srgb,var(--role-accent,#60A5FA) 32%,transparent))}
+#experience .exp-role-icon--strategy{--role-accent:#22A06B;color:#16734D;background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(246,205,115,.24) 48%,rgba(34,160,107,.17))}
+#experience .exp-role-icon--video{--role-accent:#7665D8;color:#5446A8;background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(245,183,92,.24) 52%,rgba(118,101,216,.18))}
+#experience .exp-role-icon--cdf{--role-accent:#D28B36;color:#9A5A1A}
+#experience .exp-role-icon--ascend{--role-accent:#2D8ECB;color:#17699E}
+#experience .exp-role-icon--tedx{--role-accent:#D9535D;color:#B42332;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(217,83,93,.16))}
+@keyframes experience-icon-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#experience .exp-role-summary-copy{margin-top:4px}
+#experience .exp-role-summary .exp-role-skills{padding-bottom:2px}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-date,
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-duration,
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-summary-copy{color:#334155!important;-webkit-text-fill-color:#334155!important;opacity:1!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-date{font-weight:600}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-title-org>span{color:#1E293B!important;-webkit-text-fill-color:#1E293B!important;opacity:1!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-skills span{color:#334155!important;-webkit-text-fill-color:#334155!important;opacity:1!important}
+@media(max-width:680px){#experience .exp-role-summary{padding-bottom:22px}#experience .exp-role-title-org{padding-right:82px;min-height:66px}#experience .exp-role-icon{right:13px;top:55px;width:72px;height:72px;border-radius:20px}#experience .exp-role-icon svg{width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){#experience .exp-role-icon{animation:none!important}}

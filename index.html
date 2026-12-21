@@ -1931,7 +1931,7 @@ html[data-theme="dark"] .peak-tilt:hover{box-shadow:0 28px 70px -34px rgba(0,0,0
   <script src="portfolio-detail-views.js?v=20261218-2" defer></script>
   <script src="portfolio-interaction-enhancements.js?v=20261218-2" defer></script>
   <link rel="stylesheet" href="portfolio-proof-vault.css?v=20261218-3">
-  <link rel="stylesheet" href="portfolio-visual-fixes.css?v=20261221-1">
+  <link rel="stylesheet" href="portfolio-visual-fixes.css?v=20261221-2">
 </head>
 <body>
 
@@ -2549,13 +2549,23 @@ html[data-theme="dark"] .peak-tilt:hover{box-shadow:0 28px 70px -34px rgba(0,0,0
         const summary = exp.summary || exp.desc || '';
         const details = exp.details || exp.expandedDetails || '';
         const accent = /^#[0-9a-f]{6}$/i.test(String(exp.accent||'')) ? exp.accent : '#60A5FA';
+        const iconKind = exp.id === 'junior-consultant-180dc-arsd' ? 'strategy' : exp.id === 'freelance-video-editor' ? 'video' : exp.id === 'connecting-dreams-foundation-svc-design-content' ? 'cdf' : exp.id === 'ascend-e-cell-design-content' ? 'ascend' : exp.id === 'tedxsvc-design-content' ? 'tedx' : 'campus';
+        const iconPaths = {
+          strategy: '<rect x="7" y="12" width="4" height="10" rx="1.5"/><rect x="14" y="8" width="4" height="14" rx="1.5"/><rect x="21" y="3" width="4" height="19" rx="1.5"/><path d="M5 9l7-4 6 1 7-4"/>',
+          video: '<path d="M4 7h20v15H4z"/><path d="M4 12h20M9 7l3 5m2-5 3 5m2-5 3 5"/><path d="m12 15 6 3-6 3z"/>',
+          cdf: '<rect x="5" y="8" width="15" height="15" rx="2"/><rect x="10" y="4" width="14" height="15" rx="2"/><path d="m4 3 1 2m21 5 2-1M7 25l-2 2"/>',
+          ascend: '<path d="M15 3c5 3 7 8 5 13l-5 5-8-8 5-5c1-1 2-3 3-5Z"/><circle cx="16" cy="10" r="2"/><path d="m9 17-4 1-2 5 5-2 1-4Zm7 4 1 4m-8-8-4-1"/>',
+          tedx: '<path d="M8 5h14M15 5v13"/><path d="M11 18a4 4 0 0 0 8 0v-3h-8zM15 22v3m-4 0h8"/><path d="M6 4l3 3m-3 0 3-3"/>'
+        };
+        const iconMarkup = `<span class="exp-role-icon exp-role-icon--${iconKind}" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${iconPaths[iconKind]}</svg></span>`;
         return `<details class="exp-role-card" id="experience-role-${index + 1}" style="--role-accent:${accent}">
           <summary class="exp-role-summary">
             <span class="exp-role-category">${esc(exp.category || 'Experience')}</span>
             <span class="exp-role-status ${status === 'Active' ? 'is-active' : 'is-completed'}">${esc(status)}</span>
             <span class="exp-role-chevron" aria-hidden="true">+</span>
             <span class="exp-role-title-org"><strong>${esc(exp.role || exp.title || '')}</strong><span>${esc(exp.org || exp.organization || '')}</span></span>
-            <span class="exp-role-date-line"><span>${esc(exp.date || exp.dateRange || '')}</span>${exp.duration ? `<span>${esc(exp.duration)}</span>` : ''}</span>
+            ${iconMarkup}
+            <span class="exp-role-date-line"><span class="exp-role-date">${esc(exp.date || exp.dateRange || '')}</span>${exp.duration ? `<span class="exp-role-duration">${esc(exp.duration)}</span>` : ''}</span>
             ${summary ? `<span class="exp-role-summary-copy">${esc(summary)}</span>` : ''}
             ${skills.length ? `<span class="exp-role-skills" aria-label="Skills">${skills.map(skill => `<span>${esc(skill)}</span>`).join('')}</span>` : ''}
           </summary>
