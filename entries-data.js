@@ -229,7 +229,7 @@ const voiceDemos = [
     category: "Character Dubbing",
     language: "Hindi, English, Hinglish",
     description: "A concise showcase of voice range, tone and performance across formats.",
-    audioUrl: "/audio/master-reel-enhanced-v2-1797945044074-s2ka.wav",
+    audioUrl: "/audio/master-reel.mp3",
     isFeatured: true,
     order: 1
   },
@@ -244,22 +244,22 @@ const voiceDemos = [
     order: 2
   },
   {
-    id: "documentary-demo",
-    title: "Documentary & Tech",
-    category: "Documentary & Tech",
-    language: "English, Hindi",
-    description: "Grounded narration for explainers, documentary and technology topics.",
-    audioUrl: "/audio/documentary-demo.mp3",
-    isFeatured: false,
-    order: 3
-  },
-  {
     id: "storytelling-demo",
     title: "Storytelling & Audiobooks",
     category: "Storytelling & Audiobooks",
     language: "Hindi, Hinglish",
     description: "Warm, paced narration for stories, audiobooks and character-led scenes.",
     audioUrl: "/audio/storytelling-demo.mp3",
+    isFeatured: false,
+    order: 3
+  },
+  {
+    id: "documentary-demo",
+    title: "Documentary & Tech",
+    category: "Documentary & Tech",
+    language: "English, Hindi",
+    description: "Grounded narration for explainers, documentary and technology topics.",
+    audioUrl: "/audio/documentary-demo.mp3",
     isFeatured: false,
     order: 4
   }
