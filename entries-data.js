@@ -229,7 +229,7 @@ const voiceDemos = [
     category: "Character Dubbing",
     language: "Hindi, English, Hinglish",
     description: "A concise showcase of voice range, tone and performance across formats.",
-    audioUrl: "/audio/master-reel.mp3",
+    audioUrl: "/audio/master-reel-enhanced-v2-1797945044074-s2ka.wav?v=1797945044074",
     isFeatured: true,
     order: 1
   },
@@ -239,7 +239,7 @@ const voiceDemos = [
     category: "Commercial & Ads",
     language: "Hindi, English",
     description: "Clear, confident reads for brand spots, promos and product storytelling.",
-    audioUrl: "/audio/commercial-demo.mp3",
+    audioUrl: "/audio/commercial-demo-enhanced-v2-1797945172012-a145.wav?v=1797945172012",
     isFeatured: false,
     order: 2
   },
