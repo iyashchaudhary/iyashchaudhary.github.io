@@ -130,6 +130,13 @@ function validatePublishPayload(filename, payload){
 }
 
 </script>
+<style>
+body.admin-voice-mode{background:#0F1115!important;color:#F8FAFC!important}
+body.admin-voice-mode .form-card,body.admin-voice-mode fieldset{background:#181B22!important;border:1px solid rgba(255,255,255,.10)!important;color:#F8FAFC!important}
+body.admin-voice-mode input,body.admin-voice-mode textarea,body.admin-voice-mode select{background:#101319!important;color:#F8FAFC!important;border-color:rgba(255,255,255,.14)!important}
+.voice-simple{padding:16px 0 22px}.voice-simple h2{margin:0 0 6px;color:#F8FAFC}.voice-simple>p{color:#AEB6C2;margin:0 0 16px}.voice-slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.voice-slot{display:flex;flex-direction:column;gap:5px;text-align:left;padding:14px;border-radius:14px;background:#181B22;color:#F8FAFC;border:1px solid rgba(255,255,255,.12);min-height:78px}.voice-slot span,.voice-file-pick small{color:#AEB6C2}.voice-slot.selected{border-color:#6FCF97;box-shadow:0 0 0 1px rgba(111,207,151,.25)}.voice-file-pick{display:block;margin:18px 0 8px;color:#F8FAFC}.voice-file-pick small{display:block;margin-top:4px}.voice-simple input[type=file]{width:100%;padding:12px;border:1px dashed rgba(255,255,255,.22);border-radius:12px}.voice-simple audio{display:block;width:100%;margin:12px 0 4px}.voice-live-publish{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:#6FCF97;color:#0F1115;font-weight:750}.voice-live-publish:disabled{opacity:.45}.voice-live-status{margin-top:12px;color:#C7CDD6;line-height:1.45}.voice-live-status.success{color:#6FCF97}.voice-live-status.error{color:#FF9B9B}.voice-live-status a{color:#9ED8FF}.voice-advanced{margin:20px 0;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}.voice-advanced summary{cursor:pointer;color:#AEB6C2;font-weight:650}.voice-advanced fieldset{margin-top:14px}
+@media(max-width:560px){.voice-slot-grid{grid-template-columns:1fr 1fr}.voice-slot{padding:12px;min-height:78px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -153,7 +160,7 @@ function validatePublishPayload(filename, payload){
       <h3>🚀 GitHub Auto-Publish</h3>
       <input type="password" id="gh-token" placeholder="Enter GitHub Personal Access Token (PAT)" onchange="saveGhToken()">
       <div class="actions" style="margin-top:8px;"><button class="btn secondary" type="button" onclick="forgetGhToken()">Forget token on this device</button></div>
-      <div class="hint" style="margin-top:6px;">Your token is saved <b>on this device</b> so publishing stays automatic across refreshes. Use “Forget token” on any shared/public device. Existing website data is not deleted when the token is cleared.</div>
+      <div class="hint" style="margin-top:6px;">Your token stays in this browser tab session. Use “Forget token” on a shared device. Clearing the token does not delete site content.</div>
     </div>
 
     <div class="tabs" id="mode-tabs">
@@ -502,7 +509,22 @@ function validatePublishPayload(filename, payload){
 
     <!-- ========== VOICE MANAGER ========== -->
     <div class="section-wrap" id="voice-wrap" style="display:none;">
-      <fieldset>
+      <section class="voice-simple" aria-label="Voice audio publisher">
+        <h2>Voice Studio · Live publisher</h2><p>Choose a fixed slot, preview your file, then publish it live.</p>
+        <div class="voice-slot-grid" role="group" aria-label="Choose a voice category">
+          <button type="button" class="voice-slot selected" data-slot="master-reel"><b>Master Voice Reel</b><span>Featured slot</span></button>
+          <button type="button" class="voice-slot" data-slot="commercial-demo"><b>Commercial &amp; Ads</b><span>Commercial slot</span></button>
+          <button type="button" class="voice-slot" data-slot="storytelling-demo"><b>Storytelling &amp; Audiobooks</b><span>Narration slot</span></button>
+          <button type="button" class="voice-slot" data-slot="documentary-demo"><b>Documentary &amp; Tech</b><span>Documentary slot</span></button>
+        </div>
+        <label class="voice-file-pick" for="voice-live-file">Choose audio file <small>MP3, WAV or M4A · up to 25 MB</small></label>
+        <input type="file" id="voice-live-file" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4">
+        <div id="voice-live-preview-wrap" hidden><audio id="voice-live-preview" controls preload="metadata"></audio><span id="voice-live-filename"></span></div>
+        <button type="button" class="voice-live-publish" id="voice-live-publish" disabled>Upload &amp; Publish Live</button>
+        <div id="voice-live-status" class="voice-live-status" role="status" aria-live="polite"></div>
+        <details class="voice-advanced"><summary>Advanced / Backup History</summary><div id="voice-advanced-shared"></div>
+          <fieldset>
+
         <legend id="voice-form-legend">Add a voice sample</legend>
         <input type="hidden" id="voice-edit-id">
         <label class="first" for="voice-title">Sample Title</label>
@@ -552,13 +574,15 @@ function validatePublishPayload(filename, payload){
         <div class="hint" style="margin-bottom:10px;">Changes stay in this draft until you use the shared Preview and Publish controls below.</div>
         <div class="voice-list" id="voice-list" aria-live="polite"></div>
       </fieldset>
+        </details>
     </div>
+    <span id="voice-shared-restore" hidden></span>
 
     <div class="cms-status" id="cms-status"><strong>CMS safety:</strong> Generate validates your data locally. Publish will create a timestamped GitHub backup before updating the live data file.</div>
     <div class="cms-history" id="publish-history"></div>
-    <div class="admin-tools"><button class="btn secondary" type="button" onclick="exportJournal('json')">⇩ Export JSON</button><button class="btn secondary" type="button" onclick="exportJournal('md')">⇩ Export Markdown</button><button class="btn secondary" type="button" onclick="renderPublishHistory()">↻ Refresh audit</button></div>
-    <div class="audit-note">Publishing remains backup-first. Every successful data publish records a local audit entry and attempts to append a durable <code>publish-audit.json</code> file in the repository. Rollback restores the selected protected backup after creating a fresh backup of the current live file.</div>
-    <div class="actions">
+    <div class="admin-tools" id="cms-admin-tools"><button class="btn secondary" type="button" onclick="exportJournal('json')">⇩ Export JSON</button><button class="btn secondary" type="button" onclick="exportJournal('md')">⇩ Export Markdown</button><button class="btn secondary" type="button" onclick="renderPublishHistory()">↻ Refresh audit</button></div>
+    <div class="audit-note" id="cms-audit-note">Publishing remains backup-first. Every successful data publish records a local audit entry and attempts to append a durable <code>publish-audit.json</code> file in the repository. Rollback restores the selected protected backup after creating a fresh backup of the current live file.</div>
+    <div class="actions" id="cms-actions">
       <button class="btn primary" id="btn-generate" onclick="handleGenerate()">Generate Code</button>
       <button class="btn secondary" onclick="runContentCheck()">✓ Check content</button>
       <button class="btn secondary" onclick="previewGeneratedContent()">👁️ Preview</button>
@@ -567,7 +591,7 @@ function validatePublishPayload(filename, payload){
       <button class="btn ghost" onclick="clearDraft()">Clear draft</button>
     </div>
 
-    <div class="output" id="output-wrap" style="display:none;">
+    <div class="output" id="cms-output-wrap" style="display:none;">
       <div class="steps" id="publish-steps"><b>How to publish:</b> Copy this code or click Publish to GitHub.</div>
       <div class="preview-card" id="content-preview" style="display:none;" aria-live="polite"><strong>Safe preview — nothing is live yet</strong><pre id="content-preview-text"></pre></div>
       <textarea id="output" readonly onclick="this.select()"></textarea>
@@ -629,8 +653,17 @@ body { overflow-x:clip; }
   }
   document.getElementById('passcode').addEventListener('keydown', e=>{ if(e.key==='Enter') tryUnlock(); });
 
+  const voiceSharedControlIds=['cms-status','publish-history','cms-admin-tools','cms-audit-note','cms-actions','cms-output-wrap'];
+  function moveVoiceAdvancedControls(toVoice){
+    const mount=document.getElementById('voice-advanced-shared'),anchor=document.getElementById('voice-shared-restore');
+    if(!mount||!anchor)return;
+    if(toVoice){voiceSharedControlIds.forEach(id=>{const node=document.getElementById(id);if(node)mount.appendChild(node);});}
+    else {let next=anchor.nextSibling;voiceSharedControlIds.forEach(id=>{const node=document.getElementById(id);if(node&&node.parentNode===mount)anchor.parentNode.insertBefore(node,next);});}
+  }
   function switchMode(mode){
     currentMode = mode;
+    document.body.classList.toggle('admin-voice-mode', mode==='voice');
+    moveVoiceAdvancedControls(mode==='voice');
     document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.mode===mode));
     document.getElementById('entry-fields').style.display = (mode==='entry') ? '' : 'none';
     document.getElementById('edit-wrap').style.display = (mode==='edit') ? '' : 'none';
@@ -835,7 +868,7 @@ body { overflow-x:clip; }
   function saveVoiceDemo(){
     const title=document.getElementById('voice-title').value.trim(),category=document.getElementById('voice-category').value,languages=voiceLanguages(),description=document.getElementById('voice-description').value.trim(),audioUrl=document.getElementById('voice-audio-url').value.trim(),rawAudioUrl=document.getElementById('voice-raw-audio-url').value.trim(),editingId=document.getElementById('voice-edit-id').value;
     if(!title||!description||!audioUrl||!languages.length)return alert('Add a title, at least one language, a short description, and an uploaded audio URL first.');
-    if(!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)$/i.test(audioUrl))return alert('Audio URL must point to an MP3, WAV or M4A file inside /audio/.');
+    if(!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)(?:\?v=\d+)?$/i.test(audioUrl))return alert('Audio URL must point to an MP3, WAV or M4A file inside /audio/.');
     if(rawAudioUrl&&!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)$/i.test(rawAudioUrl))return alert('Raw audio URL must point to an MP3, WAV or M4A file inside /audio/.');
     let id=editingId||title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||`voice-${Date.now()}`;
     let suffix=2,baseId=id;while(voiceDemosDraft.some(demo=>String(demo?.id)===id&&String(demo.id)!==editingId)){id=`${baseId}-${suffix++}`;}
@@ -860,7 +893,7 @@ body { overflow-x:clip; }
       if(!String(item.title||'').trim()||!categories.includes(item.category)||!String(item.description||'').trim())throw new Error('Complete the sample title, choose one listed category, and add a short description.');
       const languages=Array.isArray(item.language)?item.language:String(item.language||'').split(/[|,·]/).map(value=>value.trim()).filter(Boolean);
       if(!languages.length||languages.some(language=>!allowedLanguages.includes(language)))throw new Error('Choose one or more supported languages: Hindi, English, or Hinglish.');
-      if(!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)$/i.test(String(item.audioUrl||'')))throw new Error('Every sample needs an MP3, WAV, or M4A URL inside /audio/.');
+      if(!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)(?:\?v=\d+)?$/i.test(String(item.audioUrl||'')))throw new Error('Every sample needs an MP3, WAV, or M4A URL inside /audio/.');
       if(item.rawAudioUrl&&!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)$/i.test(String(item.rawAudioUrl)))throw new Error('Raw comparison audio must be an MP3, WAV, or M4A URL inside /audio/.');
       if(typeof item.order!=='number'||!Number.isInteger(item.order)||item.order<1||orders.has(item.order))throw new Error('Display orders must be unique positive integers.');orders.add(item.order);
     }
@@ -878,6 +911,50 @@ body { overflow-x:clip; }
     const data=await fileToDataUrl(file);await uploadImageToGitHub(token,filename,data);
     return `/${filename}`;
   }
+  const VOICE_UPLOAD_SLOTS={
+    'master-reel':{title:'Master Voice Reel',category:'Character Dubbing',stem:'master-reel',language:'Hindi, English, Hinglish',description:'A concise showcase of voice range, tone and performance across formats.',featured:true,order:1},
+    'commercial-demo':{title:'Commercial & Ads',category:'Commercial & Ads',stem:'commercial-demo',language:'Hindi, English',description:'Clear, confident reads for brand spots, promos and product storytelling.',featured:false,order:2},
+    'storytelling-demo':{title:'Storytelling & Audiobooks',category:'Storytelling & Audiobooks',stem:'storytelling-demo',language:'Hindi, Hinglish',description:'Warm, paced narration for stories, audiobooks and character-led scenes.',featured:false,order:3},
+    'documentary-demo':{title:'Documentary & Tech',category:'Documentary & Tech',stem:'documentary-demo',language:'English, Hindi',description:'Grounded narration for explainers, documentary and technology topics.',featured:false,order:4}
+  };
+  let selectedVoiceSlot='master-reel';
+  const liveVoiceInput=document.getElementById('voice-live-file');
+  document.querySelectorAll('.voice-slot').forEach(button=>button.addEventListener('click',()=>{selectedVoiceSlot=button.dataset.slot;document.querySelectorAll('.voice-slot').forEach(item=>item.classList.toggle('selected',item===button));}));
+  liveVoiceInput?.addEventListener('change',()=>{
+    const file=liveVoiceInput.files?.[0],preview=document.getElementById('voice-live-preview'),wrap=document.getElementById('voice-live-preview-wrap'),publish=document.getElementById('voice-live-publish');
+    publish.disabled=!file;if(!file){wrap.hidden=true;preview.removeAttribute('src');return;}
+    if(file.size>25*1024*1024){document.getElementById('voice-live-status').textContent='File must be 25 MB or smaller.';publish.disabled=true;return;}
+    if(!/\.(mp3|wav|m4a)$/i.test(file.name)){document.getElementById('voice-live-status').textContent='Choose an MP3, WAV or M4A file.';publish.disabled=true;return;}
+    preview.src=URL.createObjectURL(file);wrap.hidden=false;document.getElementById('voice-live-filename').textContent=file.name;document.getElementById('voice-live-status').textContent='Preview the file, then choose Upload & Publish Live.';
+  });
+  document.getElementById('voice-live-publish')?.addEventListener('click',publishVoiceSlotLive);
+  async function publishVoiceSlotLive(){
+    const button=document.getElementById('voice-live-publish'),status=document.getElementById('voice-live-status'),file=liveVoiceInput.files?.[0],slot=VOICE_UPLOAD_SLOTS[selectedVoiceSlot],token=getGithubToken();
+    if(!file||!slot)return;
+    if(!token){status.className='voice-live-status error';status.textContent='Scroll to the GitHub PAT field above and add your token first.';return;}
+    if(file.size<1||file.size>25*1024*1024||!(/\.(mp3|wav|m4a)$/i.test(file.name))){status.className='voice-live-status error';status.textContent='Select an MP3, WAV or M4A file up to 25 MB.';return;}
+    button.disabled=true;status.className='voice-live-status';status.textContent='Uploading audio…';
+    try{
+      const ext=file.name.toLowerCase().match(/\.(mp3|wav|m4a)$/)[1],audioPath=`audio/${slot.stem}.${ext}`,dataUrl=await fileToDataUrl(file);
+      await uploadImageToGitHub(token,audioPath,dataUrl);
+      status.textContent='Audio uploaded. Safely updating the live Voice Studio…';
+      const remote=await githubJson(token,'entries-data.js'),source=decodeURIComponent(escape(atob((remote.content||'').replace(/\s/g,''))));
+      const demos=parseVoiceDemosSource(source),item=demos.find(d=>d.id===selectedVoiceSlot);
+      if(!item)throw new Error(`Voice slot “${slot.title}” was not found in entries-data.js; audio uploaded but live data was not changed.`);
+      const stamp=Date.now();item.audioUrl=`/${audioPath}?v=${stamp}`;
+      const prefix='// ---------- VOICE STUDIO DEMOS ----------\nconst voiceDemos = ';
+      const replacement=serializeVar('voiceDemos',demos.slice().sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)),prefix);
+      const pattern=/const voiceDemos\s*=\s*\[[\s\S]*?\];\s*window\.voiceDemos\s*=\s*voiceDemos;/;
+      if(!pattern.test(source))throw new Error('Could not safely locate the voiceDemos block; audio uploaded but entries data was not changed.');
+      const updated=source.replace(pattern,replacement);
+      const backup=await backupGithubFile(token,'entries-data.js',remote.content,remote.sha);
+      const result=await githubJson(token,'entries-data.js',{method:'PUT',headers:{'Authorization':`token ${token}`,'Content-Type':'application/json','Accept':'application/vnd.github+json'},body:JSON.stringify({message:`Publish ${slot.title} audio`,content:btoa(unescape(encodeURIComponent(updated))),sha:remote.sha})});
+      recordPublish({at:new Date().toISOString(),file:'entries-data.js',backupPath:backup.path,backupUrl:backup.url,commitUrl:result.commit?.html_url||''});
+      status.className='voice-live-status success';status.innerHTML=`Published <b>${esc(slot.title)}</b> with ${esc(ext.toUpperCase())} audio. <a href="/#/voice" target="_blank" rel="noopener">Open Voice Studio ↗</a>`;
+      liveVoiceInput.value='';button.disabled=true;
+    }catch(error){status.className='voice-live-status error';status.textContent='Publish stopped: '+error.message;button.disabled=!liveVoiceInput.files?.[0];}
+  }
+
   async function onVoiceAudioPicked(input){
     const file=input.files&&input.files[0];if(!file)return;const status=document.getElementById('voice-audio-status');
     try{const url=await uploadVoiceAudioFile(file,status);document.getElementById('voice-audio-url').value=url;status.className='upload-status ok';status.textContent=`✅ Uploaded to GitHub: ${url}`;}

@@ -88,7 +88,7 @@
     if (url) audio.src = url;
     titleEl.textContent = demo.title || 'Voice demo';
     descriptionEl.textContent = demo.description || '';
-    if (kickerEl) kickerEl.textContent = demo.isFeatured ? 'FEATURED MASTER REEL' : 'SELECTED DEMO';
+    if (kickerEl) kickerEl.textContent = demo.isFeatured ? 'FEATURED' : (/commercial/i.test(demo.category||'')?'COMMERCIAL':/story|audio/i.test(demo.category||'')?'STORYTELLING':/documentary|tech/i.test(demo.category||'')?'DOCUMENTARY':'VOICE DEMO');
     if (categoryEl) categoryEl.textContent = demo.category || 'Voice Demo';
     if (languagesEl) languagesEl.innerHTML = languagePills(demo.language);
     if (currentTimeEl) currentTimeEl.textContent = '00:00';
@@ -106,7 +106,7 @@
     setVersionUI();
     if (!url) {
       unavailable = true;
-      setStatus('MP3 not uploaded yet. Add it to play.');
+      setStatus('No audio file is configured for this demo yet.');
     } else {
       setStatus(`Ready to play ${demo.title || 'voice demo'}.`);
       if (preserveTime) {
@@ -146,7 +146,7 @@
       const isSignal = total > bins.length * 2;
       if (isSignal) {
         document.body.classList.add('voice-audio-analysed');
-        if (previewState) previewState.textContent = 'Live Audio-Reactive Visualizer';
+        if (previewState) previewState.textContent = '';
         const step = Math.max(1, Math.floor(bins.length / Math.max(1, bars.length)));
         bars.forEach((bar, index) => {
           const level = Math.max(.1, (bins[Math.min(bins.length - 1, index * step)] || 0) / 255);
@@ -159,7 +159,7 @@
         }
       } else {
         document.body.classList.remove('voice-audio-analysed');
-        if (previewState) previewState.textContent = 'Studio Preview: Animated Waveform';
+        if (previewState) previewState.textContent = '';
       }
       visualFrame = requestAnimationFrame(draw);
     };
@@ -255,8 +255,8 @@
     unavailable = true;
     document.body.classList.remove('voice-audio-playing','voice-audio-analysed');
     mainPlay.setAttribute('aria-pressed','false');
-    if (previewState) previewState.textContent = 'Studio Preview: Animated Waveform';
-    setStatus('Audio sample is not available yet. The player is ready once its MP3 is added to the listed path.');
+    if (previewState) previewState.textContent = '';
+    setStatus('This audio file could not be loaded. Check your connection or try again later.');
   });
 
   document.querySelectorAll('.js-voice-inquiry').forEach(form => {

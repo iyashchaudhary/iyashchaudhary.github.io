@@ -455,3 +455,23 @@ html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section
 html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#experience .exp-role-skills span{color:#334155!important;-webkit-text-fill-color:#334155!important;opacity:1!important}
 @media(max-width:680px){#experience .exp-role-summary{padding-bottom:22px}#experience .exp-role-title-org{padding-right:82px;min-height:66px}#experience .exp-role-icon{right:13px;top:55px;width:72px;height:72px;border-radius:20px}#experience .exp-role-icon svg{width:46px;height:46px}}
 @media(prefers-reduced-motion:reduce){#experience .exp-role-icon{animation:none!important}}
+
+
+/* VOICE_STUDIO_MINIMAL_V1 — isolated to the public Voice Studio route. */
+#portfolio-voice-view{--voice-ink:#0B0B0D;--voice-card:#121316;--voice-gold:#E8C07D;color:#F8FAFC}
+#portfolio-voice-view .voice-featured-player,#portfolio-voice-view .voice-demo-card{background:linear-gradient(145deg,#17181C,#0B0B0D);border:1px solid rgba(255,255,255,.10);box-shadow:0 20px 54px rgba(0,0,0,.26)}
+#portfolio-voice-view .voice-player-art{min-height:190px;background:linear-gradient(140deg,#17181C,#0B0B0D 72%)}
+#portfolio-voice-view .voice-orb-wrap,#portfolio-voice-view .voice-preview-state,#portfolio-voice-view .voice-player-footnote{display:none!important}
+#portfolio-voice-view .voice-player-overline{color:#E8C07D;letter-spacing:.15em}
+#portfolio-voice-view .voice-player-content h3,#portfolio-voice-view .voice-demo-card h4{color:#F8FAFC}
+#portfolio-voice-view .voice-player-content p,#portfolio-voice-view .voice-demo-card p{color:#B8BCC5}
+#portfolio-voice-view .voice-track-kicker,#portfolio-voice-view .voice-category-pill{color:#E8C07D}
+#portfolio-voice-view .voice-language-pills{display:none!important}
+#portfolio-voice-view .voice-featured-kicker{align-items:center;gap:10px}
+#portfolio-voice-view .voice-play-button{background:linear-gradient(135deg,#E8C07D,#C9964D);color:#0B0B0D}
+#portfolio-voice-view .voice-seek{accent-color:#E8C07D}
+#portfolio-voice-view .voice-wave-bars{height:42px;opacity:.45}
+#portfolio-voice-view .voice-wave-bars i{animation-play-state:paused!important;transform:scaleY(.25);transform-origin:center;transition:transform .16s ease}
+body.voice-audio-playing #portfolio-voice-view .voice-wave-bars i{animation-play-state:running!important;transform:scaleY(var(--audio-level,1));}
+#portfolio-voice-view .voice-player-status{color:#B8BCC5}
+@media(prefers-reduced-motion:reduce){#portfolio-voice-view .voice-wave-bars i{transition:none!important;animation:none!important}}
