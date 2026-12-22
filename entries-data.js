@@ -223,6 +223,7 @@ window.UNFILTERED_ENTRIES = UNFILTERED_ENTRIES;
 
 // ---------- VOICE STUDIO DEMOS ----------
 // ---------- VOICE STUDIO DEMOS ----------
+// ---------- VOICE STUDIO DEMOS ----------
 const voiceDemos = [
   {
     id: "master-reel",
@@ -260,7 +261,7 @@ const voiceDemos = [
     category: "Documentary & Tech",
     language: "English, Hindi",
     description: "Grounded narration for explainers, documentary and technology topics.",
-    audioUrl: "/audio/documentary-demo.mp3",
+    audioUrl: "/audio/documentary-demo.wav?v=1797946770723",
     isFeatured: false,
     order: 4
   }
