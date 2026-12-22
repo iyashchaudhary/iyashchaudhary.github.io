@@ -222,17 +222,51 @@ const UNFILTERED_ENTRIES = [
 window.UNFILTERED_ENTRIES = UNFILTERED_ENTRIES;
 
 // ---------- VOICE STUDIO DEMOS ----------
-// Add the MP3 files at these paths to enable playback; the player handles missing files gracefully.
 const voiceDemos = [
-  { id: "master-reel", title: "Master Voice Reel", category: "Character Dubbing", language: "Hindi, English, Hinglish", description: "A concise showcase of voice range, tone and performance across formats.", audioUrl: "/audio/master-reel.mp3", isFeatured: true, order: 1 },
-  { id: "commercial-demo", title: "Commercial & Ads", category: "Commercial & Ads", language: "Hindi, English", description: "Clear, confident reads for brand spots, promos and product storytelling.", audioUrl: "/audio/commercial-demo.mp3", isFeatured: false, order: 2 },
-  { id: "storytelling-demo", title: "Storytelling & Audiobooks", category: "Storytelling & Audiobooks", language: "Hindi, Hinglish", description: "Warm, paced narration for stories, audiobooks and character-led scenes.", audioUrl: "/audio/storytelling-demo.mp3", isFeatured: false, order: 3 },
-  { id: "documentary-demo", title: "Documentary & Tech", category: "Documentary & Tech", language: "English, Hindi", description: "Grounded narration for explainers, documentary and technology topics.", audioUrl: "/audio/documentary-demo.mp3", isFeatured: false, order: 4 }
+  {
+    id: "master-reel",
+    title: "Master Voice Reel",
+    category: "Character Dubbing",
+    language: "Hindi, English, Hinglish",
+    description: "A concise showcase of voice range, tone and performance across formats.",
+    audioUrl: "/audio/master-reel-enhanced-v2-1797945044074-s2ka.wav",
+    isFeatured: true,
+    order: 1
+  },
+  {
+    id: "commercial-demo",
+    title: "Commercial & Ads",
+    category: "Commercial & Ads",
+    language: "Hindi, English",
+    description: "Clear, confident reads for brand spots, promos and product storytelling.",
+    audioUrl: "/audio/commercial-demo.mp3",
+    isFeatured: false,
+    order: 2
+  },
+  {
+    id: "documentary-demo",
+    title: "Documentary & Tech",
+    category: "Documentary & Tech",
+    language: "English, Hindi",
+    description: "Grounded narration for explainers, documentary and technology topics.",
+    audioUrl: "/audio/documentary-demo.mp3",
+    isFeatured: false,
+    order: 3
+  },
+  {
+    id: "storytelling-demo",
+    title: "Storytelling & Audiobooks",
+    category: "Storytelling & Audiobooks",
+    language: "Hindi, Hinglish",
+    description: "Warm, paced narration for stories, audiobooks and character-led scenes.",
+    audioUrl: "/audio/storytelling-demo.mp3",
+    isFeatured: false,
+    order: 4
+  }
 ];
 window.voiceDemos = voiceDemos;
 
 // ---------- AUTOMATION PROJECTS ----------
-// Client-facing starter blueprints. Status and impact notes make clear these are illustrative, not deployed client results.
 const AUTOMATION_PROJECTS = [
   {
     id: "shopify-order-alerts",
@@ -245,7 +279,14 @@ const AUTOMATION_PROJECTS = [
     problem: "Manual order checks and copy-paste updates delay fulfilment and make campaign peaks harder to manage.",
     impact: "Potentially 2–4 admin hours reclaimed per week.",
     impactNote: "Illustrative estimate for a small store; validate against order volume and exception rates. Not a deployed client result.",
-    tools: ["Shopify", "n8n", "Webhooks", "Google Sheets", "WhatsApp", "Telegram"],
+    tools: [
+      "Shopify",
+      "n8n",
+      "Webhooks",
+      "Google Sheets",
+      "WhatsApp",
+      "Telegram"
+    ],
     demoUrl: "",
     repoUrl: "",
     screenshot: "",
@@ -262,7 +303,14 @@ const AUTOMATION_PROJECTS = [
     problem: "Teams lose time sorting incomplete enquiries and leads can sit too long before the right person follows up.",
     impact: "Potentially 3–6 hours of triage reclaimed per week.",
     impactNote: "Illustrative estimate only; actual impact depends on lead volume, CRM and qualification rules. Not a deployed client result.",
-    tools: ["n8n", "Webhooks", "Gemini API", "CRM", "Google Sheets", "WhatsApp"],
+    tools: [
+      "n8n",
+      "Webhooks",
+      "Gemini API",
+      "CRM",
+      "Google Sheets",
+      "WhatsApp"
+    ],
     demoUrl: "",
     repoUrl: "",
     screenshot: "",
@@ -279,7 +327,13 @@ const AUTOMATION_PROJECTS = [
     problem: "Repeated setup tasks create avoidable admin work and inconsistent hand-offs between sales and delivery.",
     impact: "Potentially 20–40 minutes of setup reclaimed per onboarding.",
     impactNote: "Illustrative estimate; confirm with the team's actual onboarding steps before implementation. Not a deployed client result.",
-    tools: ["n8n", "Webhooks", "Google Sheets", "WhatsApp", "Gemini API"],
+    tools: [
+      "n8n",
+      "Webhooks",
+      "Google Sheets",
+      "WhatsApp",
+      "Gemini API"
+    ],
     demoUrl: "",
     repoUrl: "",
     screenshot: "",
