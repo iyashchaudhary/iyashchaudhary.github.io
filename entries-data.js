@@ -222,6 +222,7 @@ const UNFILTERED_ENTRIES = [
 window.UNFILTERED_ENTRIES = UNFILTERED_ENTRIES;
 
 // ---------- VOICE STUDIO DEMOS ----------
+// ---------- VOICE STUDIO DEMOS ----------
 const voiceDemos = [
   {
     id: "master-reel",
@@ -249,7 +250,7 @@ const voiceDemos = [
     category: "Storytelling & Audiobooks",
     language: "Hindi, Hinglish",
     description: "Warm, paced narration for stories, audiobooks and character-led scenes.",
-    audioUrl: "/audio/storytelling-demo.mp3",
+    audioUrl: "/audio/storytelling-demo.wav?v=1797946728155",
     isFeatured: false,
     order: 3
   },
