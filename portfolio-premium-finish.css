@@ -1232,3 +1232,21 @@ body #main-content .section.bento-card[id] :is(.yash-os-shell,.currently-grid,.g
   #sen-stage .sen-stage-glint{animation-duration:11s!important;}
 }
 @media(prefers-reduced-motion:reduce){#sen-stage .sen-stage-glint{display:none!important;animation:none!important;}}
+
+/* DAY_MODE_READABILITY_PATCH_V1 */
+html[data-theme="light"],html[data-theme="morning"]{--text:#1d2a21!important;--text-dim:#425349!important;--paper:#f7f7ee!important;--line:rgba(31,51,38,.22)!important;color:#1d2a21!important}
+html[data-theme="light"] body,html[data-theme="morning"] body{color:#1d2a21!important}
+html[data-theme="light"] .section,html[data-theme="morning"] .section{color:#1d2a21!important;background:rgba(248,249,241,.88)!important;border-color:rgba(39,61,44,.20)!important;backdrop-filter:blur(12px) saturate(110%)!important;-webkit-backdrop-filter:blur(12px) saturate(110%)!important}
+html[data-theme="light"] .section h2,html[data-theme="light"] .section h3,html[data-theme="light"] .section strong,html[data-theme="morning"] .section h2,html[data-theme="morning"] .section h3,html[data-theme="morning"] .section strong{color:#1b2a20!important;-webkit-text-fill-color:#1b2a20!important;text-shadow:none!important}
+html[data-theme="light"] .section p,html[data-theme="light"] .section li,html[data-theme="light"] .section .sec-desc,html[data-theme="light"] .section .story-note,html[data-theme="morning"] .section p,html[data-theme="morning"] .section li,html[data-theme="morning"] .section .sec-desc,html[data-theme="morning"] .section .story-note{color:#425349!important;-webkit-text-fill-color:#425349!important;text-shadow:none!important;opacity:1!important}
+html[data-theme="light"] .folio,html[data-theme="light"] .card,html[data-theme="light"] .skill-card,html[data-theme="light"] .project-card,html[data-theme="morning"] .folio,html[data-theme="morning"] .card,html[data-theme="morning"] .skill-card,html[data-theme="morning"] .project-card{background:rgba(251,252,247,.94)!important;color:#1d2a21!important;border-color:rgba(39,61,44,.19)!important;box-shadow:0 14px 34px rgba(34,55,40,.13)!important}
+html[data-theme="light"] .folio *,html[data-theme="light"] .card *,html[data-theme="light"] .skill-card *,html[data-theme="light"] .project-card *,html[data-theme="morning"] .folio *,html[data-theme="morning"] .card *,html[data-theme="morning"] .skill-card *,html[data-theme="morning"] .project-card *{text-shadow:none!important}
+html[data-theme="light"] .project-tabs button,html[data-theme="morning"] .project-tabs button{background:rgba(247,249,239,.94)!important;color:#31443a!important;border-color:rgba(39,61,44,.20)!important}
+html[data-theme="light"] .project-tabs button.active,html[data-theme="morning"] .project-tabs button.active{background:#314b3a!important;color:#fff!important;border-color:#314b3a!important}
+html[data-theme="light"] .topnav,html[data-theme="morning"] .topnav{background:rgba(247,249,243,.94)!important;color:#1d2a21!important;border-color:rgba(39,61,44,.20)!important}
+html[data-theme="light"] .topnav a,html[data-theme="light"] .topnav button,html[data-theme="morning"] .topnav a,html[data-theme="morning"] .topnav button{color:#26382c!important}
+html[data-theme="light"] .dock,html[data-theme="morning"] .dock{background:rgba(247,249,243,.96)!important;border-color:rgba(39,61,44,.20)!important}
+html[data-theme="light"] .dock-item,html[data-theme="morning"] .dock-item{color:#34483a!important}
+html[data-theme="light"] .hero-glass,html[data-theme="morning"] .hero-glass{background:rgba(250,251,246,.88)!important;color:#1d2a21!important;border-color:rgba(39,61,44,.22)!important}
+html[data-theme="light"] .hero h1,html[data-theme="light"] .hero .lede,html[data-theme="light"] .hero .dim,html[data-theme="morning"] .hero h1,html[data-theme="morning"] .hero .lede,html[data-theme="morning"] .hero .dim{color:#1d2a21!important;-webkit-text-fill-color:#1d2a21!important;text-shadow:none!important}
+html[data-theme="light"] .hero .cta-row .btn-ghost,html[data-theme="morning"] .hero .cta-row .btn-ghost{background:#f7f9f1!important;color:#1d2a21!important;border-color:rgba(39,61,44,.24)!important}
