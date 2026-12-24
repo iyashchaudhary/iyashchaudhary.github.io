@@ -347,7 +347,8 @@ const PORTFOLIO_PROJECTS = [
 ];
 window.PORTFOLIO_PROJECTS = PORTFOLIO_PROJECTS;
 window.PORTFOLIO_PROJECTS = PORTFOLIO_PROJECTS;
-const RESUME_URL = "https://private-us-east-1.manuscdn.com/user_upload_by_module/session_file/310519664171444179/nbELVmPxngunwNmB.pdf?Expires=1798715278&Signature=QH4M-c3DD4ZKD1dfZNep2lJLghwVSCqHVa4z5qIGQs0acXYIfxPUbeiYbAjN7UnmbOTVw-yWWeVklik-PSSK8bpsaG4HAfuRscIq4Sxp49jtJ3ybvCIjHB5eW09wa1kPpuwxx-dBgkixyxL~EHMS~pNuX3knSggt3YvFinLRmo0t98hkCILUmTsbPBPdjezogcQr5N5TDvZrUwDxjtE4g9Ta-1~~mhIaPBl--yI3V8fsYhj5e8QHXPH9Pp-C-7PV0oTcdSZ6PfsWf2CH56lZzgVP5zrNEjmALs33WUZs1RSZYGg2fZAeGXCKBBvOTX87RvKa~V6ka27MfdkhCB9Dmw__&Key-Pair-Id=K10M74EMLURLMC";
+window.PORTFOLIO_PROJECTS = PORTFOLIO_PROJECTS;
+const RESUME_URL = "https://raw.githubusercontent.com/iyashchaudhary/iyashchaudhary.github.io/main/assets/Yash-Chaudhary-Resume.pdf";
 window.RESUME_URL = RESUME_URL;
 
 // ---------- AUTOMATION PROJECTS ----------
