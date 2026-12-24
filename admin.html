@@ -168,6 +168,7 @@ body.admin-voice-mode input,body.admin-voice-mode textarea,body.admin-voice-mode
       <button type="button" class="tab" data-mode="edit">🖊️ Edit Past Entry</button>
       <button type="button" class="tab" data-mode="section">📌 Post to Section</button>
       <button type="button" class="tab" data-mode="portfolio">💼 Portfolio Manager</button>
+      <button type="button" class="tab" data-mode="projects">📂 Projects &amp; Resume</button>
       <button type="button" class="tab" data-mode="voice">🎙️ Voice Manager</button>
     </div>
 
@@ -507,6 +508,30 @@ body.admin-voice-mode input,body.admin-voice-mode textarea,body.admin-voice-mode
       </fieldset>
     </div>
 
+    <!-- ========== PROJECTS & RESUME CMS ========== -->
+    <div class="section-wrap" id="projects-wrap" style="display:none;">
+      <fieldset>
+        <legend>Resume link</legend>
+        <label for="resume-url-field">Direct PDF URL or hosted resume link</label>
+        <input type="url" id="resume-url-field" placeholder="https://…/resume.pdf" autocomplete="url">
+        <div class="hint">Leave blank until a real resume PDF is ready. This link controls the homepage’s View Resume buttons.</div>
+      </fieldset>
+      <fieldset>
+        <legend id="project-form-title">Add a project</legend>
+        <input type="hidden" id="project-edit-id">
+        <label for="project-title">Project title</label><input id="project-title" maxlength="120" placeholder="e.g. AI Lead Qualification &amp; CRM Auto-Sync">
+        <div class="row2"><div><label for="project-category">Category</label><select id="project-category"><option>AI Automation</option><option>Business Consulting</option><option>Finance &amp; Valuation</option><option>Entrepreneurship</option></select></div><div><label for="project-status">Status</label><input id="project-status" maxlength="120" placeholder="In progress / Demo build / Case concept"></div></div>
+        <label for="project-problem">Business Problem</label><textarea id="project-problem" maxlength="800"></textarea>
+        <label for="project-solution">Proposed Solution</label><textarea id="project-solution" maxlength="800"></textarea>
+        <label for="project-tools">Tools Used <small>(comma-separated)</small></label><input id="project-tools" maxlength="250" placeholder="n8n, APIs, Excel">
+        <label for="project-implementation">Implementation</label><textarea id="project-implementation" maxlength="800"></textarea>
+        <label for="project-results">Results / Current Status</label><textarea id="project-results" maxlength="500" placeholder="State progress honestly; no invented metrics."></textarea>
+        <label for="project-evidence">Demo or Supporting Evidence URL <small>(optional)</small></label><input type="url" id="project-evidence" placeholder="https://…">
+        <div class="actions"><button class="btn primary" type="button" id="project-save-btn">Add to project list</button><button class="btn ghost" type="button" id="project-cancel-btn" hidden>Cancel edit</button></div>
+      </fieldset>
+      <fieldset><legend>Projects to publish</legend><div class="hint">Use Edit, Move, or Delete to manage the order. Changes stay local until you publish.</div><div id="project-admin-list" aria-live="polite"></div><div class="actions"><button class="btn secondary" type="button" id="projects-save-draft-btn">Save local draft</button><button class="btn ghost" type="button" id="projects-clear-draft-btn">Clear local draft</button><button class="btn publish" type="button" id="projects-publish-btn">Publish Projects &amp; Resume Live</button></div><div id="projects-admin-status" class="upload-status" role="status" aria-live="polite"></div></fieldset>
+    </div>
+
     <!-- ========== VOICE MANAGER ========== -->
     <div class="section-wrap" id="voice-wrap" style="display:none;">
       <section class="voice-simple" aria-label="Voice audio publisher">
@@ -609,6 +634,8 @@ html { scroll-padding-top:max(1.5rem,env(safe-area-inset-top)); text-rendering:o
 body { overflow-x:clip; }
 :where(button,a,input,textarea,select):focus-visible { outline:2px solid #7db7ff; outline-offset:3px; }
 @media (max-width:760px) { body { -webkit-overflow-scrolling:touch; overscroll-behavior-x:none; } :where(input,textarea,select,button) { font-size:16px; } }
+.project-admin-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;margin:9px 0;border:1px solid var(--line);border-radius:12px}.project-admin-item button{margin:3px}.project-admin-meta{min-width:0}.project-admin-meta strong{display:block}.project-admin-meta small{color:var(--muted)}
+@media(max-width:620px){#projects-wrap .row2{grid-template-columns:1fr}.project-admin-item{align-items:flex-start;flex-direction:column}}
 </style>
 <script>document.write('<script src="entries-data.js?v='+Date.now()+'\"><\/script>');</script>
 <script>document.write('<script src="sections-data.js?v='+Date.now()+'\"><\/script>');</script>
@@ -670,12 +697,16 @@ body { overflow-x:clip; }
     document.getElementById('sec-wrap').style.display = (mode==='section') ? '' : 'none';
     document.getElementById('port-wrap').style.display = (mode==='portfolio') ? '' : 'none';
     document.getElementById('voice-wrap').style.display = (mode==='voice') ? '' : 'none';
+    document.getElementById('projects-wrap').style.display = (mode==='projects') ? '' : 'none';
+    document.getElementById('cms-actions').style.display = (mode==='projects') ? 'none' : '';
+    document.getElementById('cms-output-wrap').style.display = 'none';
     document.getElementById('output').value = '';
     document.getElementById('content-preview').style.display = 'none';
-    document.getElementById('output-wrap').style.display = 'none';
-    document.getElementById('mode-title').innerHTML = mode==='entry' ? 'Write Today\u2019s <span>Entry</span>' : mode==='edit' ? 'Edit a <span>Past Entry</span>' : mode==='section' ? 'Post to a <span>Section</span>' : mode==='portfolio' ? 'Manage <span>Portfolio</span>' : 'Manage <span>Voice Samples</span>';
+    document.getElementById('cms-output-wrap').style.display = 'none';
+    document.getElementById('mode-title').innerHTML = mode==='entry' ? 'Write Today\u2019s <span>Entry</span>' : mode==='edit' ? 'Edit a <span>Past Entry</span>' : mode==='section' ? 'Post to a <span>Section</span>' : mode==='portfolio' ? 'Manage <span>Portfolio</span>' : mode==='projects' ? 'Manage <span>Projects &amp; Resume</span>' : mode==='voice' ? 'Manage <span>Voice Samples</span>' : 'Write Today’s <span>Entry</span>';
     if(mode==='edit') populateEditSelect();
     if(mode==='portfolio') { populatePortList(); }
+    if(mode==='projects') { window.initProjectsAdmin?.(); }
   }
   document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click', ()=>switchMode(btn.dataset.mode)));
 
@@ -1755,6 +1786,7 @@ body { overflow-x:clip; }
     }catch(error){console.warn('Portfolio draft could not be restored:',error);}
   }
   function saveDraft(){
+    if(currentMode==='projects'){window.saveProjectsDraft?.();return;}
     if(currentMode==='voice'){saveVoiceDraft();return;}
     if(currentMode==='portfolio'){savePortfolioDraft();return;}
     localStorage.setItem('uy_draft2', JSON.stringify({ day: document.getElementById('f-day').value, date: document.getElementById('f-date').value, journal: document.getElementById('f-journal').value, discipline: document.getElementById('f-discipline').value, tags: document.getElementById('f-tags')?.value||'', photoDay: document.getElementById('f-day').value, photo: { src: document.getElementById('f-photo-src').value, caption: document.getElementById('f-photo-cap').value } })); document.getElementById('draft-note').textContent = 'Draft saved';
@@ -1762,9 +1794,10 @@ body { overflow-x:clip; }
   function loadDraft(){ try { const d = JSON.parse(localStorage.getItem('uy_draft2')); if(d){ document.getElementById('f-day').value = d.day||''; document.getElementById('f-date').value = d.date||''; document.getElementById('f-journal').value = d.journal||''; document.getElementById('f-discipline').value = d.discipline??0; if(document.getElementById('f-tags')) document.getElementById('f-tags').value=d.tags||''; const sameDay=!!d.photo?.src && String(d.photoDay||d.day||'')===String(d.day||''); document.getElementById('f-photo-src').value = sameDay ? d.photo.src : ''; document.getElementById('f-photo-cap').value = sameDay ? (d.photo?.caption||'') : ''; uploadedPhotoFilename = sameDay ? d.photo.src : null; if(!sameDay) clearNewEntryThumbnailState('Old draft thumbnail cleared; it did not belong to this entry.'); } } catch(e){} loadPortfolioDraft(); }
   function clearDraft(){
     if(!confirm("Clear this mode’s saved draft?"))return;
-    const key=currentMode==='voice'?'uy_voice_draft':currentMode==='portfolio'?PORTFOLIO_DRAFT_KEY:'uy_draft2';localStorage.removeItem(key);location.reload();
+    const key=currentMode==='projects'?'uy_projects_draft':currentMode==='voice'?'uy_voice_draft':currentMode==='portfolio'?PORTFOLIO_DRAFT_KEY:'uy_draft2';localStorage.removeItem(key);location.reload();
   }
 </script>
 <script src="portfolio-proof-vault-admin.js?v=20261218-1"></script>
+<script src="portfolio-projects-admin.js?v=20261224-1"></script>
 </body>
 </html>

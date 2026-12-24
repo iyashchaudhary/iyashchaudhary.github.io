@@ -74,11 +74,11 @@ const YASH_OS_DATA = {
   subtitle: "A live snapshot of the current chapter.",
   status: "Currently building",
   items: [
-    { label: "Education", value: "B.Com (Hons.)", state: "active" },
-    { label: "Current Focus", value: "Voice Over × Finance", state: "active" },
-    { label: "Exploring", value: "AI & Automation", state: "exploring" },
-    { label: "Building", value: "Voice Studio / n8n Workflows", state: "building" },
-    { label: "Current Goal", value: "Build a strong voice portfolio and practical automation work", state: "editable" }
+    { label: "Education", value: "B.Com (Hons.) at ARSD College, DU", state: "active" },
+    { label: "Current Focus", value: "Finance × Strategy × AI Automation", state: "active" },
+    { label: "Exploring", value: "n8n workflows, APIs and AI agents", state: "exploring" },
+    { label: "Building", value: "Practical automation demo builds", state: "building" },
+    { label: "Current Goal", value: "Build a strong finance foundation and ship documented, useful work", state: "editable" }
   ]
 };
 window.YASH_OS_DATA = YASH_OS_DATA;
@@ -110,8 +110,8 @@ window.JOURNEY_YEAR_DATA = JOURNEY_YEAR_DATA;
 
 // ---------- EXPERIENCE ----------
 const EXPERIENCE_STATS_DATA = [
-  { label: "2,758+ LinkedIn Followers", sublabel: "Building in public", order: 1 },
-  { label: "5 Active/Past Roles", sublabel: "Consulting · Freelance · Campus", order: 2 }
+  { label: "180DC ARSD", sublabel: "Junior Consultant · Active", order: 1 },
+  { label: "5 recorded roles", sublabel: "Consulting · Freelance · Campus", order: 2 }
 ];
 window.EXPERIENCE_STATS_DATA = EXPERIENCE_STATS_DATA;
 const EXPERIENCE_DATA = [
@@ -196,50 +196,38 @@ const FOCUS_DATA = {
   items: [
     {
       id: "academics-finance",
-      label: "Academics & Finance",
-      subtitle: "B.Com (Hons.) @ ARSD College, DU (2026–2029)",
+      label: "B.Com (Hons.) & Finance",
+      subtitle: "ARSD College, University of Delhi · 2026–2029",
       status: "Active",
       progress: null,
-      progressLabel: "Building Strong CGPA",
+      progressLabel: "Building academic and finance fundamentals",
       timeline: "2026–2029",
-      desc: "Core finance, accounting, valuation fundamentals & consulting prep.",
-      nextMilestone: "Build a strong academic foundation",
+      desc: "Academics, core finance fundamentals, and long-term CFA preparation.",
+      nextMilestone: "Strengthen accounting and finance foundations",
       accent: "blue"
     },
     {
       id: "ai-automation-n8n",
-      label: "AI Automation (n8n)",
-      subtitle: "Learning Sprint",
+      label: "AI Automation",
+      subtitle: "n8n · Webhooks · APIs · AI agents",
       status: "Learning",
-      progress: 35,
-      progressLabel: "~35% Complete",
-      timeline: "~60 Days Remaining",
-      desc: "Learning n8n workflows, webhooks, API integrations & AI agents through hands-on builds.",
-      nextMilestone: "Complete core automation stack & ship first live client workflow",
+      progress: null,
+      progressLabel: "Learning through practical demo builds",
+      timeline: "Ongoing",
+      desc: "Hands-on n8n workflows, webhooks, API integrations, and AI-agent experiments.",
+      nextMilestone: "Ship and document a reliable demo workflow",
       accent: "violet"
     },
     {
-      id: "voice-studio-prelaunch",
-      label: "Voice Studio",
-      subtitle: "Pre-Launch / Demo Setup",
-      status: "Preparing",
-      progress: null,
-      progressLabel: "Preparing first 4 demos",
-      timeline: "Pre-launch",
-      desc: "Recording & enhancing my first 4 real voice demos—Master Reel, Commercial, Storytelling and Documentary—before opening commercial bookings.",
-      nextMilestone: "Record & upload 4 demos to #/voice",
-      accent: "amber"
-    },
-    {
-      id: "consulting-building-public",
-      label: "Consulting & Building in Public",
-      subtitle: "180DC ARSD + LinkedIn",
+      id: "management-consulting-180dc",
+      label: "Management Consulting",
+      subtitle: "Junior Consultant · 180 Degrees Consulting ARSD",
       status: "Active",
       progress: null,
-      progressLabel: "Active role & public learning",
-      timeline: "2026–2027",
-      desc: "Delivering real strategy work at 180 Degrees Consulting ARSD and sharing raw AI/tech/student insights with 2,758+ followers on LinkedIn.",
-      nextMilestone: "Share the next project or learning insight on LinkedIn",
+      progressLabel: "Current role and skill development",
+      timeline: "Ongoing",
+      desc: "Case solving, structured research, and learning through the 180DC ARSD role.",
+      nextMilestone: "Develop clear, evidence-backed recommendations",
       accent: "teal"
     }
   ]
