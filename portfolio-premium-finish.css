@@ -1249,3 +1249,18 @@ html[data-theme="light"] #projects.section .project-card-open,html[data-theme="m
 html[data-theme="light"] #projects.section .project-case-body,html[data-theme="morning"] #projects.section .project-case-body{background:rgba(242,246,238,.92)!important;color:#26392c!important}
 html[data-theme="light"] #projects.section .project-case-field h4,html[data-theme="morning"] #projects.section .project-case-field h4{color:#304a39!important}
 html[data-theme="light"] #projects.section .project-case-field p,html[data-theme="morning"] #projects.section .project-case-field p{color:#425449!important;-webkit-text-fill-color:#425449!important}
+
+
+/* PROJECTS_DAY_CONTRAST_FALLBACK_V2 — excludes dark/evening only */
+html:not([data-theme="dark"]):not([data-theme="evening"]) #projects .project-tabs,html:not([data-theme="dark"]):not([data-theme="evening"]) #projects .project-grid{color:#17271d!important}
+html:not([data-theme="dark"]):not([data-theme="evening"]) #projects .project-tab{background:#f7faf5!important;color:#263a2c!important;border:1px solid #9bb0a0!important;box-shadow:0 6px 16px rgba(35,55,41,.12)!important;text-shadow:none!important}
+html:not([data-theme="dark"]):not([data-theme="evening"]) #projects .project-tab.is-active{background:#294936!important;color:#ffffff!important;border-color:#294936!important}
+html:not([data-theme="dark"]):not([data-theme="evening"]) #projects .project-card{background:#f8fbf6!important;color:#18291e!important;border:1px solid #9caf9f!important;box-shadow:0 14px 30px rgba(31,52,38,.16)!important}
+html:not([data-theme="dark"]):not([data-theme="evening"]) #projects .project-card *{text-shadow:none!important}
+html:not([data-theme="dark"]):not([data-theme="evening"]) #projects .project-card h3{color:#14261a!important;-webkit-text-fill-color:#14261a!important}
+html:not([data-theme="dark"]):not([data-theme="evening"]) #projects .project-card-category{color:#416247!important;-webkit-text-fill-color:#416247!important}
+html:not([data-theme="dark"]):not([data-theme="evening"]) #projects .project-card-status,html:not([data-theme="dark"]):not([data-theme="evening"]) #projects .project-card-teaser{color:#3b5141!important;-webkit-text-fill-color:#3b5141!important;opacity:1!important}
+html:not([data-theme="dark"]):not([data-theme="evening"]) #projects .project-card-open{color:#294936!important;border-color:#9caf9f!important}
+html:not([data-theme="dark"]):not([data-theme="evening"]) #projects .project-case-body{background:#edf4eb!important;color:#263c2c!important}
+html:not([data-theme="dark"]):not([data-theme="evening"]) #projects .project-case-field h4{color:#294936!important}
+html:not([data-theme="dark"]):not([data-theme="evening"]) #projects .project-case-field p{color:#3b5141!important;-webkit-text-fill-color:#3b5141!important}
