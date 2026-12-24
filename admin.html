@@ -1,27 +1,1803 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Resume Manager — Yash Chaudhary</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Yash Chaudhary</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#101612;--panel:#18231b;--panel2:#203024;--ink:#f4f1e8;--muted:#aebba9;--line:rgba(239,245,231,.14);--accent:#d9e88b;--danger:#ff9b9b;--shadow:0 24px 70px rgba(0,0,0,.28)}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#32462f 0,transparent 36%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.shell{width:min(960px,calc(100% - 28px));margin:auto;padding:28px 0 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{font:800 1.35rem/1.1 Georgia,serif;letter-spacing:-.03em}.brand span{color:var(--accent)}.back{color:var(--muted);text-decoration:none}.card,.lock{background:linear-gradient(145deg,rgba(33,48,37,.94),rgba(22,33,26,.96));border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:24px;margin:16px 0}.lock{max-width:430px;margin:15vh auto}.lock[hidden],#app[hidden]{display:none}h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;margin:0 0 8px}h1{font-size:clamp(2rem,5vw,3.2rem)}h2{font-size:1.45rem}.sub,.hint{color:var(--muted)}.sub{margin:0 0 24px}.field{display:grid;gap:8px;margin:14px 0}.field label{font-weight:750}.field input{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#101812;color:var(--ink);outline:none}.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(217,232,139,.15)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.btn{border:1px solid var(--line);border-radius:999px;padding:11px 16px;background:var(--panel2);color:var(--ink);font-weight:750;text-decoration:none;display:inline-block}.btn.primary{background:var(--accent);color:#182119;border-color:var(--accent)}.btn.danger{color:var(--danger);border-color:rgba(255,155,155,.35)}.btn:disabled{opacity:.5;cursor:not-allowed}.token-row{display:grid;grid-template-columns:1fr auto;gap:10px}.drop{display:grid;place-items:center;min-height:145px;border:1.5px dashed rgba(217,232,139,.55);border-radius:20px;background:rgba(217,232,139,.06);text-align:center;padding:22px;cursor:pointer}.drop input{display:none}.drop strong{font-size:1.1rem}.drop small{display:block;color:var(--muted);margin-top:6px}.status{min-height:24px;margin-top:12px;color:var(--muted)}.status.ok{color:#bde69e}.status.error{color:var(--danger)}.active{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(120deg,rgba(217,232,139,.18),rgba(217,232,139,.05));border:1px solid rgba(217,232,139,.34);border-radius:18px;padding:16px}.active .url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.86rem}.asset-list{display:grid;gap:12px;margin-top:16px}.asset{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:15px;border:1px solid var(--line);border-radius:18px;background:rgba(9,15,11,.28)}.asset-name{font-weight:800;overflow-wrap:anywhere}.asset-meta{font-size:.82rem;color:var(--muted);margin-top:3px}.empty{color:var(--muted);padding:18px 0}.small{font-size:.86rem}.footer-note{color:var(--muted);font-size:.82rem;margin-top:24px;text-align:center}@media(max-width:620px){.shell{width:min(100% - 18px,960px);padding-top:16px}.card{padding:18px;border-radius:20px}.token-row{grid-template-columns:1fr}.active,.asset{display:block}.asset .actions{margin-top:12px}.topbar{align-items:flex-start;flex-direction:column}}
+  :root{
+    --bg:#150A0F; --panel:#1D1017; --panel2:#241420; --line:rgba(255,255,255,0.09);
+    --pink:#E2557B; --pink-soft:#F2A6BE; --text:#F5EEE6; --dim:#B9A3AC;
+    --cream:#F2E8D5; --cream-ink:#3A2A24;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:radial-gradient(ellipse 900px 500px at 85% -5%, rgba(226,85,123,0.14), transparent 60%),var(--bg);
+    color:var(--text); font-family:'Inter',sans-serif; padding:0 0 80px;}
+  a{color:var(--pink-soft);}
+  .wrap{max-width:860px;margin:0 auto;padding:26px 18px 40px;}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+  .top .back{font-size:.82rem;color:var(--dim);}
+  h1{font-family:'Fraunces',serif;font-weight:700;font-size:1.7rem;margin:0 0 4px;}
+  h1 span{color:var(--pink);}
+  .lock, .form-card{display:none;}
+  .lock.show, .form-card.show{display:block;}
+
+  .lock{max-width:360px;margin:80px auto;text-align:center;}
+  .lock input{width:100%; padding:13px 16px; border-radius:12px; border:1px solid var(--line); background:var(--panel2); color:var(--text); font-size:1rem; margin:14px 0;}
+  .lock button{width:100%; padding:13px; border-radius:12px; border:none; background:var(--pink); color:#fff; font-weight:700; font-size:.95rem; cursor:pointer;}
+  .lock p{color:var(--dim); font-size:.85rem;}
+
+  .gh-config{margin-bottom:20px; background:rgba(226,85,123,0.05); border:1px dashed var(--line); border-radius:12px; padding:12px 16px;}
+  .gh-config h3{font-family:'Fraunces',serif; font-size:.9rem; margin:0 0 8px; color:var(--pink-soft);}
+  .gh-config input{width:100%; padding:8px 12px; border-radius:8px; border:1px solid var(--line); background:var(--panel2); color:var(--text); font-size:.8rem;}
+  
+  fieldset{border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;margin-bottom:16px;}
+  legend{font-family:'Fraunces',serif;font-weight:600;color:var(--pink-soft);padding:0 8px;font-size:.95rem;}
+  label{display:block;font-size:.8rem;color:var(--dim);margin:12px 0 6px;font-weight:600;}
+  label.first{margin-top:0;}
+  input[type=text], input[type=date], input[type=number], input[type=url], textarea, select{
+    width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--text);font-family:'Inter',sans-serif;font-size:.92rem;resize:vertical;
+  }
+  textarea{min-height:64px;font-family:'Inter',sans-serif;}
+  textarea.journal{min-height:190px;font-family:'Caveat',cursive;font-size:1.35rem;line-height:1.45;color:var(--cream-ink);background:var(--cream);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .hint{color:var(--dim);font-size:.72rem;margin-top:4px;}
+
+  .tabs{display:flex;gap:8px;margin:18px 0 22px;flex-wrap:wrap;}
+  .tab{padding:10px 18px;border-radius:20px;border:1px solid var(--line);background:var(--panel2);color:var(--dim);font-size:.85rem;font-weight:600;cursor:pointer;}
+  .tab.active{background:var(--pink);border-color:var(--pink);color:#fff;}
+  .preview-card{margin:14px 0;padding:14px;border:1px solid rgba(226,85,123,.35);border-radius:14px;background:rgba(18,10,15,.72);box-shadow:0 12px 26px rgba(0,0,0,.22);}
+  .preview-card strong{color:#f2a6be;display:block;margin-bottom:8px;}
+  .preview-card pre{margin:0;white-space:pre-wrap;word-break:break-word;color:#f5eee6;font:500 .86rem/1.55 'IBM Plex Mono',monospace;max-height:260px;overflow:auto;}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+  .btn{padding:13px 20px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-weight:600;font-size:.88rem;cursor:pointer;}
+  .btn.primary{background:var(--pink);border-color:var(--pink);color:#fff;flex:1;}
+  .btn.publish{background:#2da44e; border-color:#2da44e; color:#fff; flex:1;}
+  .btn.publish:disabled{opacity:0.5; cursor:not-allowed;}
+  .btn.ghost{color:var(--dim);}
+  .upload-area{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px;}
+  .upload-area .btn{flex:none;display:inline-flex;align-items:center;gap:8px;}
+  .upload-area input[type=file]{display:none;}
+  .upload-status{font-size:.76rem;color:var(--dim);min-height:16px;}
+  .upload-status.ok{color:#7ee787;}
+  .upload-status.err{color:#e2557b;}
+  .up-preview{display:none;margin-top:10px;border:1px dashed var(--pink-soft);border-radius:10px;padding:8px;max-width:220px;background:rgba(226,85,123,.05);}
+  .up-preview.show{display:block;}
+  .up-preview img{width:100%;border-radius:8px;max-height:180px;object-fit:cover;}
+  .up-preview .meta{font-size:.72rem;color:var(--dim);margin-top:6px;font-family:'IBM Plex Mono',monospace;word-break:break-all;}
+
+  .output{margin-top:22px;}
+  .output textarea{width:100%;min-height:260px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;background:#0f080c;border:1px solid var(--line);border-radius:12px;padding:14px;color:#dfe;line-height:1.5;}
+  .steps{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.85rem;color:var(--dim);margin-bottom:12px;}
+  .steps b{color:var(--text);}
+  .saved-note{font-size:.76rem;color:var(--dim);margin-top:4px;}
+  .search-wrap{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin-bottom:10px;}
+  #port-image-fieldset{background:rgba(226,85,123,.035);}
+  .portfolio-image-note{font-size:.72rem;color:var(--dim);margin-top:6px;}
+  .search-wrap .btn{flex:none;}
+  .cms-status{margin:14px 0;padding:12px 14px;border:1px solid rgba(126,231,135,.25);border-radius:12px;background:rgba(126,231,135,.05);color:var(--dim);font-size:.78rem;line-height:1.45;}
+  .cms-status strong{color:#7ee787;}
+  .cms-history{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--dim);}
+  .cms-history:empty{display:none;}
+  .cms-history a{color:var(--pink-soft);}
+  .btn.secondary{background:rgba(226,85,123,.08);border-color:rgba(226,85,123,.25);color:var(--pink-soft);}
+  .admin-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+  .admin-tools .btn{font-size:.76rem;padding:9px 12px;}
+  .audit-note{font-size:.7rem;color:var(--dim);margin-top:8px;line-height:1.45;}
+  .voice-list{display:grid;gap:10px;}
+  .voice-list-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);}
+  .voice-list-item h3{font-family:'Fraunces',serif;font-size:1rem;margin:0 0 4px;color:var(--text);}
+  .voice-list-item p{font-size:.76rem;color:var(--dim);margin:4px 0;}
+  .voice-list-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;}
+  .voice-list-actions .btn{padding:7px 10px;font-size:.72rem;}
+  .voice-language-options{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;}
+  .voice-language-options label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);}
+  .voice-language-options input{accent-color:var(--pink);}
+  .port-list-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);min-width:0}
+  .port-list-item>span{min-width:0;overflow-wrap:anywhere}
+  .port-list-actions{display:flex;gap:6px;flex:0 0 auto}
+  .port-list-item.port-sortable .port-list-actions{flex-wrap:wrap;justify-content:flex-end;max-width:370px}
+  .port-list-item.port-sortable .port-list-actions .btn{padding:7px 9px;font-size:.7rem}
+  #port-focus-fields input[type=range]{width:100%;accent-color:var(--pink);padding:0}
+  #p-f-progress-value{display:block;color:var(--pink-soft);font-size:.8rem;font-weight:700;text-align:right}
+  .port-image-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;padding:8px;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+  .port-image-row label{margin:0 0 5px}
+  .port-image-row input{min-width:0}
+  @media(max-width:620px){.voice-list-item{grid-template-columns:1fr}.voice-list-actions{justify-content:flex-start}.port-image-row{grid-template-columns:1fr}.port-list-item{align-items:flex-start}.port-list-actions .btn{padding:7px 9px!important}.port-list-item.port-sortable{flex-direction:column}.port-list-item.port-sortable .port-list-actions{justify-content:flex-start;max-width:none}}
+
+
+    .edit-media-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 16px}
+    .edit-media-item{position:relative;padding:8px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.05)}
+    .edit-media-item img,.edit-media-item video{display:block;width:100%;height:130px;object-fit:cover;border-radius:10px;background:#120b16}
+    .edit-media-item input{margin-top:8px;width:100%}
+    .edit-thumb-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}
+    .edit-thumb-wrap img{display:block;max-width:240px;max-height:180px;width:auto;height:auto;object-fit:contain;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#120b16}
+    .edit-thumb-meta{font:500 .72rem/1.4 'IBM Plex Mono',monospace;color:var(--dim);word-break:break-all}
+    .edit-media-remove{margin-top:8px;width:100%;background:#6e1730!important;border-color:#a43a58!important}
+    @media(max-width:620px){.edit-media-list{grid-template-columns:repeat(2,minmax(0,1fr))}.edit-media-item img,.edit-media-item video{height:112px}}
+</style>
+<script>
+
+/* PREMIUM_PUBLISH_GUARD_V1 */
+function validatePublishPayload(filename, payload){
+  if(!payload || typeof payload !== 'string') throw new Error('Publish stopped: generated content is empty.');
+  try { new Function(payload); } catch(e) { throw new Error('Publish stopped: generated JavaScript is invalid. ' + e.message); }
+}
+
+</script>
+<style>
+body.admin-voice-mode{background:#0F1115!important;color:#F8FAFC!important}
+body.admin-voice-mode .form-card,body.admin-voice-mode fieldset{background:#181B22!important;border:1px solid rgba(255,255,255,.10)!important;color:#F8FAFC!important}
+body.admin-voice-mode input,body.admin-voice-mode textarea,body.admin-voice-mode select{background:#101319!important;color:#F8FAFC!important;border-color:rgba(255,255,255,.14)!important}
+.voice-simple{padding:16px 0 22px}.voice-simple h2{margin:0 0 6px;color:#F8FAFC}.voice-simple>p{color:#AEB6C2;margin:0 0 16px}.voice-slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.voice-slot{display:flex;flex-direction:column;gap:5px;text-align:left;padding:14px;border-radius:14px;background:#181B22;color:#F8FAFC;border:1px solid rgba(255,255,255,.12);min-height:78px}.voice-slot span,.voice-file-pick small{color:#AEB6C2}.voice-slot.selected{border-color:#6FCF97;box-shadow:0 0 0 1px rgba(111,207,151,.25)}.voice-file-pick{display:block;margin:18px 0 8px;color:#F8FAFC}.voice-file-pick small{display:block;margin-top:4px}.voice-simple input[type=file]{width:100%;padding:12px;border:1px dashed rgba(255,255,255,.22);border-radius:12px}.voice-simple audio{display:block;width:100%;margin:12px 0 4px}.voice-live-publish{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:#6FCF97;color:#0F1115;font-weight:750}.voice-live-publish:disabled{opacity:.45}.voice-live-status{margin-top:12px;color:#C7CDD6;line-height:1.45}.voice-live-status.success{color:#6FCF97}.voice-live-status.error{color:#FF9B9B}.voice-live-status a{color:#9ED8FF}.voice-advanced{margin:20px 0;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}.voice-advanced summary{cursor:pointer;color:#AEB6C2;font-weight:650}.voice-advanced fieldset{margin-top:14px}
+@media(max-width:560px){.voice-slot-grid{grid-template-columns:1fr 1fr}.voice-slot{padding:12px;min-height:78px}}
 </style>
 </head>
-<body><main class="shell">
-<section class="lock" id="lock"><div class="brand">Yash <span>Resume Manager</span></div><p class="sub">Private upload and publishing control.</p><div class="field"><label for="passcode">Admin passcode</label><input id="passcode" type="password" autocomplete="current-password" autofocus></div><button class="btn primary" id="unlock">Unlock manager</button><p class="status error" id="lockStatus"></p></section>
-<div id="app" hidden><header class="topbar"><div><div class="brand">Yash <span>Resume Manager</span></div><div class="hint small">Upload, replace, preview, delete and set the public resume link.</div></div><a class="back" href="index.html">← Back to portfolio</a></header>
-<section class="card"><h1>Your resume, handled properly.</h1><p class="sub">Upload a PDF, image or screenshot. Set one file as active and every public <b>View Resume</b> button will open it directly in a new tab.</p><div class="token-row"><div class="field" style="margin:0"><label for="token">GitHub Personal Access Token</label><input id="token" type="password" placeholder="Paste token for this session only"></div><button class="btn" id="forget" style="align-self:end">Forget token</button></div><p class="hint small">The token stays in this browser session and is never stored in the repository.</p></section>
-<section class="card"><h2>Upload a resume asset</h2><p class="hint">Accepted: PDF, JPG, JPEG, PNG, WEBP. Maximum 20 MB per file.</p><label class="drop" for="filePicker"><span><strong>Choose files</strong><small>or use your device file picker</small></span><input id="filePicker" type="file" accept="application/pdf,image/*" multiple></label><div class="status" id="uploadStatus"></div></section>
-<section class="card"><h2>Active public resume</h2><div class="active"><div><strong id="activeName">No resume selected</strong><div class="url" id="activeUrl">Upload a file and choose “Set active”.</div></div><a class="btn primary" id="openActive" href="#" target="_blank" rel="noopener" hidden>Open</a></div></section>
-<section class="card"><h2>Uploaded files</h2><p class="hint">Replace keeps the same public file path. Delete removes the file from the repository.</p><div class="asset-list" id="assetList"><div class="empty">Loading files…</div></div><div class="status" id="manageStatus"></div></section><p class="footer-note">Changes publish directly to the website repository.</p></div></main>
+<body>
+<div class="wrap">
+
+  <div class="lock show" id="lock">
+    <h1 style="justify-content:center;">✏️ Unfiltered <span>Yash</span></h1>
+    <p>This page is just for you. Enter your passcode.</p>
+    <input type="password" id="passcode" placeholder="Passcode" autocomplete="current-password">
+    <button onclick="tryUnlock()">Unlock</button>
+    <p id="lock-error" style="color:#e2557b;display:none;">Wrong passcode, try again.</p>
+  </div>
+
+  <div class="form-card" id="form-card">
+    <div class="top">
+      <a class="back" href="index.html">← back to portfolio</a>
+      <span class="saved-note" id="draft-note"></span>
+    </div>
+    <h1 id="mode-title">Write Today's <span>Entry</span></h1>
+
+    <div class="gh-config" id="gh-config">
+      <h3>🚀 GitHub Auto-Publish</h3>
+      <input type="password" id="gh-token" placeholder="Enter GitHub Personal Access Token (PAT)" onchange="saveGhToken()">
+      <div class="actions" style="margin-top:8px;"><button class="btn secondary" type="button" onclick="forgetGhToken()">Forget token on this device</button></div>
+      <div class="hint" style="margin-top:6px;">Your token stays in this browser tab session. Use “Forget token” on a shared device. Clearing the token does not delete site content.</div>
+    </div>
+
+    <div class="tabs" id="mode-tabs">
+      <button type="button" class="tab active" data-mode="entry">✏️ Daily Entry</button>
+      <button type="button" class="tab" data-mode="edit">🖊️ Edit Past Entry</button>
+      <button type="button" class="tab" data-mode="section">📌 Post to Section</button>
+      <button type="button" class="tab" data-mode="portfolio">💼 Portfolio Manager</button>
+      <button type="button" class="tab" data-mode="projects">📂 Projects &amp; Resume</button>
+      <button type="button" class="tab" data-mode="voice">🎙️ Voice Manager</button>
+    </div>
+
+    <!-- ========== DAILY ENTRY ========== -->
+    <div id="entry-fields">
+      <fieldset>
+        <legend>When</legend>
+        <div class="row2">
+          <div>
+            <label class="first">Day number</label>
+            <input type="number" id="f-day" placeholder="auto-filled from date">
+            <div class="hint">Auto = (date − 11 Aug 2026) + 1.</div>
+          </div>
+          <div>
+            <label class="first">Date</label>
+            <input type="date" id="f-date">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>The big note — write the whole day here</legend>
+        <textarea class="journal" id="f-journal" placeholder="Today I woke up and…"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Photo (optional)</legend>
+        <div class="upload-area">
+          <button class="btn" type="button" onclick="document.getElementById('f-photo-file').click()">📁 Upload Image</button>
+          <input type="file" id="f-photo-file" accept="image/*" onchange="onPhotoFilePicked(this)">
+          <div class="upload-status" id="up-status"></div>
+        </div>
+        <div class="up-preview" id="up-preview">
+          <img id="up-preview-img" alt="preview">
+          <div class="meta" id="up-preview-meta"></div>
+        </div>
+        <label class="first">Image URL or filename <span style="color:#7ee787;">(filled automatically when you upload)</span></label>
+        <input type="text" id="f-photo-src" placeholder="e.g. photos/day02.jpg">
+        <label>Caption</label>
+        <input type="text" id="f-photo-cap" placeholder="e.g. Sunset from the terrace">
+      </fieldset>
+
+      <fieldset>
+        <legend>Daily Discipline</legend>
+        <label class="first">Daily Completion Percentage (%)</label>
+        <input type="number" id="f-discipline" min="0" max="100" step="1" value="0" placeholder="e.g. 85">
+        <div class="hint">How much of today’s planned work did you complete? Enter a value from 0 to 100.</div>
+        <label>Topics / tags (optional)</label>
+        <input type="text" id="f-tags" placeholder="e.g. college, study, health">
+        <div class="hint">Comma-separated tags make the archive easier to browse. Existing entries also receive safe inferred tags automatically.</div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Scrapbook gallery (up to 8 items)</legend>
+        <label class="first">Photos</label>
+        <input type="file" id="f-media-images" accept="image/*" multiple onchange="onJournalMediaPicked(this, 'entry-images')">
+        <div class="hint">Select up to 8 photos. Existing single-photo entries remain fully compatible.</div>
+        <div class="upload-status" id="f-media-status"></div>
+        <div class="media-pick-list" id="f-media-list"></div>
+        <label>Short videos</label>
+        <input type="file" id="f-video-file" accept="video/*" multiple onchange="onJournalVideoPicked(this, 'entry-video')">
+        <div class="hint">You can add short MP4/WebM videos up to 60 MB each. Total gallery items are capped at 8.</div>
+        <div class="upload-status" id="f-video-status"></div>
+      </fieldset>
+    </div>
+
+    <!-- ========== EDIT PAST ENTRY ========== -->
+    <div class="section-wrap" id="edit-wrap" style="display:none;">
+      <fieldset>
+        <legend>Edit a past daily entry</legend>
+        <div class="search-wrap">
+          <div>
+            <label class="first">Search by Day number or Date</label>
+            <input type="text" id="edit-search" placeholder="e.g. 12 or 2026-08-12" oninput="filterEditList()">
+            <div class="hint">Choose a day, then load it here. Nothing is transferred to Daily Entry.</div>
+          </div>
+          <button class="btn" type="button" onclick="clearEditSearch()" style="margin-bottom:2px;">✕</button>
+        </div>
+        <label class="first">Pick the day you want to edit</label>
+        <select id="edit-select"></select>
+        <div class="actions" style="margin-top:12px;">
+          <button class="btn" type="button" onclick="loadEntryForEdit()">Load this entry here</button>
+          <button class="btn" type="button" style="background:#8b0000;border-color:#8b0000;" onclick="deleteEntryForEdit()">🗑️ Delete this entry</button>
+        </div>
+      </fieldset>
+      <div id="edit-entry-form" style="display:none;">
+        <fieldset>
+          <legend>Entry details</legend>
+          <div class="row2">
+            <div><label class="first">Day number</label><input type="number" id="e-day" min="1"></div>
+            <div><label class="first">Date</label><input type="date" id="e-date"></div>
+          </div>
+          <label class="first">Journal note</label>
+          <textarea class="journal" id="e-journal" placeholder="Edit the full journal note"></textarea>
+          <label class="first">Daily Completion Percentage (%)</label>
+          <input type="number" id="e-discipline" min="0" max="100" step="1" value="0">
+        </fieldset>
+        <fieldset>
+          <legend>Entry thumbnail photo</legend>
+          <div class="hint">This is the single full-size photo shown above the journal text. It stays separate from the scrapbook gallery.</div>
+          <div class="edit-thumb-wrap" id="e-thumb-wrap" style="display:none;">
+            <img id="e-thumb-preview" alt="Current entry thumbnail">
+            <div class="edit-thumb-meta" id="e-thumb-meta"></div>
+          </div>
+          <div class="actions" style="margin-top:10px;">
+            <label class="btn" style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;">Replace thumbnail photo
+              <input type="file" id="e-thumb-file" accept="image/*" onchange="onEditThumbnailPicked(this)" style="display:none;">
+            </label>
+            <button class="btn" type="button" onclick="removeEditThumbnail()">Remove thumbnail</button>
+          </div>
+          <div class="upload-status" id="e-thumb-status"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Scrapbook media</legend>
+          <div class="hint">Captions are optional. Remove any item with its own button, or add new photos/videos below.</div>
+          <div class="edit-media-list" id="e-media-list"></div>
+          <label class="first">Add photos</label>
+          <input type="file" id="e-media-images" accept="image/*" multiple onchange="onEditMediaPicked(this, 'image')">
+          <label> add short videos</label>
+          <input type="file" id="e-media-videos" accept="video/*" multiple onchange="onEditMediaPicked(this, 'video')">
+          <div class="hint">Videos can be up to 60 MB each.</div>
+          <div class="upload-status" id="e-media-status"></div>
+        </fieldset>
+        <div class="actions">
+          <button class="btn" type="button" onclick="saveEditDraft()">Save edit draft</button>
+          <button class="btn primary" type="button" onclick="prepareEditPublish()">🚀 Publish this edited entry</button>
+          <button class="btn" type="button" onclick="cancelEditEntry()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== POST TO SECTION ========== -->
+    <div class="section-wrap" id="sec-wrap" style="display:none;">
+      <fieldset>
+        <legend>Post to a section</legend>
+        <select id="sec-select" onchange="onSecTypeChange()">
+          <option value="random">🖼️ Random Stuff</option>
+          <option value="tried">🧪 Things I Tried</option>
+          <option value="learned">📘 Things I Learned</option>
+        </select>
+
+        <div id="sec-random-fields">
+          <label class="first">Your post</label>
+          <textarea id="s-random-text" placeholder="Bro the ARSD canteen queue is genuinely a full workout 😭"></textarea>
+        </div>
+
+        <div id="sec-tried-fields" style="display:none;">
+          <label class="first">What did you try? (title)</label>
+          <input type="text" id="s-tried-title" placeholder="e.g. Testing a new editing workflow">
+          <div class="row2">
+            <div><label class="first">Expected</label><input type="text" id="s-tried-expected"></div>
+            <div><label class="first">Actual</label><input type="text" id="s-tried-actual"></div>
+          </div>
+          <label>What you learned</label>
+          <textarea id="s-tried-learned"></textarea>
+          <div class="row2">
+            <div>
+              <label class="first">Result</label>
+              <select id="s-tried-outcome">
+                <option value="worked">✅ Worked</option>
+                <option value="failed">❌ Failed</option>
+                <option value="mixed">🔀 Mixed</option>
+              </select>
+            </div>
+            <div><label class="first">Date</label><input type="text" id="s-tried-date" placeholder="e.g. 12 August 2026"></div>
+          </div>
+        </div>
+
+        <div id="sec-learned-fields" style="display:none;">
+          <label class="first">Course / skill name</label>
+          <input type="text" id="s-learned-course" placeholder="e.g. Financial Accounting — Basics">
+          <div class="row2">
+            <div>
+              <label class="first">Status</label>
+              <select id="s-learned-status">
+                <option value="in">🔄 In progress</option>
+                <option value="done">✅ Completed</option>
+              </select>
+            </div>
+            <div><label class="first">Completed date (if done)</label><input type="text" id="s-learned-done"></div>
+          </div>
+          <label>What you learned (separate with • or new lines)</label>
+          <textarea id="s-learned-items"></textarea>
+          <label>How are you using it</label>
+          <input type="text" id="s-learned-used">
+        </div>
+        <fieldset style="margin-top:14px;">
+          <legend>Scrapbook media (optional)</legend>
+          <label class="first">Photos for this section card</label>
+          <input type="file" id="s-media-images" accept="image/*" multiple onchange="onJournalMediaPicked(this, 'section-images')">
+          <div class="hint">These become a premium scrapbook gallery on the public page. Up to 8 total photos/videos.</div>
+          <div class="upload-status" id="s-media-status"></div>
+          <div class="media-pick-list" id="s-media-list"></div>
+          <label>Short videos</label>
+          <input type="file" id="s-video-file" accept="video/*" multiple onchange="onJournalVideoPicked(this, 'section-video')">
+          <div class="hint">Total photos + videos are capped at 8 for this card.</div>
+          <div class="upload-status" id="s-video-status"></div>
+        </fieldset>
+      </fieldset>
+    </div>
+
+    <!-- ========== PORTFOLIO MANAGER ========== -->
+    <div class="section-wrap" id="port-wrap" style="display:none;">
+      <fieldset>
+        <legend>Portfolio Management</legend>
+        <label class="first">Which part of your portfolio?</label>
+        <select id="port-select" onchange="onPortTypeChange()">
+          <option value="journey">🛤️ Journey Milestone</option>
+          <option value="experience">💼 Experience Node + Stats</option>
+          <option value="credentials">📜 Credentials / Folio</option>
+          <option value="skills">⚡ Skills</option>
+          <option value="automation">⚙️ Automation Lab</option>
+          <option value="focus">🎯 Current Focus</option>
+          <option value="timeline">🗓️ Journey Timeline</option>
+        </select>
+
+        <div id="port-journey-fields">
+          <label class="first">Milestone Title</label>
+          <input type="text" id="p-j-title" placeholder="e.g. B.Com (Hons) — ARSD College">
+          <label>Date Range</label>
+          <input type="text" id="p-j-date" placeholder="e.g. Aug 2026 – 2029">
+          <label>Milestone Story (1-2 paragraphs)</label>
+          <textarea id="p-j-text" placeholder="Tell the story..."></textarea>
+          <label>Journey Photos</label>
+          <div class="hint">Existing photos are preserved while editing. Add, remove, or update each image and alt text explicitly.</div>
+          <div id="p-j-images"></div>
+          <button class="btn" type="button" onclick="addJourneyImageRow()">＋ Add photo URL</button>
+        </div>
+
+        <div id="port-experience-fields" style="display:none;">
+          <fieldset><legend>Experience Stats Strip Editor</legend>
+            <div class="row2"><div><label class="first" for="p-stat-label">Label</label><input id="p-stat-label" type="text" placeholder="2,758+ LinkedIn Followers"></div><div><label class="first" for="p-stat-sublabel">Sublabel</label><input id="p-stat-sublabel" type="text" placeholder="Building in public"></div></div>
+            <label for="p-stat-order">Order</label><input id="p-stat-order" type="number" min="1" step="1" value="1">
+            <div class="actions"><button class="btn" type="button" onclick="saveExperienceStat()">Add / Update stat</button><button class="btn ghost" type="button" onclick="resetExperienceStatForm()">Clear</button></div>
+            <div id="experience-stats-list" class="voice-list"></div>
+          </fieldset>
+          <button class="btn ghost" type="button" onclick="newPortfolioItem('experience')">＋ Add New Experience</button>
+          <label class="first" for="p-e-role">Title</label><input type="text" id="p-e-role" placeholder="e.g. Design & Content Team Member">
+          <label for="p-e-org">Organization</label><input type="text" id="p-e-org" placeholder="e.g. TEDxSVC · Sri Venkateswara College">
+          <div class="row2"><div><label for="p-e-date">Date Range</label><input type="text" id="p-e-date" placeholder="Sep 2025 – Feb 2026"></div><div><label for="p-e-duration">Duration</label><input type="text" id="p-e-duration" placeholder="6 mos"></div></div>
+          <div class="row2"><div><label for="p-e-status">Status</label><select id="p-e-status"><option>Active</option><option>Completed</option></select></div><div><label for="p-e-category">Category Tag</label><input type="text" id="p-e-category" placeholder="Campus Society"></div></div>
+          <label for="p-e-desc">Short Summary</label><textarea id="p-e-desc" maxlength="500"></textarea>
+          <label for="p-e-details">Expanded Details (optional)</label><textarea id="p-e-details" maxlength="1200"></textarea>
+          <label for="p-e-highlight">Key Impact (optional)</label><input type="text" id="p-e-highlight" maxlength="240">
+          <label for="p-e-accent">Accent Color</label><input type="color" id="p-e-accent" value="#60A5FA" style="width:70px;height:42px;padding:3px">
+          <label for="p-e-skills">Skill Tags (comma separated)</label><input type="text" id="p-e-skills" placeholder="Video Editing, Instagram Marketing, Content">
+          <div class="hint">Editing preserves legacy group, image and imageAlt properties not shown in this form.</div>
+        </div>
+
+        <div id="port-credentials-fields" style="display:none;">
+          <label class="first">Which Folio?</label>
+          <select id="p-c-folio" onchange="onPortSubtargetChange()">
+            <option value="voice">Voice Over &amp; Audio Reels</option>
+            <option value="tech">AI Automation &amp; Tech</option>
+            <option value="finance">Finance &amp; Valuation</option>
+            <option value="strategy">Strategy &amp; Consulting</option>
+          </select>
+          <label>Credential Title</label>
+          <input type="text" id="p-c-title">
+          <div class="hint" id="proof-source-note">Voice demos and automation blueprints are drawn live from entries-data.js and managed in their own tabs. This manager edits Folio III and IV credential records.</div>
+          <label>Proof Type</label>
+          <select id="p-c-type"><option>Academic</option><option>Role</option><option>Leadership</option><option>Financial Model</option><option>Equity Research</option><option>Valuation</option><option>Case Deck</option><option>Certification</option><option>Competition</option><option>Live Build</option></select>
+          <label>Status</label>
+          <select id="p-c-status"><option>Verified</option><option>Active</option><option>Completed</option><option>In Progress</option></select>
+          <label>Issuer / Organization</label><input type="text" id="p-c-issuer">
+          <label>Date / Window</label><input type="text" id="p-c-date" placeholder="e.g. Aug 2026 – 2029">
+          <label>Short Summary</label><textarea id="p-c-desc" maxlength="320" placeholder="One or two concise lines"></textarea>
+          <label>Key Outcome / Deliverable (optional)</label><input type="text" id="p-c-outcome">
+          <label>Skill / Tool Tags (comma separated)</label><input type="text" id="p-c-skills">
+          <label>Proof / Verification URL</label><input type="url" id="p-c-verify">
+          <label>Image Path (uploaded below) & Alt Text</label><input type="text" id="p-c-img" placeholder="assets/credentials/proof.webp">
+          <input type="text" id="p-c-alt" placeholder="Accessible image alt text">
+          <div class="row2"><div><label><input type="checkbox" id="p-c-featured" style="width:auto"> Featured · pin to top</label></div><div><label>Display Order</label><input type="number" min="1" step="1" id="p-c-order" value="1"></div></div>
+        </div>
+
+        <div id="port-skills-fields" style="display:none;">
+          <label class="first">Skill Name</label>
+          <input type="text" id="p-s-title">
+          <label>Level / Experience</label>
+          <input type="text" id="p-s-level">
+          <label>Brief Description</label>
+          <textarea id="p-s-desc"></textarea>
+        </div>
+        <div id="port-automation-fields" style="display:none;">
+          <label class="first">Build Title</label><input type="text" id="p-a-title" placeholder="e.g. Lead qualification workflow">
+          <div class="row2"><div><label>Status</label><input type="text" id="p-a-status" placeholder="Building, Exploring, Live"></div><div><label>Trigger</label><input type="text" id="p-a-trigger" placeholder="Webhook, schedule, form submission"></div></div>
+          <label>Process</label><textarea id="p-a-process"></textarea>
+          <label>Output</label><textarea id="p-a-output"></textarea>
+          <label>Problem solved</label><textarea id="p-a-problem"></textarea>
+          <div class="row2"><div><label>Impact metric</label><input type="text" id="p-a-impact"></div><div><label>Impact note</label><input type="text" id="p-a-impact-note"></div></div>
+          <label>Tech stack (comma separated)</label><input type="text" id="p-a-tools" placeholder="n8n, OpenAI, Google Sheets">
+          <div class="row2"><div><label>Demo URL</label><input type="url" id="p-a-demo"></div><div><label>Repository URL</label><input type="url" id="p-a-repo"></div></div>
+          <label>Screenshot alt text</label><input type="text" id="p-a-screenshot-alt" placeholder="Describe the automation screenshot">
+          <div class="hint">Automation screenshots upload under <code>assets/</code>.</div>
+        </div>
+        <div id="port-focus-fields" style="display:none;">
+          <button class="btn ghost" type="button" onclick="newPortfolioItem('focus')">＋ Add New Focus Track</button>
+          <label class="first" for="p-f-window">Roadmap Window</label><input type="text" id="p-f-window" placeholder="2026 – 2027">
+          <label for="p-f-label">Track Title</label><input type="text" id="p-f-label" placeholder="e.g. AI Automation (n8n)">
+          <label for="p-f-subtitle">Subtitle</label><input type="text" id="p-f-subtitle" placeholder="Learning Sprint">
+          <div class="row2"><div><label for="p-f-status">Status</label><select id="p-f-status"><option>Active</option><option>Learning</option><option>Preparing</option><option>Completed</option></select></div><div><label for="p-f-timeline">Timeline / Window Label</label><input type="text" id="p-f-timeline" placeholder="~60 Days Remaining"></div></div>
+          <label for="p-f-desc">Description</label><textarea id="p-f-desc" maxlength="700"></textarea>
+          <label for="p-f-next">Next Milestone</label><input type="text" id="p-f-next" maxlength="220">
+          <label for="p-f-progress-label">Progress Label / Qualitative Signal</label><input type="text" id="p-f-progress-label" placeholder="Building Strong CGPA">
+          <div class="row2"><div><label for="p-f-accent">Accent Color</label><select id="p-f-accent"><option value="blue">Blue</option><option value="violet">Violet</option><option value="amber">Amber</option><option value="teal">Teal</option></select></div><div><label><input type="checkbox" id="p-f-progress-enabled" style="width:auto" onchange="toggleFocusProgress()"> Use a numeric progress estimate</label><input type="range" id="p-f-progress" min="0" max="100" step="1" value="0" aria-label="Progress percentage" oninput="updateFocusProgressLabel()"><output id="p-f-progress-value" for="p-f-progress">0%</output></div></div>
+          <div class="hint">Leave the checkbox off unless a percentage is honest and meaningful. The public card will show qualitative progress otherwise.</div>
+        </div>
+        <div id="port-timeline-fields" style="display:none;">
+          <label class="first">Timeline year</label>
+          <select id="p-t-year" onchange="onPortSubtargetChange()"><option value="2025">2025</option><option value="2026">2026</option><option value="Beyond">Beyond</option></select>
+          <label>Category</label><input type="text" id="p-t-category" placeholder="Education, Milestone, Societies">
+          <label>Timeline title</label><input type="text" id="p-t-title">
+          <label>Story text</label><textarea id="p-t-text"></textarea>
+          <label>Image alt text</label><input type="text" id="p-t-image-alt">
+        </div>
+      </fieldset>
+
+      <fieldset id="port-image-fieldset">
+        <legend>Photo / Certificate Image (optional)</legend>
+        <div class="upload-area">
+          <button class="btn" type="button" onclick="document.getElementById('p-image-file').click()">📁 Upload / Replace Image</button>
+          <button class="btn ghost" type="button" onclick="removePortfolioImage()">🗑️ Remove Image</button>
+          <input type="file" id="p-image-file" accept=".jpg,.png,.webp,image/jpeg,image/png,image/webp" onchange="onPortfolioImagePicked(this)">
+          <div class="upload-status" id="p-image-status"></div>
+        </div>
+        <div class="up-preview" id="p-image-preview"><img id="p-image-preview-img" alt="portfolio image preview"><div class="meta" id="p-image-preview-meta"></div></div>
+        <label class="first">Image URL or filename <span style="color:#7ee787;">(filled automatically)</span></label>
+        <input type="text" id="p-image-src" placeholder="e.g. portfolio/journey-01.webp">
+        <label>Image alt text</label>
+        <input type="text" id="p-image-alt" placeholder="Describe the image or certificate">
+        <div class="hint">Use a short, meaningful description. It helps visitors using screen readers and makes certificates easier to identify.</div>
+      </fieldset>
+
+      <fieldset id="port-list-wrap" style="display:none;">
+        <legend>Existing Items</legend>
+        <div id="port-list" style="max-height:300px; overflow-y:auto; font-size:.85rem;"></div>
+      </fieldset>
+    </div>
+
+    <!-- ========== PROJECTS & RESUME CMS ========== -->
+    <div class="section-wrap" id="projects-wrap" style="display:none;">
+      <fieldset>
+        <legend>Resume link</legend>
+        <label for="resume-url-field">Direct PDF URL or hosted resume link</label>
+        <input type="url" id="resume-url-field" placeholder="https://…/resume.pdf" autocomplete="url">
+        <div class="hint">Leave blank until a real resume PDF is ready. This link controls the homepage’s View Resume buttons.</div>
+      </fieldset>
+      <fieldset>
+        <legend id="project-form-title">Add a project</legend>
+        <input type="hidden" id="project-edit-id">
+        <label for="project-title">Project title</label><input id="project-title" maxlength="120" placeholder="e.g. AI Lead Qualification &amp; CRM Auto-Sync">
+        <div class="row2"><div><label for="project-category">Category</label><select id="project-category"><option>AI Automation</option><option>Business Consulting</option><option>Finance &amp; Valuation</option><option>Entrepreneurship</option></select></div><div><label for="project-status">Status</label><input id="project-status" maxlength="120" placeholder="In progress / Demo build / Case concept"></div></div>
+        <label for="project-problem">Business Problem</label><textarea id="project-problem" maxlength="800"></textarea>
+        <label for="project-solution">Proposed Solution</label><textarea id="project-solution" maxlength="800"></textarea>
+        <label for="project-tools">Tools Used <small>(comma-separated)</small></label><input id="project-tools" maxlength="250" placeholder="n8n, APIs, Excel">
+        <label for="project-implementation">Implementation</label><textarea id="project-implementation" maxlength="800"></textarea>
+        <label for="project-results">Results / Current Status</label><textarea id="project-results" maxlength="500" placeholder="State progress honestly; no invented metrics."></textarea>
+        <label for="project-evidence">Demo or Supporting Evidence URL <small>(optional)</small></label><input type="url" id="project-evidence" placeholder="https://…">
+        <div class="actions"><button class="btn primary" type="button" id="project-save-btn">Add to project list</button><button class="btn ghost" type="button" id="project-cancel-btn" hidden>Cancel edit</button></div>
+      </fieldset>
+      <fieldset><legend>Projects to publish</legend><div class="hint">Use Edit, Move, or Delete to manage the order. Changes stay local until you publish.</div><div id="project-admin-list" aria-live="polite"></div><div class="actions"><button class="btn secondary" type="button" id="projects-save-draft-btn">Save local draft</button><button class="btn ghost" type="button" id="projects-clear-draft-btn">Clear local draft</button><button class="btn publish" type="button" id="projects-publish-btn">Publish Projects &amp; Resume Live</button></div><div id="projects-admin-status" class="upload-status" role="status" aria-live="polite"></div></fieldset>
+    </div>
+
+    <!-- ========== VOICE MANAGER ========== -->
+    <div class="section-wrap" id="voice-wrap" style="display:none;">
+      <section class="voice-simple" aria-label="Voice audio publisher">
+        <h2>Voice Studio · Live publisher</h2><p>Choose a fixed slot, preview your file, then publish it live.</p>
+        <div class="voice-slot-grid" role="group" aria-label="Choose a voice category">
+          <button type="button" class="voice-slot selected" data-slot="master-reel"><b>Master Voice Reel</b><span>Featured slot</span></button>
+          <button type="button" class="voice-slot" data-slot="commercial-demo"><b>Commercial &amp; Ads</b><span>Commercial slot</span></button>
+          <button type="button" class="voice-slot" data-slot="storytelling-demo"><b>Storytelling &amp; Audiobooks</b><span>Narration slot</span></button>
+          <button type="button" class="voice-slot" data-slot="documentary-demo"><b>Documentary &amp; Tech</b><span>Documentary slot</span></button>
+        </div>
+        <label class="voice-file-pick" for="voice-live-file">Choose audio file <small>MP3, WAV or M4A · up to 25 MB</small></label>
+        <input type="file" id="voice-live-file" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4">
+        <div id="voice-live-preview-wrap" hidden><audio id="voice-live-preview" controls preload="metadata"></audio><span id="voice-live-filename"></span></div>
+        <button type="button" class="voice-live-publish" id="voice-live-publish" disabled>Upload &amp; Publish Live</button>
+        <div id="voice-live-status" class="voice-live-status" role="status" aria-live="polite"></div>
+        <details class="voice-advanced"><summary>Advanced / Backup History</summary><div id="voice-advanced-shared"></div>
+          <fieldset>
+
+        <legend id="voice-form-legend">Add a voice sample</legend>
+        <input type="hidden" id="voice-edit-id">
+        <label class="first" for="voice-title">Sample Title</label>
+        <input type="text" id="voice-title" maxlength="100" placeholder="e.g. Documentary & Tech">
+        <div class="row2">
+          <div>
+            <label for="voice-category">Category</label>
+            <select id="voice-category">
+              <option>Commercial &amp; Ads</option>
+              <option>Storytelling &amp; Audiobooks</option>
+              <option>Documentary &amp; Tech</option>
+              <option>Character Dubbing</option>
+              <option>Master Reel</option>
+            </select>
+          </div>
+          <div>
+            <label for="voice-order">Display Order</label>
+            <input type="number" id="voice-order" min="1" step="1" value="1">
+          </div>
+        </div>
+        <label>Language</label>
+        <div class="voice-language-options" role="group" aria-label="Sample languages">
+          <label><input type="checkbox" name="voice-language" value="Hindi"> Hindi</label>
+          <label><input type="checkbox" name="voice-language" value="English"> English</label>
+          <label><input type="checkbox" name="voice-language" value="Hinglish"> Hinglish</label>
+        </div>
+        <label for="voice-description">Short Description</label>
+        <textarea id="voice-description" maxlength="300" placeholder="A short description shown with this sample on the public Voice Studio."></textarea>
+        <label style="display:flex;align-items:center;gap:8px;color:var(--text);"><input type="checkbox" id="voice-featured" style="accent-color:var(--pink);"> Set as Featured Master Reel</label>
+        <label for="voice-audio-url">Audio URL <span style="color:#7ee787;">(filled automatically after upload)</span></label>
+        <input type="text" id="voice-audio-url" inputmode="url" placeholder="/audio/sample-name.mp3">
+        <label for="voice-raw-audio-url">Optional Raw Audio URL <span style="color:var(--muted);">(for Raw vs Mastered comparison)</span></label>
+        <input type="text" id="voice-raw-audio-url" inputmode="url" placeholder="/audio/sample-name-raw.mp3">
+        <div class="upload-area">
+          <button class="btn" type="button" onclick="document.getElementById('voice-audio-file').click()">📁 Upload Audio</button>
+          <input type="file" id="voice-audio-file" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4" onchange="onVoiceAudioPicked(this)">
+          <div class="upload-status" id="voice-audio-status" aria-live="polite"></div>
+        </div>
+        <div class="hint">MP3, WAV or M4A · up to 25 MB · uploads directly to the repository’s <code>/audio/</code> folder using the active GitHub token.</div>
+        <div class="actions">
+          <button class="btn primary" type="button" id="voice-save-item" onclick="saveVoiceDemo()">Add sample to draft</button>
+          <button class="btn ghost" type="button" id="voice-cancel-edit" onclick="resetVoiceForm()" style="display:none;">Cancel edit</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Existing Voice Samples</legend>
+        <div class="hint" style="margin-bottom:10px;">Changes stay in this draft until you use the shared Preview and Publish controls below.</div>
+        <div class="voice-list" id="voice-list" aria-live="polite"></div>
+      </fieldset>
+        </details>
+    </div>
+    <span id="voice-shared-restore" hidden></span>
+
+    <div class="cms-status" id="cms-status"><strong>CMS safety:</strong> Generate validates your data locally. Publish will create a timestamped GitHub backup before updating the live data file.</div>
+    <div class="cms-history" id="publish-history"></div>
+    <div class="admin-tools" id="cms-admin-tools"><button class="btn secondary" type="button" onclick="exportJournal('json')">⇩ Export JSON</button><button class="btn secondary" type="button" onclick="exportJournal('md')">⇩ Export Markdown</button><button class="btn secondary" type="button" onclick="renderPublishHistory()">↻ Refresh audit</button></div>
+    <div class="audit-note" id="cms-audit-note">Publishing remains backup-first. Every successful data publish records a local audit entry and attempts to append a durable <code>publish-audit.json</code> file in the repository. Rollback restores the selected protected backup after creating a fresh backup of the current live file.</div>
+    <div class="actions" id="cms-actions">
+      <button class="btn primary" id="btn-generate" onclick="handleGenerate()">Generate Code</button>
+      <button class="btn secondary" onclick="runContentCheck()">✓ Check content</button>
+      <button class="btn secondary" onclick="previewGeneratedContent()">👁️ Preview</button>
+      <button class="btn publish" id="btn-publish" onclick="publishToGitHub()" style="display:none;">🚀 Publish to GitHub</button>
+      <button class="btn secondary" onclick="saveDraft(); setCmsStatus('Draft saved locally. Your live site was not changed.','ok');">Save draft</button>
+      <button class="btn ghost" onclick="clearDraft()">Clear draft</button>
+    </div>
+
+    <div class="output" id="cms-output-wrap" style="display:none;">
+      <div class="steps" id="publish-steps"><b>How to publish:</b> Copy this code or click Publish to GitHub.</div>
+      <div class="preview-card" id="content-preview" style="display:none;" aria-live="polite"><strong>Safe preview — nothing is live yet</strong><pre id="content-preview-text"></pre></div>
+      <textarea id="output" readonly onclick="this.select()"></textarea>
+      <div class="actions"><button class="btn primary" onclick="copyOutput()">📋 Copy code</button></div>
+    </div>
+  </div>
+
+</div>
+
+<style>
+.media-pick-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}.media-pick{border:1px solid var(--line);border-radius:10px;padding:7px;font-size:.72rem}.media-pick img{width:100%;height:82px;object-fit:cover;border-radius:7px;display:block;margin-bottom:5px}.upload-status{min-height:1.2em}.upload-status.ok{color:#7ee787}.upload-status.err{color:#ff8b8b}
+
+/* autonomous-polish-css-v1 */
+html { scroll-padding-top:max(1.5rem,env(safe-area-inset-top)); text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; }
+body { overflow-x:clip; }
+:where(button,a,input,textarea,select):focus-visible { outline:2px solid #7db7ff; outline-offset:3px; }
+@media (max-width:760px) { body { -webkit-overflow-scrolling:touch; overscroll-behavior-x:none; } :where(input,textarea,select,button) { font-size:16px; } }
+.project-admin-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;margin:9px 0;border:1px solid var(--line);border-radius:12px}.project-admin-item button{margin:3px}.project-admin-meta{min-width:0}.project-admin-meta strong{display:block}.project-admin-meta small{color:var(--muted)}
+@media(max-width:620px){#projects-wrap .row2{grid-template-columns:1fr}.project-admin-item{align-items:flex-start;flex-direction:column}}
+</style>
+<script>document.write('<script src="entries-data.js?v='+Date.now()+'\"><\/script>');</script>
+<script>document.write('<script src="sections-data.js?v='+Date.now()+'\"><\/script>');</script>
+<script>document.write('<script src="portfolio-data.js?v='+Date.now()+'\"><\/script>');</script>
 <script>
-const REPO='iyashchaudhary/iyashchaudhary.github.io',BRANCH='main',DATA_FILE='entries-data.js',ASSET_DIR='assets/resume',PASSCODE_HASH='b/69nx7tIBfBPiuSu73AICrGCkfiEnFEBsCGVb0Acxo=',MAX=20*1024*1024;let token=sessionStorage.getItem('uy_gh_token')||'',activeUrl='',assets=[];const $=id=>document.getElementById(id),rawPath=p=>`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${p}`;
-async function hash(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return btoa(String.fromCharCode(...new Uint8Array(b)))}async function api(path,o={}){const h={Accept:'application/vnd.github+json',Authorization:`Bearer ${token}`,...(o.headers||{})},r=await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`,{...o,headers:h}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.message||`GitHub request failed (${r.status})`);return d}function status(id,msg,type=''){const n=$(id);n.textContent=msg;n.className='status '+type}function b64(buf){let s='',a=new Uint8Array(buf);for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768));return btoa(s)}function decode(s){return decodeURIComponent(escape(atob(s.replace(/\s/g,''))))}function encode(s){return btoa(unescape(encodeURIComponent(s)))}function safeName(n){return n.toLowerCase().replace(/[^a-z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(-100)||'resume-file'}
-async function getData(){const d=await api(DATA_FILE);return{data:d,source:decode(d.content)}}async function getActive(){const{source}=await getData(),m=source.match(/const\s+RESUME_URL\s*=\s*(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)')\s*;/);return m?(m[1]??m[2]):''}async function updateActive(url){const f=await getData(),next=f.source.replace(/const\s+RESUME_URL\s*=\s*(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')\s*;/,`const RESUME_URL = ${JSON.stringify(url)};`);if(next===f.source)throw Error('RESUME_URL declaration not found');await api(DATA_FILE,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Update active resume asset',content:encode(next),sha:f.data.sha,branch:BRANCH})});activeUrl=url}
-function render(){if(activeUrl){const n=decodeURIComponent(activeUrl.split('/').pop()||'Active resume');$('activeName').textContent=n;$('activeUrl').textContent=activeUrl;$('openActive').href=activeUrl;$('openActive').hidden=false}else{$('activeName').textContent='No resume selected';$('activeUrl').textContent='Upload a file and choose “Set active”.';$('openActive').hidden=true}const list=$('assetList');if(!assets.length){list.innerHTML='<div class="empty">No uploaded files yet.</div>';return}list.innerHTML=assets.map(a=>{const u=rawPath(a.path),is=u===activeUrl;return`<article class="asset"><div><div class="asset-name">${a.name}</div><div class="asset-meta">${(a.size/1024/1024).toFixed(2)} MB · ${is?'Active public resume':'Available'}</div></div><div class="actions"><a class="btn" href="${u}" target="_blank" rel="noopener">Preview</a>${is?'':`<button class="btn primary" data-act="active" data-path="${a.path}">Set active</button>`}<button class="btn" data-act="replace" data-path="${a.path}">Replace</button><button class="btn danger" data-act="delete" data-path="${a.path}">Delete</button></div></article>`}).join('')}
-async function load(){try{if(!token)throw Error('Add a GitHub token above to manage files.');activeUrl=await getActive();const list=await api(ASSET_DIR);assets=(Array.isArray(list)?list:[]).filter(x=>x.type==='file').map(x=>({path:x.path,name:x.name,size:x.size,sha:x.sha}));render()}catch(e){status('manageStatus',e.message,'error')}}async function putFile(file,path,sha){if(file.size>MAX)throw Error(`${file.name} is larger than 20 MB.`);const body={message:`Upload resume asset: ${file.name}`,content:b64(await file.arrayBuffer()),branch:BRANCH};if(sha)body.sha=sha;await api(path,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}
-$('unlock').onclick=async()=>{if(await hash($('passcode').value)!==PASSCODE_HASH){$('lockStatus').textContent='Wrong passcode.';return}$('lock').hidden=true;$('app').hidden=false;token=sessionStorage.getItem('uy_gh_token')||'';$('token').value=token;await load()};$('passcode').onkeydown=e=>{if(e.key==='Enter')$('unlock').click()};$('token').onchange=()=>{token=$('token').value.trim();if(token)sessionStorage.setItem('uy_gh_token',token);else sessionStorage.removeItem('uy_gh_token');load()};$('forget').onclick=()=>{token='';sessionStorage.removeItem('uy_gh_token');$('token').value='';status('manageStatus','Token removed from this browser session.','ok')};
-$('filePicker').onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;status('uploadStatus','Uploading…');try{for(const f of fs)await putFile(f,`${ASSET_DIR}/${Date.now()}-${safeName(f.name)}`);status('uploadStatus',`${fs.length} file${fs.length>1?'s':''} uploaded.`,'ok');e.target.value='';await load()}catch(err){status('uploadStatus',err.message,'error')}};
-$('assetList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const path=b.dataset.path,a=assets.find(x=>x.path===path);try{if(b.dataset.act==='active'){await updateActive(rawPath(path));status('manageStatus','Active resume updated. Public View Resume buttons now open this file.','ok');await load()}else if(b.dataset.act==='replace'){const input=document.createElement('input');input.type='file';input.accept='application/pdf,image/*';input.onchange=async()=>{if(!input.files[0])return;await putFile(input.files[0],path,a.sha);status('manageStatus','File replaced successfully.','ok');await load()};input.click()}else if(b.dataset.act==='delete'&&confirm(`Delete ${a.name}?`)){await api(path,{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:`Delete resume asset: ${a.name}`,sha:a.sha,branch:BRANCH})});if(rawPath(path)===activeUrl)await updateActive('');status('manageStatus','File deleted.','ok');await load()}}catch(err){status('manageStatus',err.message,'error')}};
-</script></body></html>
+  const PASSCODE_HASH = "b/69nx7tIBfBPiuSu73AICrGCkfiEnFEBsCGVb0Acxo=";
+  const GITHUB_REPO = "iyashchaudhary/iyashchaudhary.github.io";
+  let currentMode = 'entry';
+  let uploadedPhotoFilename = null;
+  let voiceDemosDraft = [];
+  function esc(value){ return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+  // Convenience mode: keep the existing automatic publishing workflow across refreshes.
+  // The token is kept only for this browser session; never use this on a shared/public computer.
+  // PATs are session-only: never persist a GitHub credential across browser restarts.
+  // Remove the legacy persistent token key created by older admin builds.
+  try { localStorage.removeItem('uy_gh_token'); } catch (_) {}
+  let ghToken = sessionStorage.getItem('uy_gh_token') || '';
+  function getGithubToken(){ return ghToken.trim(); }
+
+  async function tryUnlock(){
+    const entered = document.getElementById('passcode').value;
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(entered));
+    const enteredHash = btoa(String.fromCharCode(...new Uint8Array(digest)));
+    if(enteredHash === PASSCODE_HASH){
+      document.getElementById('lock').classList.remove('show');
+      document.getElementById('form-card').classList.add('show');
+      const savedToken = getGithubToken();
+      if(savedToken) document.getElementById('gh-token').value = savedToken;
+      updatePublishButtons();
+      loadDraft();
+      loadVoiceDraft();
+      window._experienceStatsDraft=JSON.parse(JSON.stringify(window.EXPERIENCE_STATS_DATA||[]));renderExperienceStats();
+      renderPublishHistory();
+      const params = new URLSearchParams(location.search);
+      if(params.get('mode') === 'edit' && params.get('day')) loadEntryFromData(parseInt(params.get('day')));
+      if(window._prefillSection) {
+        switchMode('section');
+        document.getElementById('sec-select').value = window._prefillSection === 'learned-tried' ? 'learned' : window._prefillSection;
+        onSecTypeChange();
+      }
+    } else { document.getElementById('lock-error').style.display = 'block'; }
+  }
+  document.getElementById('passcode').addEventListener('keydown', e=>{ if(e.key==='Enter') tryUnlock(); });
+
+  const voiceSharedControlIds=['cms-status','publish-history','cms-admin-tools','cms-audit-note','cms-actions','cms-output-wrap'];
+  function moveVoiceAdvancedControls(toVoice){
+    const mount=document.getElementById('voice-advanced-shared'),anchor=document.getElementById('voice-shared-restore');
+    if(!mount||!anchor)return;
+    if(toVoice){voiceSharedControlIds.forEach(id=>{const node=document.getElementById(id);if(node)mount.appendChild(node);});}
+    else {let next=anchor.nextSibling;voiceSharedControlIds.forEach(id=>{const node=document.getElementById(id);if(node&&node.parentNode===mount)anchor.parentNode.insertBefore(node,next);});}
+  }
+  function switchMode(mode){
+    currentMode = mode;
+    document.body.classList.toggle('admin-voice-mode', mode==='voice');
+    moveVoiceAdvancedControls(mode==='voice');
+    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.mode===mode));
+    document.getElementById('entry-fields').style.display = (mode==='entry') ? '' : 'none';
+    document.getElementById('edit-wrap').style.display = (mode==='edit') ? '' : 'none';
+    document.getElementById('sec-wrap').style.display = (mode==='section') ? '' : 'none';
+    document.getElementById('port-wrap').style.display = (mode==='portfolio') ? '' : 'none';
+    document.getElementById('voice-wrap').style.display = (mode==='voice') ? '' : 'none';
+    document.getElementById('projects-wrap').style.display = (mode==='projects') ? '' : 'none';
+    document.getElementById('cms-actions').style.display = (mode==='projects') ? 'none' : '';
+    document.getElementById('cms-output-wrap').style.display = 'none';
+    document.getElementById('output').value = '';
+    document.getElementById('content-preview').style.display = 'none';
+    document.getElementById('cms-output-wrap').style.display = 'none';
+    document.getElementById('mode-title').innerHTML = mode==='entry' ? 'Write Today\u2019s <span>Entry</span>' : mode==='edit' ? 'Edit a <span>Past Entry</span>' : mode==='section' ? 'Post to a <span>Section</span>' : mode==='portfolio' ? 'Manage <span>Portfolio</span>' : mode==='projects' ? 'Manage <span>Projects &amp; Resume</span>' : mode==='voice' ? 'Manage <span>Voice Samples</span>' : 'Write Today’s <span>Entry</span>';
+    if(mode==='edit') populateEditSelect();
+    if(mode==='portfolio') { populatePortList(); }
+    if(mode==='projects') { window.initProjectsAdmin?.(); }
+  }
+  document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click', ()=>switchMode(btn.dataset.mode)));
+
+  function saveGhToken() { ghToken = document.getElementById('gh-token').value.trim(); if(ghToken) sessionStorage.setItem('uy_gh_token', ghToken); else sessionStorage.removeItem('uy_gh_token'); updatePublishButtons(); setCmsStatus('Token saved for this browser session. Use Forget token before leaving this device.', 'info'); }
+  function forgetGhToken() { ghToken = ''; sessionStorage.removeItem('uy_gh_token'); document.getElementById('gh-token').value=''; updatePublishButtons(); setCmsStatus('Token removed from this device. Existing GitHub data was not changed.', 'ok'); }
+  function updatePublishButtons() { const display = getGithubToken() ? 'inline-block' : 'none'; document.getElementById('btn-publish').style.display = display; }
+
+  // --- Daily Entry Logic ---
+  const START_DATE = new Date('2026-08-11T00:00:00');
+  const DAY_MS = 86400000;
+  function clearNewEntryThumbnailState(message='Thumbnail cleared from this draft.'){
+    uploadedPhotoFilename = null;
+    const src=document.getElementById('f-photo-src'), cap=document.getElementById('f-photo-cap'), file=document.getElementById('f-photo-file'), preview=document.getElementById('up-preview'), previewImg=document.getElementById('up-preview-img'), previewMeta=document.getElementById('up-preview-meta'), status=document.getElementById('up-status');
+    if(src) src.value=''; if(cap) cap.value=''; if(file) file.value=''; if(preview) preview.classList.remove('show'); if(previewImg) previewImg.removeAttribute('src'); if(previewMeta) previewMeta.textContent=''; if(status){status.className='upload-status';status.textContent=message;}
+  }
+  function fillDayNumber(){
+    const dateVal = document.getElementById('f-date').value;
+    if(!dateVal) return;
+    const dayField=document.getElementById('f-day');
+    const previousDay=dayField.value;
+    const diff = Math.round((new Date(dateVal+'T00:00:00') - START_DATE)/DAY_MS);
+    if(diff >= 0){
+      const nextDay=String(diff+1);
+      if(previousDay && previousDay!==nextDay && document.getElementById('f-photo-src')?.value.trim()) clearNewEntryThumbnailState('Date changed — previous thumbnail was cleared.');
+      dayField.value=nextDay;
+    }
+  }
+  document.getElementById('f-date').addEventListener('change', fillDayNumber);
+  (function(){ if(!document.getElementById('f-date').value) document.getElementById('f-date').value = new Date().toISOString().split('T')[0]; fillDayNumber(); })();
+
+  function esc(s){ return (s||'').toString().replace(/"/g,'\\"'); }
+  function resolveMediaSrc(src){
+    const value=String(src||'').trim();
+    if(!value) return '';
+    if(/^(data:|blob:|https?:|\/\/)/i.test(value)) return value;
+    return new URL(value.replace(/^\/+/,''), document.baseURI).href;
+  }
+
+  // ============ OPTIONAL THUMBNAIL UPLOAD (gallery media stays separate) ============
+
+  async function onPhotoFilePicked(input){
+    const file = input.files && input.files[0];
+    if(!file) return;
+    const status = document.getElementById('up-status');
+    status.className = 'upload-status';
+    status.textContent = 'Preparing image…';
+    try {
+      // 1. Compress image to a web-friendly size (max 1440px wide, webp)
+      const dataUrl = await compressImage(file);
+      // 2. Show local preview immediately
+      document.getElementById('up-preview-img').src = dataUrl;
+      document.getElementById('up-preview').classList.add('show');
+      // 3. Build filename: photos/dayNN.{jpg|webp|png}
+      const day = document.getElementById('f-day').value || '??';
+      const ext = file.type === 'image/png' ? 'png' : 'webp';
+      const filename = `photos/day${String(day).padStart(2,'0')}.${ext}`;
+      document.getElementById('up-preview-meta').textContent = filename;
+      // 4. Upload straight to GitHub (if token available), else keep local-only
+      const token = getGithubToken();
+      if(!token){
+        uploadedPhotoFilename = filename;
+        document.getElementById('f-photo-src').value = filename;
+        status.className = 'upload-status';
+        status.textContent = 'Image ready. Add GitHub token first — it will be uploaded when you Publish.';
+        return;
+      }
+      status.textContent = 'Uploading to GitHub… (this may take a few seconds)';
+      await uploadImageToGitHub(token, filename, dataUrl);
+      uploadedPhotoFilename = filename;
+      document.getElementById('f-photo-src').value = filename;
+      status.className = 'upload-status ok';
+      status.textContent = '✅ Uploaded to GitHub. Filename added automatically!';
+    } catch(e){
+      status.className = 'upload-status err';
+      status.textContent = '❌ Upload failed: ' + e.message;
+      console.error(e);
+    } finally { input.value = ''; }
+  }
+
+  function compressImage(file){
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const MAX = 1440;
+        let w = img.width, h = img.height;
+        if(w > MAX || h > MAX){ const r = Math.min(MAX/w, MAX/h); w = Math.round(w*r); h = Math.round(h*r); }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        // webp if browser supports, else jpeg
+        const mime = canvas.toDataURL('image/webp').length > 0 && canvas.toDataURL('image/webp').startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg';
+        resolve(canvas.toDataURL(mime, 0.82));
+      };
+      img.onerror = () => reject(new Error('Could not read image file'));
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  async function uploadImageToGitHub(token, filename, dataUrl){
+    const base64 = dataUrl.split(',')[1];
+    const ghUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${filename}`;
+    // Check if file already exists (create vs update)
+    const head = await fetch(ghUrl, { headers: { 'Authorization': `token ${token}` } });
+    let sha = undefined;
+    if(head.status === 200){ sha = (await head.json()).sha; }
+    else if(head.status === 403){ throw new Error('GitHub API rate limit or auth error. Check your token.'); }
+    const res = await fetch(ghUrl, {
+      method: 'PUT',
+      headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: `Add image ${filename}`, content: base64, ...(sha ? { sha } : {}) })
+    });
+    if(!res.ok){
+      const err = await res.json().catch(()=>({}));
+      throw new Error((err && err.message) ? err.message : 'HTTP ' + res.status);
+    }
+    return res.json();
+  }
+
+  function voiceBaseData(){ return JSON.parse(JSON.stringify(Array.isArray(window.voiceDemos) ? window.voiceDemos : [])); }
+  function normalizeVoiceOrder(){ voiceDemosDraft.forEach((demo,index)=>{demo.order=index+1;}); }
+  function voiceLanguages(){ return [...document.querySelectorAll('input[name="voice-language"]:checked')].map(input=>input.value); }
+  function setVoiceLanguages(value){
+    const selected = Array.isArray(value) ? value : String(value||'').split(/[|,·]/).map(x=>x.trim());
+    document.querySelectorAll('input[name="voice-language"]').forEach(input=>{input.checked=selected.includes(input.value);});
+  }
+  function readVoiceFormDraft(){
+    return {id:document.getElementById('voice-edit-id').value,title:document.getElementById('voice-title').value,category:document.getElementById('voice-category').value,language:voiceLanguages(),description:document.getElementById('voice-description').value,audioUrl:document.getElementById('voice-audio-url').value,rawAudioUrl:document.getElementById('voice-raw-audio-url').value,order:document.getElementById('voice-order').value,isFeatured:document.getElementById('voice-featured').checked};
+  }
+  function applyVoiceFormDraft(form={}){
+    document.getElementById('voice-edit-id').value=form.id||'';
+    document.getElementById('voice-title').value=form.title||'';
+    document.getElementById('voice-category').value=form.category||'Commercial & Ads';
+    setVoiceLanguages(form.language||[]);
+    document.getElementById('voice-description').value=form.description||'';
+    document.getElementById('voice-audio-url').value=form.audioUrl||'';
+    document.getElementById('voice-raw-audio-url').value=form.rawAudioUrl||'';
+    document.getElementById('voice-order').value=form.order||Math.max(1,voiceDemosDraft.length+1);
+    document.getElementById('voice-featured').checked=!!form.isFeatured;
+    const editing=!!form.id;
+    document.getElementById('voice-form-legend').textContent=editing?'Edit voice sample':'Add a voice sample';
+    document.getElementById('voice-save-item').textContent=editing?'Update draft sample':'Add sample to draft';
+    document.getElementById('voice-cancel-edit').style.display=editing?'inline-block':'none';
+  }
+  function resetVoiceForm(){
+    document.getElementById('voice-audio-file').value='';
+    applyVoiceFormDraft({category:'Commercial & Ads',order:Math.max(1,voiceDemosDraft.length+1),isFeatured:voiceDemosDraft.length===0});
+    const status=document.getElementById('voice-audio-status');status.className='upload-status';status.textContent='';
+  }
+  function loadVoiceDraft(){
+    voiceDemosDraft=voiceBaseData();
+    try{
+      const saved=JSON.parse(localStorage.getItem('uy_voice_draft')||'null');
+      if(saved&&Array.isArray(saved.demos)) voiceDemosDraft=saved.demos;
+      renderVoiceDemoList();
+      if(saved&&saved.form) applyVoiceFormDraft(saved.form); else resetVoiceForm();
+    }catch(_){renderVoiceDemoList();resetVoiceForm();}
+  }
+  function saveVoiceDraft(){
+    localStorage.setItem('uy_voice_draft',JSON.stringify({demos:voiceDemosDraft,form:readVoiceFormDraft(),savedAt:new Date().toISOString()}));
+    document.getElementById('draft-note').textContent='Voice draft saved';
+  }
+  function renderVoiceDemoList(){
+    const list=document.getElementById('voice-list'); if(!list)return;
+    if(!Array.isArray(voiceDemosDraft)||!voiceDemosDraft.length){list.innerHTML='<p class="hint">No voice samples yet. Add a sample above to get started.</p>';return;}
+    const sorted=voiceDemosDraft.slice().sort((a,b)=>(Number(a?.order)||0)-(Number(b?.order)||0));
+    list.innerHTML=sorted.map((demo,index)=>{
+      const id=esc(demo?.id||'');
+      return `<article class="voice-list-item"><div><h3>${esc(demo?.title||'Untitled sample')}${demo?.isFeatured?' · Featured Master Reel':''}</h3><p>${esc(demo?.category||'')} · ${esc(Array.isArray(demo?.language)?demo.language.join(', '):demo?.language||'')} · Order ${Number(demo?.order)||index+1}</p><p>${esc(demo?.description||'')}</p><p><code>Mastered: ${esc(demo?.audioUrl||'No audio URL')}</code>${demo?.rawAudioUrl?`<br><code>Raw: ${esc(demo.rawAudioUrl)}</code>`:''}</p></div><div class="voice-list-actions"><button type="button" class="btn" data-voice-action="edit" data-id="${id}">Edit</button><button type="button" class="btn" data-voice-action="up" data-id="${id}" ${index===0?'disabled':''}>Move Up</button><button type="button" class="btn" data-voice-action="down" data-id="${id}" ${index===sorted.length-1?'disabled':''}>Move Down</button><button type="button" class="btn" data-voice-action="replace" data-id="${id}">Replace Audio</button><input type="file" data-voice-replace="${id}" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4" style="display:none"><button type="button" class="btn" data-voice-action="delete" data-id="${id}">Delete</button></div></article>`;
+    }).join('');
+    list.querySelectorAll('[data-voice-action]').forEach(button=>button.addEventListener('click',()=>{
+      const index=voiceDemosDraft.findIndex(demo=>String(demo?.id)===button.dataset.id);if(index<0)return;
+      const action=button.dataset.voiceAction;
+      if(action==='edit'){applyVoiceFormDraft(voiceDemosDraft[index]);document.getElementById('voice-title').focus();}
+      else if(action==='replace') [...list.querySelectorAll('[data-voice-replace]')].find(input=>input.dataset.voiceReplace===button.dataset.id)?.click();
+      else if(action==='up'||action==='down'){
+        const sortedNow=voiceDemosDraft.slice().sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+        const sortedIndex=sortedNow.findIndex(demo=>String(demo.id)===button.dataset.id),next=sortedIndex+(action==='up'?-1:1);
+        if(next>=0&&next<sortedNow.length){[sortedNow[sortedIndex],sortedNow[next]]=[sortedNow[next],sortedNow[sortedIndex]];voiceDemosDraft=sortedNow;normalizeVoiceOrder();renderVoiceDemoList();}
+      }else if(action==='delete'){
+        if(!confirm(`Delete “${voiceDemosDraft[index].title||'this sample'}” from the draft?`))return;
+        const wasFeatured=!!voiceDemosDraft[index].isFeatured;voiceDemosDraft.splice(index,1);
+        if(wasFeatured&&voiceDemosDraft.length)voiceDemosDraft[0].isFeatured=true;
+        normalizeVoiceOrder();renderVoiceDemoList();
+        if(document.getElementById('voice-edit-id').value===button.dataset.id)resetVoiceForm();
+      }
+    }));
+    list.querySelectorAll('[data-voice-replace]').forEach(input=>input.addEventListener('change',()=>onVoiceReplacePicked(input)));
+  }
+  function loadVoiceDemo(id){const demo=voiceDemosDraft.find(item=>String(item?.id)===String(id));if(demo)applyVoiceFormDraft(demo);}
+  function saveVoiceDemo(){
+    const title=document.getElementById('voice-title').value.trim(),category=document.getElementById('voice-category').value,languages=voiceLanguages(),description=document.getElementById('voice-description').value.trim(),audioUrl=document.getElementById('voice-audio-url').value.trim(),rawAudioUrl=document.getElementById('voice-raw-audio-url').value.trim(),editingId=document.getElementById('voice-edit-id').value;
+    if(!title||!description||!audioUrl||!languages.length)return alert('Add a title, at least one language, a short description, and an uploaded audio URL first.');
+    if(!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)(?:\?v=\d+)?$/i.test(audioUrl))return alert('Audio URL must point to an MP3, WAV or M4A file inside /audio/.');
+    if(rawAudioUrl&&!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)$/i.test(rawAudioUrl))return alert('Raw audio URL must point to an MP3, WAV or M4A file inside /audio/.');
+    let id=editingId||title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||`voice-${Date.now()}`;
+    let suffix=2,baseId=id;while(voiceDemosDraft.some(demo=>String(demo?.id)===id&&String(demo.id)!==editingId)){id=`${baseId}-${suffix++}`;}
+    const item={id,title,category,language:languages.join(', '),description,audioUrl,...(rawAudioUrl?{rawAudioUrl}:{}),isFeatured:document.getElementById('voice-featured').checked,order:Math.max(1,parseInt(document.getElementById('voice-order').value,10)||voiceDemosDraft.length+1)};
+    if(item.isFeatured)voiceDemosDraft.forEach(demo=>{demo.isFeatured=false;});
+    const oldIndex=voiceDemosDraft.findIndex(demo=>String(demo?.id)===editingId);if(oldIndex>=0)voiceDemosDraft.splice(oldIndex,1);
+    const insertAt=Math.min(item.order-1,voiceDemosDraft.length);voiceDemosDraft.splice(insertAt,0,item);
+    if(voiceDemosDraft.length&&!voiceDemosDraft.some(demo=>demo.isFeatured))voiceDemosDraft[0].isFeatured=true;
+    normalizeVoiceOrder();renderVoiceDemoList();resetVoiceForm();
+    setCmsStatus('Voice sample added to the local draft. Preview or publish when ready.','ok');
+  }
+  function validateVoiceDemos(items){
+    if(!Array.isArray(items))throw new Error('Voice samples must be an array.');
+    if(items.length&&!items.some(item=>item&&item.isFeatured))throw new Error('Select one sample as the Featured Master Reel.');
+    if(items.filter(item=>item&&item.isFeatured).length>1)throw new Error('Only one sample can be the Featured Master Reel.');
+    const categories=['Commercial & Ads','Storytelling & Audiobooks','Documentary & Tech','Character Dubbing','Master Reel'];
+    const allowedLanguages=['Hindi','English','Hinglish'];
+    const ids=new Set(),orders=new Set();
+    for(const item of items){
+      if(!item||typeof item!=='object')throw new Error('A voice sample is malformed.');
+      if(typeof item.id!=='string'||!item.id.trim()||ids.has(item.id))throw new Error('Voice sample IDs must be non-empty and unique.');ids.add(item.id);
+      if(!String(item.title||'').trim()||!categories.includes(item.category)||!String(item.description||'').trim())throw new Error('Complete the sample title, choose one listed category, and add a short description.');
+      const languages=Array.isArray(item.language)?item.language:String(item.language||'').split(/[|,·]/).map(value=>value.trim()).filter(Boolean);
+      if(!languages.length||languages.some(language=>!allowedLanguages.includes(language)))throw new Error('Choose one or more supported languages: Hindi, English, or Hinglish.');
+      if(!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)(?:\?v=\d+)?$/i.test(String(item.audioUrl||'')))throw new Error('Every sample needs an MP3, WAV, or M4A URL inside /audio/.');
+      if(item.rawAudioUrl&&!/^\/?audio\/[a-z0-9][a-z0-9._-]*\.(mp3|wav|m4a)$/i.test(String(item.rawAudioUrl)))throw new Error('Raw comparison audio must be an MP3, WAV, or M4A URL inside /audio/.');
+      if(typeof item.order!=='number'||!Number.isInteger(item.order)||item.order<1||orders.has(item.order))throw new Error('Display orders must be unique positive integers.');orders.add(item.order);
+    }
+    return true;
+  }
+  async function uploadVoiceAudioFile(file,status){
+    if(!file)return '';
+    const match=String(file.name||'').toLowerCase().match(/\.(mp3|wav|m4a)$/);
+    if(!match)throw new Error('Choose an MP3, WAV or M4A audio file.');
+    if(file.size<=0||file.size>25*1024*1024)throw new Error('Audio files must be larger than 0 bytes and no larger than 25 MB.');
+    const token=getGithubToken();if(!token)throw new Error('Enter your GitHub token above before uploading audio.');
+    const ext=match[1],slug=String(file.name).replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'voice-sample';
+    const filename=`audio/${slug}-${Date.now()}-${Math.random().toString(36).slice(2,6)}.${ext}`;
+    status.className='upload-status';status.textContent=`Uploading ${file.name} to /audio/…`;
+    const data=await fileToDataUrl(file);await uploadImageToGitHub(token,filename,data);
+    return `/${filename}`;
+  }
+  const VOICE_UPLOAD_SLOTS={
+    'master-reel':{title:'Master Voice Reel',category:'Character Dubbing',stem:'master-reel',language:'Hindi, English, Hinglish',description:'A concise showcase of voice range, tone and performance across formats.',featured:true,order:1},
+    'commercial-demo':{title:'Commercial & Ads',category:'Commercial & Ads',stem:'commercial-demo',language:'Hindi, English',description:'Clear, confident reads for brand spots, promos and product storytelling.',featured:false,order:2},
+    'storytelling-demo':{title:'Storytelling & Audiobooks',category:'Storytelling & Audiobooks',stem:'storytelling-demo',language:'Hindi, Hinglish',description:'Warm, paced narration for stories, audiobooks and character-led scenes.',featured:false,order:3},
+    'documentary-demo':{title:'Documentary & Tech',category:'Documentary & Tech',stem:'documentary-demo',language:'English, Hindi',description:'Grounded narration for explainers, documentary and technology topics.',featured:false,order:4}
+  };
+  let selectedVoiceSlot='master-reel';
+  const liveVoiceInput=document.getElementById('voice-live-file');
+  document.querySelectorAll('.voice-slot').forEach(button=>button.addEventListener('click',()=>{selectedVoiceSlot=button.dataset.slot;document.querySelectorAll('.voice-slot').forEach(item=>item.classList.toggle('selected',item===button));}));
+  liveVoiceInput?.addEventListener('change',()=>{
+    const file=liveVoiceInput.files?.[0],preview=document.getElementById('voice-live-preview'),wrap=document.getElementById('voice-live-preview-wrap'),publish=document.getElementById('voice-live-publish');
+    publish.disabled=!file;if(!file){wrap.hidden=true;preview.removeAttribute('src');return;}
+    if(file.size>25*1024*1024){document.getElementById('voice-live-status').textContent='File must be 25 MB or smaller.';publish.disabled=true;return;}
+    if(!/\.(mp3|wav|m4a)$/i.test(file.name)){document.getElementById('voice-live-status').textContent='Choose an MP3, WAV or M4A file.';publish.disabled=true;return;}
+    preview.src=URL.createObjectURL(file);wrap.hidden=false;document.getElementById('voice-live-filename').textContent=file.name;document.getElementById('voice-live-status').textContent='Preview the file, then choose Upload & Publish Live.';
+  });
+  document.getElementById('voice-live-publish')?.addEventListener('click',publishVoiceSlotLive);
+  async function publishVoiceSlotLive(){
+    const button=document.getElementById('voice-live-publish'),status=document.getElementById('voice-live-status'),file=liveVoiceInput.files?.[0],slot=VOICE_UPLOAD_SLOTS[selectedVoiceSlot],token=getGithubToken();
+    if(!file||!slot)return;
+    if(!token){status.className='voice-live-status error';status.textContent='Scroll to the GitHub PAT field above and add your token first.';return;}
+    if(file.size<1||file.size>25*1024*1024||!(/\.(mp3|wav|m4a)$/i.test(file.name))){status.className='voice-live-status error';status.textContent='Select an MP3, WAV or M4A file up to 25 MB.';return;}
+    button.disabled=true;status.className='voice-live-status';status.textContent='Uploading audio…';
+    try{
+      const ext=file.name.toLowerCase().match(/\.(mp3|wav|m4a)$/)[1],audioPath=`audio/${slot.stem}.${ext}`,dataUrl=await fileToDataUrl(file);
+      await uploadImageToGitHub(token,audioPath,dataUrl);
+      status.textContent='Audio uploaded. Safely updating the live Voice Studio…';
+      const remote=await githubJson(token,'entries-data.js'),source=decodeURIComponent(escape(atob((remote.content||'').replace(/\s/g,''))));
+      const demos=parseVoiceDemosSource(source),item=demos.find(d=>d.id===selectedVoiceSlot);
+      if(!item)throw new Error(`Voice slot “${slot.title}” was not found in entries-data.js; audio uploaded but live data was not changed.`);
+      const stamp=Date.now();item.audioUrl=`/${audioPath}?v=${stamp}`;
+      const prefix='// ---------- VOICE STUDIO DEMOS ----------\nconst voiceDemos = ';
+      const replacement=serializeVar('voiceDemos',demos.slice().sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)),prefix);
+      const pattern=/const voiceDemos\s*=\s*\[[\s\S]*?\];\s*window\.voiceDemos\s*=\s*voiceDemos;/;
+      if(!pattern.test(source))throw new Error('Could not safely locate the voiceDemos block; audio uploaded but entries data was not changed.');
+      const updated=source.replace(pattern,replacement);
+      const backup=await backupGithubFile(token,'entries-data.js',remote.content,remote.sha);
+      const result=await githubJson(token,'entries-data.js',{method:'PUT',headers:{'Authorization':`token ${token}`,'Content-Type':'application/json','Accept':'application/vnd.github+json'},body:JSON.stringify({message:`Publish ${slot.title} audio`,content:btoa(unescape(encodeURIComponent(updated))),sha:remote.sha})});
+      recordPublish({at:new Date().toISOString(),file:'entries-data.js',backupPath:backup.path,backupUrl:backup.url,commitUrl:result.commit?.html_url||''});
+      status.className='voice-live-status success';status.innerHTML=`Published <b>${esc(slot.title)}</b> with ${esc(ext.toUpperCase())} audio. <a href="/#/voice" target="_blank" rel="noopener">Open Voice Studio ↗</a>`;
+      liveVoiceInput.value='';button.disabled=true;
+    }catch(error){status.className='voice-live-status error';status.textContent='Publish stopped: '+error.message;button.disabled=!liveVoiceInput.files?.[0];}
+  }
+
+  async function onVoiceAudioPicked(input){
+    const file=input.files&&input.files[0];if(!file)return;const status=document.getElementById('voice-audio-status');
+    try{const url=await uploadVoiceAudioFile(file,status);document.getElementById('voice-audio-url').value=url;status.className='upload-status ok';status.textContent=`✅ Uploaded to GitHub: ${url}`;}
+    catch(error){status.className='upload-status err';status.textContent='❌ '+error.message;}
+    finally{input.value='';}
+  }
+  async function onVoiceReplacePicked(input){
+    const file=input.files&&input.files[0];if(!file)return;const id=input.dataset.voiceReplace,status=document.getElementById('voice-audio-status');
+    try{const url=await uploadVoiceAudioFile(file,status),demo=voiceDemosDraft.find(item=>String(item?.id)===String(id));if(!demo)throw new Error('That sample is no longer in the draft.');demo.audioUrl=url;if(document.getElementById('voice-edit-id').value===String(id))document.getElementById('voice-audio-url').value=url;renderVoiceDemoList();status.className='upload-status ok';status.textContent=`✅ Replacement uploaded: ${url}`;}
+    catch(error){status.className='upload-status err';status.textContent='❌ '+error.message;}
+    finally{input.value='';}
+  }
+
+  let uploadedPortfolioFilename = null;
+  function setPortfolioImageFields(src, alt){
+    window._portRemoveImage=false;
+    document.getElementById('p-image-src').value = src || '';
+    document.getElementById('p-image-alt').value = alt || '';
+    const prev = document.getElementById('p-image-preview');
+    if(src){ document.getElementById('p-image-preview-img').src = src; document.getElementById('p-image-preview-meta').textContent = src; prev.classList.add('show'); }
+    else prev.classList.remove('show');
+  }
+  async function onPortfolioImagePicked(input){
+    const file = input.files && input.files[0]; if(!file) return;
+    const status = document.getElementById('p-image-status'); status.className='upload-status'; status.textContent='Preparing image…';
+    try {
+      const dataUrl = await compressImage(file);
+      document.getElementById('p-image-preview-img').src = dataUrl;
+      document.getElementById('p-image-preview').classList.add('show');
+      const type = document.getElementById('port-select').value;
+      const folio = document.getElementById('p-c-folio')?.value || '';
+      const stamp = Date.now();
+      const ext = dataUrl.startsWith('data:image/webp') ? 'webp' : dataUrl.startsWith('data:image/png') ? 'png' : 'jpg';
+      const filename = type==='automation' ? `assets/automation-${stamp}.${ext}` : type==='credentials' ? `assets/credentials/${folio}-${stamp}.${ext}` : `portfolio/${type}-${folio ? folio+'-' : ''}${stamp}.${ext}`;
+      document.getElementById('p-image-preview-meta').textContent = filename;
+      document.getElementById('p-image-alt').value ||= file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+      const token = getGithubToken();
+      if(token){ status.textContent='Uploading to GitHub…'; await uploadImageToGitHub(token, filename, dataUrl); status.className='upload-status ok'; status.textContent='✅ Uploaded to GitHub'; }
+      else status.textContent='Image ready. Add GitHub token before publishing.';
+      uploadedPortfolioFilename = filename; document.getElementById('p-image-src').value = filename;
+      if(type==='journey'){
+        const alt=document.getElementById('p-image-alt').value||file.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+        addJourneyImageRow({src:filename,alt});
+        status.textContent=token?'✅ Uploaded and added to this journey photo list':'Photo added to this draft. Add GitHub token before publishing.';
+      }else if(type==='automation'){
+        document.getElementById('p-a-screenshot-alt').value=document.getElementById('p-image-alt').value;
+      }else if(type==='timeline'){
+        document.getElementById('p-t-image-alt').value=document.getElementById('p-image-alt').value;
+      }
+    } catch(e){ status.className='upload-status err'; status.textContent='❌ Upload failed: '+e.message; }
+    finally { input.value=''; }
+  }
+  function portfolioImageSrc(){ return document.getElementById('p-image-src').value.trim() || uploadedPortfolioFilename || ''; }
+  function removePortfolioImage(){
+    if(document.getElementById('port-select').value==='journey'&&document.getElementById('p-image-src').value){
+      const src=document.getElementById('p-image-src').value;window._portJourneyImages=(window._portJourneyImages||[]).filter(image=>image.src!==src);renderJourneyImages();
+    }
+    uploadedPortfolioFilename = null;
+    window._portRemoveImage=true;
+    document.getElementById('p-image-src').value = '';
+    document.getElementById('p-image-alt').value = '';
+    document.getElementById('p-image-file').value = '';
+    document.getElementById('p-image-preview').classList.remove('show');
+    document.getElementById('p-image-preview-img').removeAttribute('src');
+    document.getElementById('p-image-preview-meta').textContent = '';
+    const status = document.getElementById('p-image-status');
+    status.className = 'upload-status';
+    status.textContent = 'Image removed from this draft. Existing repository files were not deleted.';
+    setCmsStatus('Image removed from the current draft only. Generate and publish to update the portfolio record.', 'info');
+  }
+  function previewGeneratedContent(){
+    if(!runContentCheck()) return;
+    if(currentMode==='voice') generateVoiceDemos();
+    else if(currentMode==='portfolio') generatePortfolio();
+    else if(!document.getElementById('output').value.trim()){
+      if(currentMode==='entry') generateEntry();
+      else if(currentMode==='section') generateSection();
+      else if(currentMode==='portfolio') generatePortfolio();
+    }
+    const code = document.getElementById('output').value.trim();
+    if(!code) return;
+    document.getElementById('output-wrap').style.display = 'block';
+    document.getElementById('content-preview-text').textContent = code;
+    document.getElementById('content-preview').style.display = 'block';
+    setCmsStatus('Preview ready. This is local only; the live website has not changed.', 'ok');
+  }
+
+  function handleGenerate(){
+    if(!runContentCheck()) return false;
+    let generated='';
+    if(currentMode==='entry') generated=generateEntry() || '';
+    else if(currentMode==='section') generateSection();
+    else if(currentMode==='portfolio') generatePortfolio();
+    else if(currentMode==='voice') generateVoiceDemos();
+    return !!(generated || document.getElementById('output')?.value.trim());
+  }
+
+  function generateVoiceDemos(){
+    validateVoiceDemos(voiceDemosDraft);
+    const output=document.getElementById('output');output.value=JSON.stringify(voiceDemosDraft.slice().sort((a,b)=>a.order-b.order),null,2);
+    document.getElementById('output-wrap').style.display='block';document.getElementById('content-preview').style.display='none';
+    return output.value;
+  }
+
+  const uploadedJournalMedia = { 'entry-images': [], 'section-images': [], 'entry-video': [], 'section-video': [] };
+  function fileToDataUrl(file){ return new Promise((resolve,reject)=>{ const r=new FileReader(); r.onload=()=>resolve(r.result); r.onerror=reject; r.readAsDataURL(file); }); }
+  function mediaStatus(kind, text, cls=''){ const id = kind.startsWith('entry') ? (kind==='entry-images'?'f-media-status':'f-video-status') : (kind==='section-images'?'s-media-status':'s-video-status'); const el=document.getElementById(id); if(el){el.className='upload-status '+cls;el.textContent=text;} }
+  function mediaList(kind){ return document.getElementById(kind.startsWith('entry')?'f-media-list':'s-media-list'); }
+  function renderPickedMedia(kind){
+    const prefix=kind.startsWith('entry')?'entry':'section', list=mediaList(kind); if(!list)return;
+    const all=[...(uploadedJournalMedia[prefix+'-images']||[]).map((x,i)=>({...x,_kind:prefix+'-images',_index:i,_type:'image'})), ...(uploadedJournalMedia[prefix+'-video']||[]).map((x,i)=>({...x,_kind:prefix+'-video',_index:i,_type:'video'}))];
+    list.innerHTML=all.map(x=>`<div class="media-pick">${x._type==='video' && x.data?`<video controls muted preload="metadata" src="${esc(x.data)}" style="width:100%;height:82px;object-fit:cover;border-radius:7px;margin-bottom:5px;"></video>`:x.data&&x.data.startsWith('data:image')?`<img src="${esc(x.data)}" alt="">`:''}<span>${esc(x.name||x.src)}${x._type==='video'?' · video':''}</span><input type="text" placeholder="Caption (optional)" value="${esc(x.caption||'')}" data-caption-kind="${x._kind}" data-caption-index="${x._index}"><button type="button" class="btn" data-remove-kind="${x._kind}" data-remove-index="${x._index}">Remove</button></div>`).join('');
+    list.querySelectorAll('[data-caption-kind]').forEach(el=>el.addEventListener('input',e=>{uploadedJournalMedia[e.target.dataset.captionKind][Number(e.target.dataset.captionIndex)].caption=e.target.value;}));
+    list.querySelectorAll('[data-remove-kind]').forEach(el=>el.addEventListener('click',e=>{uploadedJournalMedia[e.target.dataset.removeKind].splice(Number(e.target.dataset.removeIndex),1);renderPickedMedia(kind);}));
+  }
+  function galleryCount(prefix){return uploadedJournalMedia[prefix+'-images'].length+uploadedJournalMedia[prefix+'-video'].length;}
+  async function onJournalMediaPicked(input, kind){
+    const prefix=kind.startsWith('entry')?'entry':'section'; const files=[...(input.files||[])]; const room=Math.max(0,8-galleryCount(prefix)); if(!files.length)return;
+    if(files.length>room){mediaStatus(kind,`Only ${room} more item${room===1?'':'s'} can be added (8 total).`,'err');input.value='';return;}
+    uploadedJournalMedia[kind]=[]; mediaStatus(kind,'Preparing selected photos…');
+    try{ for(const file of files){ const data=await compressImage(file); const ext=file.type==='image/png'?'png':'webp'; const filename=`media/journal-${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`; uploadedJournalMedia[kind].push({src:filename,name:file.name,data}); } renderPickedMedia(kind); const token=getGithubToken(); if(token){ for(const x of uploadedJournalMedia[kind]) await uploadImageToGitHub(token,x.src,x.data); mediaStatus(kind,'✅ Photos uploaded to GitHub','ok'); } else mediaStatus(kind,'Photos ready. Add the GitHub token before publishing.'); }
+    catch(e){ mediaStatus(kind,'❌ '+e.message,'err'); } finally { input.value=''; }
+  }
+  async function onJournalVideoPicked(input, kind){
+    const prefix=kind.startsWith('entry')?'entry':'section', files=[...(input.files||[])], room=Math.max(0,8-galleryCount(prefix));
+    if(!files.length)return; if(files.length>room){mediaStatus(kind,`Only ${room} more item${room===1?'':'s'} can be added (8 total).`,'err');input.value='';return;}
+    mediaStatus(kind,'Preparing video preview…');
+    try{
+      for(const file of files){
+        if(!file.type || !file.type.startsWith('video/')) throw new Error(`${file.name} is not a supported video file.`);
+        if(file.size>60*1024*1024) throw new Error(`${file.name} is over 60 MB.`);
+        const data=await fileToDataUrl(file), ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4';
+        const filename=`media/journal-${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`, token=getGithubToken();
+        if(token){mediaStatus(kind,`Uploading ${file.name}…`);await uploadImageToGitHub(token,filename,data);}
+        uploadedJournalMedia[kind].push({src:filename,name:file.name,data,type:'video',uploaded:!!token});
+      }
+      renderPickedMedia(kind); mediaStatus(kind,getGithubToken()?'✅ Videos uploaded and previewed':'Videos ready. Add the GitHub token before publishing.','ok');
+    }catch(e){mediaStatus(kind,'❌ Video upload failed: '+e.message,'err');}
+    finally{input.value='';}
+  }
+  function mediaObjectArray(kind){ return (uploadedJournalMedia[kind]||[]).filter(x=>x&&x.src).map(x=>({src:x.src,caption:x.caption||''})); }
+  function journalMediaFields(prefix){ const imageKind=prefix==='entry'?'entry-images':'section-images'; const videoKind=prefix==='entry'?'entry-video':'section-video'; return {photos:mediaObjectArray(imageKind),videos:mediaObjectArray(videoKind)}; }
+
+  function generateEntry(){
+    const day=parseInt(document.getElementById('f-day').value,10), date=document.getElementById('f-date').value, journal=document.getElementById('f-journal').value.trim();
+    if(!date||!journal)return alert('Date and Journal needed');
+    const paras=journal.split(/\n+/).map(s=>s.trim()).filter(Boolean), media=journalMediaFields('entry');
+    // Thumbnails are strictly opt-in. Never reuse a previous upload as a fallback.
+    const photoSrc=document.getElementById('f-photo-src').value.trim();
+    let out=`  {\n    day: ${day},\n    date: "${date}",\n    weekday: "${new Date(date+'T00:00:00').toLocaleDateString('en-US',{weekday:'long'})}",\n    journal: "${paras.map(p=>esc(p)).join('\\n\\n')}",\n`;
+    if(photoSrc)out+=`    photo: { src: "${photoSrc}", caption: "${esc(document.getElementById('f-photo-cap').value)}" },\n`;
+    if(media.photos.length)out+=`    photos: ${JSON.stringify(media.photos)},\n`;
+    if(media.videos.length)out+=`    videos: ${JSON.stringify(media.videos)},\n`;
+    const discipline=Math.max(0,Math.min(100,parseInt(document.getElementById('f-discipline').value||'0',10)||0));
+    out+=`    discipline: ${discipline},\n`;
+    const tags=(document.getElementById('f-tags')?.value||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i);
+    if(tags.length) out+=`    tags: ${JSON.stringify(tags)},\n`;
+    const mediaCaption=document.getElementById('f-media-caption')?.value.trim()||'';
+    if(mediaCaption) out+=`    mediaCaption: "${esc(mediaCaption)}",\n`;
+    out=out.replace(/,\\n$/,'\\n')+`  }`;
+    const output=document.getElementById('output');
+    if(!output) throw new Error('Entry output area is unavailable. Refresh the admin page and try again.');
+    output.value=out;
+    document.getElementById('output-wrap').style.display='block';
+    document.getElementById('content-preview').style.display='none';
+    saveDraft();
+    return out;
+  }
+
+  function onSecTypeChange(){
+    const t = document.getElementById('sec-select').value;
+    document.getElementById('sec-random-fields').style.display = t==='random' ? '' : 'none';
+    document.getElementById('sec-tried-fields').style.display  = t==='tried'   ? '' : 'none';
+    document.getElementById('sec-learned-fields').style.display= t==='learned' ? '' : 'none';
+  }
+  function generateSection(){
+    const t=document.getElementById('sec-select').value, media=journalMediaFields('section'); let out='';
+    if(t==='random')out=`  { type: "text", text: "${esc(document.getElementById('s-random-text').value.trim())}", date: "${new Date().toISOString().slice(0,10)}"`;
+    else if(t==='tried')out=`  {\n    title: "${esc(document.getElementById('s-tried-title').value)}",\n    date: "${esc(document.getElementById('s-tried-date').value)}",\n    outcome: "${document.getElementById('s-tried-outcome').value}",\n    expected: "${esc(document.getElementById('s-tried-expected').value)}",\n    actual: "${esc(document.getElementById('s-tried-actual').value)}",\n    learned: "${esc(document.getElementById('s-tried-learned').value)}"`;
+    else {const status=document.getElementById('s-learned-status').value;out=`  {\n    course: "${esc(document.getElementById('s-learned-course').value)}",\n    completedDate: ${status==='done'?`"${esc(document.getElementById('s-learned-done').value)}"`:'null'},\n    inProgress: ${status==='in'},\n    learned: "${esc(document.getElementById('s-learned-items').value)}",\n    usedFor: "${esc(document.getElementById('s-learned-used').value)}",\n    proofUrl: ""`;}
+    if(media.photos.length)out+=`,\n    photos: ${JSON.stringify(media.photos)}`; if(media.videos.length)out+=`,\n    videos: ${JSON.stringify(media.videos)}`; const cap=document.getElementById(t==='random'?'s-media-caption':'s-media-caption')?.value.trim()||''; if(cap)out+=`,\n    mediaCaption: "${esc(cap)}"`; out+=' }'; document.getElementById('output').value=out; document.getElementById('output-wrap').style.display='block';
+  }
+
+  function timelineNode(year, create=false){
+    let node=(window.JOURNEY_YEAR_DATA||[]).find(item=>String(item.year)===String(year));
+    if(!node&&create){node={year:String(year),entries:[]};window.JOURNEY_YEAR_DATA=window.JOURNEY_YEAR_DATA||[];window.JOURNEY_YEAR_DATA.push(node);}
+    return node;
+  }
+  function statsDraft(){return window._experienceStatsDraft||JSON.parse(JSON.stringify(window.EXPERIENCE_STATS_DATA||[]));}
+  function renderExperienceStats(){const el=document.getElementById('experience-stats-list');if(!el)return;window._experienceStatsDraft=statsDraft();el.innerHTML=window._experienceStatsDraft.slice().sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)).map((x,i)=>`<div class="port-list-item port-sortable"><span>${esc(x.label)} · ${esc(x.sublabel)} · Order ${x.order}</span><div class="port-list-actions"><button class="btn" type="button" onclick="editExperienceStat(${i})">Edit</button><button class="btn" type="button" onclick="moveExperienceStat(${i},-1)">↑</button><button class="btn" type="button" onclick="moveExperienceStat(${i},1)">↓</button><button class="btn" type="button" onclick="deleteExperienceStat(${i})">Delete</button></div></div>`).join('');}
+  function resetExperienceStatForm(){['p-stat-label','p-stat-sublabel'].forEach(id=>document.getElementById(id).value='');document.getElementById('p-stat-order').value=Math.max(1,statsDraft().length+1);window._experienceStatEdit=-1;}
+  function saveExperienceStat(){const label=document.getElementById('p-stat-label').value.trim(),sublabel=document.getElementById('p-stat-sublabel').value.trim();if(!label||!sublabel)return alert('Add both a label and sublabel.');const items=statsDraft(),order=Math.max(1,Number(document.getElementById('p-stat-order').value)||items.length+1),idx=Number.isInteger(window._experienceStatEdit)?window._experienceStatEdit:-1,item={label,sublabel,order};if(idx>=0)items[idx]=item;else items.push(item);items.sort((a,b)=>(a.order||0)-(b.order||0)).forEach((x,i)=>x.order=i+1);window._experienceStatsDraft=items;window._portCollectionDraft={type:'experience-stats',items:JSON.parse(JSON.stringify(items))};window._portCollectionOnly=true;window._isEditingPort=false;generatePortfolio();savePortfolioDraft();renderExperienceStats();resetExperienceStatForm();}
+  function editExperienceStat(i){const x=statsDraft()[i];if(!x)return;document.getElementById('p-stat-label').value=x.label;document.getElementById('p-stat-sublabel').value=x.sublabel;document.getElementById('p-stat-order').value=x.order;window._experienceStatEdit=i;}
+  function moveExperienceStat(i,d){const a=statsDraft().slice().sort((x,y)=>(x.order||0)-(y.order||0)),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];a.forEach((x,n)=>x.order=n+1);window._experienceStatsDraft=a;window._portCollectionDraft={type:'experience-stats',items:JSON.parse(JSON.stringify(a))};window._portCollectionOnly=true;generatePortfolio();savePortfolioDraft();renderExperienceStats();}
+  function deleteExperienceStat(i){const a=statsDraft().slice().sort((x,y)=>(x.order||0)-(y.order||0));a.splice(i,1);a.forEach((x,n)=>x.order=n+1);window._experienceStatsDraft=a;window._portCollectionDraft={type:'experience-stats',items:JSON.parse(JSON.stringify(a))};window._portCollectionOnly=true;generatePortfolio();savePortfolioDraft();renderExperienceStats();}
+  function currentPortList(){
+    const t=document.getElementById('port-select').value;
+    if(t==='journey')return window.JOURNEY_DATA||[];
+    if(t==='experience')return window.EXPERIENCE_DATA||[];
+    if(t==='experience-stats')return statsDraft();
+    if(t==='skills')return window.SKILLS_DATA||[];
+    if(t==='credentials')return window.CREDENTIALS_DATA?.[document.getElementById('p-c-folio').value]||[];
+    if(t==='automation')return window.AUTOMATION_PROJECTS||[];
+    if(t==='focus')return window.FOCUS_DATA?.items||[];
+    if(t==='timeline')return timelineNode(document.getElementById('p-t-year').value)?.entries||[];
+    return [];
+  }
+  function updateFocusProgressLabel(){const slider=document.getElementById('p-f-progress'),label=document.getElementById('p-f-progress-value');if(slider&&label)label.textContent=slider.value+'%';}
+  function toggleFocusProgress(){const enabled=document.getElementById('p-f-progress-enabled')?.checked,slider=document.getElementById('p-f-progress');if(slider)slider.disabled=!enabled;updateFocusProgressLabel();}
+  function savePortCollectionDraft(type,items){
+    window._portCollectionDraft={type,items:JSON.parse(JSON.stringify(items)),window:type==='focus'?document.getElementById('p-f-window').value.trim():undefined};
+    window._portCollectionOnly=true;window._isEditingPort=false;window._isDeletingPort=false;window._portEditIdx=undefined;
+    generatePortfolio();savePortfolioDraft();populatePortList();
+    setCmsStatus('Collection change saved as a local draft. Preview it, then use the existing backup-first Publish flow when ready.','info');
+  }
+  function movePortItem(idx,direction){
+    const type=document.getElementById('port-select').value,items=currentPortList();
+    if(!['experience','focus','experience-stats'].includes(type)||idx+direction<0||idx+direction>=items.length)return;
+    [items[idx],items[idx+direction]]=[items[idx+direction],items[idx]];savePortCollectionDraft(type,items);
+  }
+  function newPortfolioItem(type){
+    window._isEditingPort=false;window._isDeletingPort=false;window._portEditIdx=undefined;window._portCollectionOnly=false;document.getElementById('btn-generate').textContent='Generate Preview';
+    if(type==='experience'){
+      ['p-e-role','p-e-org','p-e-date','p-e-duration','p-e-category','p-e-desc','p-e-details','p-e-highlight','p-e-skills'].forEach(id=>document.getElementById(id).value='');document.getElementById('p-e-status').value='Completed';document.getElementById('p-e-accent').value='#60A5FA';setPortfolioImageFields('','');
+    }else if(type==='focus'){
+      ['p-f-label','p-f-subtitle','p-f-timeline','p-f-desc','p-f-next','p-f-progress-label'].forEach(id=>document.getElementById(id).value='');document.getElementById('p-f-window').value=window.FOCUS_DATA?.window||'2026 – 2027';document.getElementById('p-f-status').value='Active';document.getElementById('p-f-accent').value='blue';document.getElementById('p-f-progress-enabled').checked=false;document.getElementById('p-f-progress').value=0;toggleFocusProgress();
+    }
+  }
+  function duplicatePortItem(idx){
+    const type=document.getElementById('port-select').value,items=currentPortList(),original=items[idx];
+    if(!['experience','focus','experience-stats'].includes(type)||!original)return;
+    const copy=JSON.parse(JSON.stringify(original)),base=String(copy.id||copy.role||copy.label||'item').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'item';
+    copy.id=`${base}-copy-${Date.now().toString(36)}`;items.splice(idx+1,0,copy);savePortCollectionDraft(type,items);
+  }
+  function onPortTypeChange() {
+    const t=document.getElementById('port-select').value;
+    ['journey','experience','credentials','skills','automation','focus','timeline'].forEach(type=>{const el=document.getElementById('port-'+type+'-fields');if(el)el.style.display=t===type?'':'none';});
+    window._isEditingPort=false;window._portEditIdx=undefined;window._isDeletingPort=false;
+    if(t==='experience')renderExperienceStats();
+    if(t==='focus'){document.getElementById('p-f-window').value=window.FOCUS_DATA?.window||'2026 – 2027';document.getElementById('p-f-progress-enabled').checked=false;document.getElementById('p-f-progress').value=0;toggleFocusProgress();}
+    uploadedPortfolioFilename=null;
+    if(!window._isEditingPort){setPortfolioImageFields('', '');window._portJourneyImages=[];renderJourneyImages();}
+    populatePortList();
+  }
+  function onPortSubtargetChange(){
+    window._isEditingPort=false;window._portEditIdx=undefined;window._isDeletingPort=false;
+    const type=document.getElementById('port-select').value;
+    const ids=type==='credentials'?['p-c-title','p-c-status','p-c-issuer','p-c-desc','p-c-img','p-c-verify','p-c-skills']:type==='timeline'?['p-t-category','p-t-title','p-t-text','p-t-image-alt']:[];
+    ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+    if(type==='timeline'||type==='credentials')setPortfolioImageFields('', '');
+    populatePortList();
+  }
+  function populatePortList() {
+    const list=document.getElementById('port-list'),wrap=document.getElementById('port-list-wrap'),items=currentPortList();
+    list.replaceChildren();
+    if(!items.length){wrap.style.display='none';return;}
+    wrap.style.display='block';
+    items.forEach((item,idx)=>{
+      const sortable=['experience','focus'].includes(document.getElementById('port-select').value);
+      const row=document.createElement('div');row.className='port-list-item'+(sortable?' port-sortable':'');
+      const label=document.createElement('span');
+      label.textContent=String(item.title||item.role||item.label||item.category||item.course||('Item '+(idx+1)));
+      const actions=document.createElement('div');actions.className='port-list-actions';
+      const edit=document.createElement('button');edit.type='button';edit.className='btn';edit.textContent='Edit';edit.setAttribute('aria-label','Edit '+label.textContent);edit.addEventListener('click',()=>loadPortItem(idx));
+      if(sortable){const duplicate=document.createElement('button');duplicate.type='button';duplicate.className='btn';duplicate.textContent='Duplicate';duplicate.setAttribute('aria-label','Duplicate '+label.textContent);duplicate.addEventListener('click',()=>duplicatePortItem(idx));
+        const up=document.createElement('button');up.type='button';up.className='btn';up.textContent='↑';up.setAttribute('aria-label','Move '+label.textContent+' up');up.disabled=idx===0;up.addEventListener('click',()=>movePortItem(idx,-1));
+        const down=document.createElement('button');down.type='button';down.className='btn';down.textContent='↓';down.setAttribute('aria-label','Move '+label.textContent+' down');down.disabled=idx===items.length-1;down.addEventListener('click',()=>movePortItem(idx,1));actions.append(duplicate,up,down);}
+      const del=document.createElement('button');del.type='button';del.className='btn';del.style.cssText='background:#8b0000;border-color:#8b0000';del.textContent='Delete';del.setAttribute('aria-label','Delete '+label.textContent);del.addEventListener('click',()=>deletePortItem(idx));
+      actions.append(edit,del);row.append(label,actions);list.appendChild(row);
+    });
+  }
+  function renderJourneyImages(images){
+    const box=document.getElementById('p-j-images');if(!box)return;
+    if(Array.isArray(images))window._portJourneyImages=images.map(image=>({src:String(image?.src||''),alt:String(image?.alt||'')}));
+    const current=window._portJourneyImages||[];box.replaceChildren();
+    current.forEach((image,index)=>{
+      const row=document.createElement('div');row.className='port-image-row';
+      const sourceWrap=document.createElement('div'),altWrap=document.createElement('div');
+      const sourceLabel=document.createElement('label'),altLabel=document.createElement('label');
+      sourceLabel.textContent='Image URL / filename';altLabel.textContent='Alt text';
+      const sourceInput=document.createElement('input'),altInput=document.createElement('input');
+      sourceInput.type=altInput.type='text';sourceInput.dataset.jSrc=String(index);altInput.dataset.jAlt=String(index);
+      sourceInput.value=image.src;altInput.value=image.alt;
+      sourceWrap.append(sourceLabel,sourceInput);altWrap.append(altLabel,altInput);
+      const remove=document.createElement('button');remove.type='button';remove.className='btn';remove.dataset.jRemove=String(index);remove.textContent='Remove';
+      row.append(sourceWrap,altWrap,remove);
+      row.querySelector('[data-j-src]').addEventListener('input',event=>{window._portJourneyImages[index].src=event.target.value;});
+      row.querySelector('[data-j-alt]').addEventListener('input',event=>{window._portJourneyImages[index].alt=event.target.value;});
+      row.querySelector('[data-j-remove]').addEventListener('click',()=>{window._portJourneyImages.splice(index,1);renderJourneyImages();});
+      box.appendChild(row);
+    });
+  }
+  function addJourneyImageRow(image={src:'',alt:''}){window._portJourneyImages=window._portJourneyImages||[];window._portJourneyImages.push({src:image.src||'',alt:image.alt||''});renderJourneyImages();}
+  function loadPortItem(idx) {
+    const t=document.getElementById('port-select').value;let item=currentPortList()[idx];if(!item)return;
+    if(t==='journey'){document.getElementById('p-j-title').value=item.title||'';document.getElementById('p-j-date').value=item.date||'';document.getElementById('p-j-text').value=(item.paragraphs||[]).join('\n');renderJourneyImages(item.images||[]);setPortfolioImageFields('', '');}
+    else if(t==='experience'){document.getElementById('p-e-role').value=item.role||item.title||'';document.getElementById('p-e-org').value=item.org||item.organization||'';document.getElementById('p-e-date').value=item.date||item.dateRange||'';document.getElementById('p-e-duration').value=item.duration||'';document.getElementById('p-e-status').value=item.status||'Completed';document.getElementById('p-e-category').value=item.category||'';document.getElementById('p-e-desc').value=item.summary||item.desc||'';document.getElementById('p-e-details').value=item.details||item.expandedDetails||'';document.getElementById('p-e-accent').value=/^#[0-9a-f]{6}$/i.test(item.accent||'')?item.accent:'#60A5FA';document.getElementById('p-e-highlight').value=item.highlight||'';document.getElementById('p-e-skills').value=(item.skills||item.tags||[]).join(', ');setPortfolioImageFields(item.image||'',item.imageAlt||'');}
+    else if(t==='skills'){document.getElementById('p-s-title').value=item.title||'';document.getElementById('p-s-level').value=item.level||'';document.getElementById('p-s-desc').value=item.desc||'';setPortfolioImageFields(item.image||'',item.imageAlt||'');}
+    else if(t==='credentials'){const folio=document.getElementById('p-c-folio').value;document.getElementById('p-c-title').value=item.title||'';document.getElementById('p-c-status').value=item.status||'';document.getElementById('p-c-issuer').value=item.issuer||'';document.getElementById('p-c-desc').value=item.desc||'';document.getElementById('p-c-img').value=item.certImg||'';document.getElementById('p-c-verify').value=item.verifyUrl||'';document.getElementById('p-c-skills').value=(item.skills||[]).join(', ');setPortfolioImageFields(item.certImg||'',item.certAlt||'');}
+    else if(t==='automation'){document.getElementById('p-a-title').value=item.title||'';document.getElementById('p-a-status').value=item.status||'';document.getElementById('p-a-trigger').value=item.trigger||'';document.getElementById('p-a-process').value=item.process||'';document.getElementById('p-a-output').value=item.output||'';document.getElementById('p-a-problem').value=item.problem||'';document.getElementById('p-a-impact').value=item.impact||'';document.getElementById('p-a-impact-note').value=item.impactNote||'';document.getElementById('p-a-tools').value=(item.tools||[]).join(', ');document.getElementById('p-a-demo').value=item.demoUrl||'';document.getElementById('p-a-repo').value=item.repoUrl||'';document.getElementById('p-a-screenshot-alt').value=item.screenshotAlt||'';setPortfolioImageFields(item.screenshot||'',item.screenshotAlt||'');}
+    else if(t==='experience')renderExperienceStats();
+    if(t==='focus'){document.getElementById('p-f-window').value=window.FOCUS_DATA?.window||'';document.getElementById('p-f-label').value=item.label||item.title||'';document.getElementById('p-f-subtitle').value=item.subtitle||'';document.getElementById('p-f-status').value=item.status||'Active';document.getElementById('p-f-timeline').value=item.timeline||item.window||'';document.getElementById('p-f-desc').value=item.desc||item.description||'';document.getElementById('p-f-next').value=item.nextMilestone||'';document.getElementById('p-f-progress-label').value=item.progressLabel||'';document.getElementById('p-f-accent').value=['blue','violet','amber','teal'].includes(item.accent)?item.accent:'blue';const numeric=item.progress!==null&&item.progress!==undefined&&item.progress!==''&&Number.isFinite(Number(item.progress));document.getElementById('p-f-progress-enabled').checked=numeric;document.getElementById('p-f-progress').value=numeric?Math.max(0,Math.min(100,Number(item.progress))):0;toggleFocusProgress();}
+    else if(t==='timeline'){document.getElementById('p-t-category').value=item.category||'';document.getElementById('p-t-title').value=item.title||'';document.getElementById('p-t-text').value=item.text||'';setPortfolioImageFields(item.image||'',item.imageAlt||'');document.getElementById('p-t-image-alt').value=item.imageAlt||'';}
+    window._portCollectionOnly=false;window._portEditIdx=idx;window._isEditingPort=true;document.getElementById('btn-generate').textContent='Update & Generate';
+  }
+  function deletePortItem(idx) {
+    const item=currentPortList()[idx],title=String(item?.title||item?.role||item?.label||item?.category||'this item');
+    if(!confirm(`Delete “${title}”? The change will be published only through the shared backup-first GitHub flow.`))return;
+    const type=document.getElementById('port-select').value;
+    if(['experience','focus','experience-stats'].includes(type)){const items=currentPortList();items.splice(idx,1);savePortCollectionDraft(type,items);return;}
+    window._portDeleteIdx=idx;window._isDeletingPort=true;window._isEditingPort=false;document.getElementById('output').value='null';publishToGitHub();
+  }
+  function generatePortfolio() {
+    const t=document.getElementById('port-select').value;let item={};
+    if(window._portCollectionOnly&&['experience','focus','experience-stats'].includes(t))item={_portfolioCollectionOnly:true};
+    else if(t==='experience'){
+      const old=window._isEditingPort?currentPortList()[window._portEditIdx]:null,role=document.getElementById('p-e-role').value.trim(),base=role.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'experience';
+      item={...(old||{}),id:old?.id||`${base}-${Date.now().toString(36)}`,role,org:document.getElementById('p-e-org').value.trim(),date:document.getElementById('p-e-date').value.trim(),duration:document.getElementById('p-e-duration').value.trim(),status:document.getElementById('p-e-status').value,category:document.getElementById('p-e-category').value.trim(),desc:document.getElementById('p-e-desc').value.trim(),summary:document.getElementById('p-e-desc').value.trim(),details:document.getElementById('p-e-details').value.trim(),accent:document.getElementById('p-e-accent').value,highlight:document.getElementById('p-e-highlight').value.trim(),skills:document.getElementById('p-e-skills').value.split(',').map(s=>s.trim()).filter(Boolean)};
+      const image=portfolioImageSrc();if(image){item.image=image;item.imageAlt=document.getElementById('p-image-alt').value.trim();}
+    }
+    else if(t==='focus'){
+      const old=window._isEditingPort?currentPortList()[window._portEditIdx]:null,label=document.getElementById('p-f-label').value.trim(),progress=document.getElementById('p-f-progress-enabled').checked?Number(document.getElementById('p-f-progress').value):null,progressLabel=document.getElementById('p-f-progress-label').value.trim();
+      item={...(old||{}),id:old?.id||label.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||`focus-${Date.now().toString(36)}`,_focusWindow:document.getElementById('p-f-window').value.trim(),label,subtitle:document.getElementById('p-f-subtitle').value.trim(),status:document.getElementById('p-f-status').value,progress,progressLabel:progressLabel||(progress===null?'Progress is not expressed as a percentage':`${progress}% complete`),timeline:document.getElementById('p-f-timeline').value.trim(),desc:document.getElementById('p-f-desc').value.trim(),nextMilestone:document.getElementById('p-f-next').value.trim(),accent:document.getElementById('p-f-accent').value};
+    }
+    else if(t==='journey'){
+      const images=(window._portJourneyImages||[]).map(image=>({src:String(image.src||'').trim(),alt:String(image.alt||'').trim()})).filter(image=>image.src);
+      item={title:document.getElementById('p-j-title').value.trim(),date:document.getElementById('p-j-date').value.trim(),paragraphs:document.getElementById('p-j-text').value.split(/\n+/).map(s=>s.trim()).filter(Boolean)};if(images.length)item.images=images;
+    }else if(t==='credentials'){
+      item={title:document.getElementById('p-c-title').value.trim(),status:document.getElementById('p-c-status').value.trim(),issuer:document.getElementById('p-c-issuer').value.trim(),desc:document.getElementById('p-c-desc').value.trim()};const image=portfolioImageSrc()||document.getElementById('p-c-img').value.trim();if(image){item.certImg=image;item.certAlt=document.getElementById('p-image-alt').value.trim()||item.title+' certificate';}const verify=document.getElementById('p-c-verify').value.trim();if(verify)item.verifyUrl=verify;const skills=document.getElementById('p-c-skills').value.split(',').map(s=>s.trim()).filter(Boolean);if(skills.length)item.skills=skills;
+    }else if(t==='skills'){
+      item={title:document.getElementById('p-s-title').value.trim(),level:document.getElementById('p-s-level').value.trim(),desc:document.getElementById('p-s-desc').value.trim()};const image=portfolioImageSrc();if(image){item.image=image;item.imageAlt=document.getElementById('p-image-alt').value.trim();}
+    }else if(t==='automation'){
+      const old=currentPortList()[window._portEditIdx];const screenshot=window._portRemoveImage?'':(portfolioImageSrc()||old?.screenshot||'');
+      item={id:old?.id||document.getElementById('p-a-title').value.trim().toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||`automation-${Date.now()}`,title:document.getElementById('p-a-title').value.trim(),status:document.getElementById('p-a-status').value.trim(),trigger:document.getElementById('p-a-trigger').value.trim(),process:document.getElementById('p-a-process').value.trim(),output:document.getElementById('p-a-output').value.trim(),problem:document.getElementById('p-a-problem').value.trim(),impact:document.getElementById('p-a-impact').value.trim(),impactNote:document.getElementById('p-a-impact-note').value.trim(),tools:document.getElementById('p-a-tools').value.split(',').map(s=>s.trim()).filter(Boolean),demoUrl:document.getElementById('p-a-demo').value.trim(),repoUrl:document.getElementById('p-a-repo').value.trim(),screenshot,screenshotAlt:document.getElementById('p-a-screenshot-alt').value.trim()};
+    }else if(t==='timeline'){
+      item={category:document.getElementById('p-t-category').value.trim(),title:document.getElementById('p-t-title').value.trim(),text:document.getElementById('p-t-text').value.trim()};const image=portfolioImageSrc();if(image){item.image=image;item.imageAlt=(document.getElementById('p-t-image-alt').value||document.getElementById('p-image-alt').value).trim();}
+    }
+    document.getElementById('output').value=JSON.stringify(item,null,2);document.getElementById('output-wrap').style.display='block';document.getElementById('content-preview').style.display='none';return document.getElementById('output').value;
+  }
+
+  function populateEditSelect(filter){
+    const sel = document.getElementById('edit-select'); sel.innerHTML = '';
+    const f = (filter||'').trim().toLowerCase();
+    (window.UNFILTERED_ENTRIES || []).slice().reverse().forEach(e=>{
+      if(f && String(e.day) !== f && String(e.date||'').toLowerCase() !== f) return;
+      const o=document.createElement('option'); o.value=e.day;
+      o.textContent=`Day ${String(e.day).padStart(2,'0')} — ${e.date||'No date'} — ${String(e.journal||'').replace(/\s+/g,' ').slice(0,40)}${String(e.journal||'').length>40?'…':''}`;
+      sel.appendChild(o);
+    });
+    if(!sel.options.length) sel.innerHTML='<option disabled>No entries match your search</option>';
+  }
+  function filterEditList(){ populateEditSelect(document.getElementById('edit-search').value); }
+  function clearEditSearch(){ document.getElementById('edit-search').value=''; populateEditSelect(); }
+  function editMediaItems(e){
+    const out=[];
+    (e.photos||[]).forEach(x=>{if(x&&x.src)out.push({src:x.src,type:'image',caption:x.caption||''});});
+    (e.videos||[]).forEach(x=>{const v=typeof x==='string'?{src:x}:x;if(v&&v.src)out.push({src:v.src,type:'video',caption:v.caption||''});});
+    return out.slice(0,8);
+  }
+  function renderEditMedia(){
+    const box=document.getElementById('e-media-list'); if(!box)return;
+    box.innerHTML='';
+    (window._editMedia||[]).forEach((m,i)=>{
+      const item=document.createElement('div'); item.className='edit-media-item';
+      item.innerHTML=(m.type==='video'?`<video muted preload="metadata" src="${esc(resolveMediaSrc(m.src))}"></video>`:`<img src="${esc(resolveMediaSrc(m.src))}" alt="Editable scrapbook media">`)+
+        `<input type="text" data-cap="${i}" value="${esc(m.caption||'')}" placeholder="Caption (optional)">`+
+        `<button type="button" class="btn edit-media-remove" data-remove="${i}">Remove this ${m.type}</button>`;
+      item.querySelector('[data-cap]').addEventListener('input',ev=>{window._editMedia[i].caption=ev.target.value;});
+      item.querySelector('[data-remove]').addEventListener('click',()=>{window._editMedia.splice(i,1);renderEditMedia();});
+      box.appendChild(item);
+    });
+  }
+  async function onEditMediaPicked(input,type){
+    const files=[...(input.files||[])];
+    if((window._editMedia||[]).length+files.length>8){alert('Maximum 8 total media items per entry.');input.value='';return;}
+    if(!files.length)return;
+    const status=document.getElementById('e-media-status'); status.className='upload-status'; status.textContent='Preparing media…';
+    try{
+      for(const file of files){
+        if(type==='video' && file.size>60*1024*1024) throw new Error(`${file.name} is over 60 MB.`);
+        const data=type==='image'?await compressImage(file):await fileToDataUrl(file);
+        const ext=type==='image'?(file.type==='image/png'?'png':'webp'):(file.name.split('.').pop()||'mp4').toLowerCase();
+        const filename=`media/journal-${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+        const token=getGithubToken();
+        if(token) await uploadImageToGitHub(token,filename,data);
+        window._editMedia.push({src:token?filename:data,type,caption:'',name:file.name});
+      }
+      renderEditMedia(); status.className='upload-status ok'; status.textContent=getGithubToken()?'✅ Media uploaded to GitHub and added to this entry.':'Media ready. Add the GitHub token before publishing.';
+    }catch(e){status.className='upload-status err';status.textContent='❌ '+e.message;}
+    finally{input.value='';}
+  }
+  window._editThumbnail={src:'',caption:'',data:'',uploaded:false,removed:false};
+  function renderEditThumbnail(){
+    const s=window._editThumbnail||{}, wrap=document.getElementById('e-thumb-wrap'), img=document.getElementById('e-thumb-preview'), meta=document.getElementById('e-thumb-meta'); if(!wrap||!img)return;
+    const src=s.data||s.src||''; if(src && !s.removed){img.src=src.startsWith('data:')?src:resolveMediaSrc(src); meta.textContent=s.src||'New thumbnail preview'; wrap.style.display='flex';} else {img.removeAttribute('src'); meta.textContent='No thumbnail selected'; wrap.style.display='none';}
+  }
+  async function onEditThumbnailPicked(input){
+    const file=input.files&&input.files[0]; if(!file)return; const status=document.getElementById('e-thumb-status'); status.className='upload-status'; status.textContent='Preparing thumbnail…';
+    try{
+      const data=await compressImage(file), ext=file.type==='image/png'?'png':'webp', filename=`photos/day${String(document.getElementById('e-day').value||'').padStart(2,'0')}-${Date.now()}.${ext}`, token=getGithubToken();
+      if(token){status.textContent='Uploading thumbnail…';await uploadImageToGitHub(token,filename,data);}
+      window._editThumbnail={src:filename,caption:(window._editThumbnail?.caption||''),data,uploaded:!!token,removed:false}; renderEditThumbnail(); status.className='upload-status ok'; status.textContent=token?'✅ Thumbnail uploaded and ready':'Thumbnail ready. Add the GitHub token before publishing.';
+    }catch(e){status.className='upload-status err';status.textContent='❌ Thumbnail upload failed: '+e.message;} finally{input.value='';}
+  }
+  function removeEditThumbnail(){window._editThumbnail={src:'',caption:'',data:'',uploaded:false,removed:true};renderEditThumbnail();const s=document.getElementById('e-thumb-status');if(s){s.className='upload-status';s.textContent='Thumbnail removed from this draft. Click Publish to save the removal.';}}
+
+  function loadEntryForEdit(){
+    const dayNum=parseInt(document.getElementById('edit-select').value); loadEntryFromData(dayNum);
+  }
+  function loadEntryFromData(dayNum){
+    const e=(window.UNFILTERED_ENTRIES||[]).find(x=>x.day===dayNum); if(!e)return alert('Not found');
+    document.getElementById('edit-entry-form').style.display='block';
+    document.getElementById('e-day').value=e.day||''; document.getElementById('e-date').value=e.date||'';
+    document.getElementById('e-journal').value=e.journal||''; document.getElementById('e-discipline').value=e.discipline??e.dailyDiscipline??0;
+    window._editMode=e; window._isEditingExisting=true; window._editMedia=editMediaItems(e); const thumb=e.photo&&typeof e.photo==='object'?e.photo:null; window._editThumbnail={src:thumb?.src||'',caption:thumb?.caption||'',data:'',uploaded:true,removed:!thumb}; renderEditThumbnail(); renderEditMedia();
+    currentMode='entry'; setCmsStatus(`Editing Day ${e.day} in this tab. Changes are local until you publish.`, 'info'); updatePublishButtons();
+  }
+  function cancelEditEntry(){window._isEditingExisting=false;window._editMode=null;window._editMedia=[];window._editThumbnail={src:'',caption:'',data:'',uploaded:false,removed:false};document.getElementById('edit-entry-form').style.display='none';setCmsStatus('Past-entry edit cancelled.','info');}
+  function deleteEntryForEdit(){
+    const dayNum=parseInt(document.getElementById('edit-select').value), e=(window.UNFILTERED_ENTRIES||[]).find(x=>x.day===dayNum); if(!e)return alert('No entry selected.');
+    if(!confirm(`Delete Day ${String(e.day).padStart(2,'0')} — ${e.date} permanently? A protected backup will be created first.`))return;
+    currentMode='entry';window._isDeletingExisting=true;window._deleteMode=e;setCmsStatus(`Ready to delete Day ${e.day}. Click Publish to GitHub to confirm.`,'info');updatePublishButtons();
+  }
+  function buildEditPayload(){
+    if(!window._editMode)return alert('Load an entry first.');
+    const day=Math.max(1,parseInt(document.getElementById('e-day').value)||window._editMode.day);
+    const date=document.getElementById('e-date').value||window._editMode.date||'';
+    const media=(window._editMedia||[]).filter(m=>m&&m.src).map(m=>({src:m.src,caption:(m.caption||'').trim()}));
+    const photos=media.filter(m=>m.type==='image'), videos=media.filter(m=>m.type==='video');
+    const thumb=window._editThumbnail||{}, legacyPhoto=thumb.removed?null:(thumb.src?{src:thumb.src,caption:thumb.caption||''}:null);
+    window._editPayload={day,date,journal:document.getElementById('e-journal').value,discipline:Math.max(0,Math.min(100,parseInt(document.getElementById('e-discipline').value)||0)),photo:legacyPhoto,photos,videos,mediaCaption:''};
+    document.getElementById('output').value=JSON.stringify(window._editPayload,null,2);
+    return window._editPayload;
+  }
+  function prepareEditPublish(){
+    buildEditPayload();
+    // Keep the existing publish pipeline, but make it consume the in-place editor payload.
+    window._isEditingExisting=true; currentMode='entry'; publishToGitHub();
+  }
+  function saveEditDraft(){
+    if(!window._editMode)return alert('Load an entry first.');
+    localStorage.setItem('uy_edit_draft',JSON.stringify({day:document.getElementById('e-day').value,date:document.getElementById('e-date').value,journal:document.getElementById('e-journal').value,discipline:document.getElementById('e-discipline').value,media:window._editMedia||[]}));
+    setCmsStatus('Edit draft saved on this device.','ok');
+  }
+  // ---- Safe serialization helpers for publishToGitHub ----
+  // Indent a JS value (object/array/primitive) as a formatted string
+  function pretty(v, depth){
+    depth = depth || 0;
+    const pad = '  '.repeat(depth), pad2 = '  '.repeat(depth + 1);
+    if(v === null || v === undefined) return 'null';
+    if(typeof v === 'string') return JSON.stringify(v);
+    if(typeof v === 'number' || typeof v === 'boolean') return JSON.stringify(v);
+    if(Array.isArray(v)) {
+      if(!v.length) return '[]';
+      return '[\n' + v.map(x => pad2 + pretty(x, depth + 1)).join(',\n') + '\n' + pad + ']';
+    }
+    const keys = Object.keys(v);
+    if(!keys.length) return '{}';
+    return '{\n' + keys.map(k => pad2 + k + ': ' + pretty(v[k], depth + 1)).join(',\n') + '\n' + pad + '}';
+  }
+  function serializeVar(varName, val, prefix){
+    return prefix + pretty(val, 0) + ';\nwindow.' + varName + ' = ' + varName + ';';
+  }
+  function portSelectToVar(pt){
+    if(pt==='journey')return 'JOURNEY_DATA';if(pt==='experience')return 'EXPERIENCE_DATA';if(pt==='skills')return 'SKILLS_DATA';if(pt==='automation')return 'AUTOMATION_PROJECTS';if(pt==='focus')return 'FOCUS_DATA';if(pt==='timeline')return 'JOURNEY_YEAR_DATA';return `CREDENTIALS_DATA.${document.getElementById('p-c-folio').value}`;
+  }
+
+  function runContentCheck(){
+    const issues = [];
+    if(currentMode==='entry'){
+      if(!document.getElementById('f-date').value) issues.push('Date is missing.');
+      if(!document.getElementById('f-journal').value.trim()) issues.push('Journal text is missing.');
+      const discipline = Number(document.getElementById('f-discipline').value);
+      if(!Number.isFinite(discipline) || discipline < 0 || discipline > 100) issues.push('Daily discipline must be between 0 and 100.');
+    } else if(currentMode==='section'){
+      const type = document.getElementById('sec-select').value;
+      const required = type==='random' ? ['s-random-text'] : type==='tried' ? ['s-tried-title','s-tried-learned'] : ['s-learned-course','s-learned-items'];
+      required.forEach(id=>{ if(!document.getElementById(id)?.value.trim()) issues.push(`${id.replace(/^s-/,'').replaceAll('-',' ')} is missing.`); });
+    } else if(currentMode==='portfolio'){
+      const type = document.getElementById('port-select').value;
+      if(type==='experience'&&!window._portCollectionOnly){[['p-e-role','Role title'],['p-e-org','Organization'],['p-e-date','Date range'],['p-e-desc','Short description']].forEach(([id,name])=>{if(!document.getElementById(id).value.trim())issues.push(name+' is required.');});}
+      else if(type==='focus'&&!window._portCollectionOnly){[['p-f-label','Track title'],['p-f-window','Roadmap window'],['p-f-desc','Description']].forEach(([id,name])=>{if(!document.getElementById(id).value.trim())issues.push(name+' is required.');});if(document.getElementById('p-f-progress-enabled').checked){const progress=Number(document.getElementById('p-f-progress').value);if(!Number.isInteger(progress)||progress<0||progress>100)issues.push('Progress must be a whole number from 0 to 100.');}}
+      else if(!window._portCollectionOnly){const titleId = type==='journey' ? 'p-j-title' : type==='skills' ? 'p-s-title' : type==='credentials' ? 'p-c-title' : type==='automation' ? 'p-a-title' : type==='timeline' ? 'p-t-title' : 'p-f-label';if(document.getElementById(titleId) && !document.getElementById(titleId).value.trim()) issues.push('Primary title is missing.');}
+      if(document.getElementById('p-image-src')?.value.trim() && !document.getElementById('p-image-alt')?.value.trim()) issues.push('Uploaded image alt text is missing.');
+    } else if(currentMode==='voice'){
+      try{validateVoiceDemos(voiceDemosDraft);}catch(error){issues.push(error.message);}
+    }
+    if(issues.length){ setCmsStatus(issues.join(' '), 'error'); return false; }
+    setCmsStatus('No blocking content issues found. You can preview or generate safely.', 'ok'); return true;
+  }
+
+  function setCmsStatus(message, type='info'){
+    const el = document.getElementById('cms-status');
+    if(!el) return;
+    el.innerHTML = `<strong>${type==='ok' ? 'CMS ready:' : type==='error' ? 'CMS stopped:' : 'CMS safety:'}</strong> ${message}`;
+    el.style.borderColor = type==='ok' ? 'rgba(126,231,135,.35)' : type==='error' ? 'rgba(226,85,123,.45)' : 'rgba(255,255,255,.12)';
+  }
+  function renderPublishHistory(){
+    const el = document.getElementById('publish-history'); if(!el) return;
+    try{
+      const items = JSON.parse(localStorage.getItem('uy_publish_history') || '[]');
+      el.innerHTML = items.length ? '<b>Recent safe publishes / rollback points</b><br>' + items.slice(0,8).map((x,i) => `${new Date(x.at).toLocaleString()} · ${x.file} · <a href="${x.backupUrl || '#'}" target="_blank" rel="noopener">backup</a>${x.commitUrl ? ` · <a href="${x.commitUrl}" target="_blank" rel="noopener">commit</a>` : ''} · <button class="btn secondary" style="padding:3px 7px;font-size:.65rem;" type="button" onclick="rollbackPublish(${i})">Rollback</button>`).join('<br>') : '';
+    }catch(e){ el.textContent = ''; }
+  }
+  function recordPublish(item){
+    const items = JSON.parse(localStorage.getItem('uy_publish_history') || '[]');
+    items.unshift(item); localStorage.setItem('uy_publish_history', JSON.stringify(items.slice(0,12))); renderPublishHistory();
+  }
+  async function backupGithubFile(token, filename, content, sha){
+    const stamp = new Date().toISOString().replace(/[:.]/g,'-');
+    const backupPath = `backups/${stamp}-${filename}`;
+    const backupUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${backupPath}`;
+    const res = await fetch(backupUrl, { method:'PUT', headers:{'Authorization':`token ${token}`,'Content-Type':'application/json'}, body:JSON.stringify({message:`Backup ${filename} before publish`,content:content.replace(/\s/g,'')}) });
+    if(!res.ok){ const detail = await res.json().catch(()=>({})); throw new Error(`Backup failed: ${detail.message || res.status}. Publish cancelled.`); }
+    const data = await res.json();
+    return { path: backupPath, url: data.content?.html_url || `https://github.com/${GITHUB_REPO}/blob/main/${backupPath}` };
+  }
+
+  function parseGeneratedValue(raw){
+    const text=String(raw||'').trim();
+    if(!text) throw new Error('Nothing to publish. Please check the entry fields and click Publish again.');
+    try { return JSON.parse(text); } catch(_) {}
+    try { return Function('"use strict"; return ('+text+');')(); }
+    catch(e) { throw new Error('Generated entry code is invalid: '+e.message+'. Please click Generate Code again, then publish.'); }
+  }
+  function parseEntriesSource(raw){
+    try {
+      const scope={};
+      const value=Function('window', String(raw)+'\nreturn window.UNFILTERED_ENTRIES;')(scope);
+      if(!Array.isArray(value)) throw new Error('UNFILTERED_ENTRIES is not an array');
+      return value;
+    } catch(e) {
+      throw new Error('Could not safely read the latest journal data: '+e.message);
+    }
+  }
+  function parseVoiceDemosSource(raw){
+    try{
+      const scope={};
+      const value=Function('window',String(raw)+'\nreturn window.voiceDemos;')(scope);
+      if(!Array.isArray(value))throw new Error('voiceDemos is not an array');
+      return value;
+    }catch(error){throw new Error('Could not read voice demos from the latest GitHub entries file: '+error.message);}
+  }
+  function parseAutomationProjectsSource(raw){
+    try{
+      const scope={};
+      const value=Function('window',String(raw)+'\nreturn window.AUTOMATION_PROJECTS || [];')(scope);
+      if(!Array.isArray(value))throw new Error('AUTOMATION_PROJECTS is not an array');
+      return value;
+    }catch(error){throw new Error('Could not preserve automation projects from the latest GitHub entries file: '+error.message);}
+  }
+  async function githubJson(token, path, options={}){
+    const res=await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${path}`,{headers:{'Authorization':`token ${token}`,'Accept':'application/vnd.github+json'},...options});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(data.message||`GitHub request failed (${res.status})`);
+    return data;
+  }
+  async function appendAuditLog(token, event){
+    try{
+      let current={entries:[]};
+      try{const f=await githubJson(token,'publish-audit.json'); current=JSON.parse(decodeURIComponent(escape(atob((f.content||'').replace(/\s/g,''))))||'{"entries":[]}'); current.sha=f.sha;}catch(_){}
+      current.entries=Array.isArray(current.entries)?current.entries:[]; current.entries.unshift(event); current.entries=current.entries.slice(0,100);
+      const payload={message:`Audit ${event.action} ${event.file}`,content:btoa(unescape(encodeURIComponent(JSON.stringify({entries:current.entries},null,2)+'\n')))}; if(current.sha)payload.sha=current.sha;
+      await githubJson(token,'publish-audit.json',{method:'PUT',headers:{'Authorization':`token ${token}`,'Content-Type':'application/json','Accept':'application/vnd.github+json'},body:JSON.stringify(payload)});
+      return true;
+    }catch(e){ console.warn('Durable audit log unavailable:',e); return false; }
+  }
+  async function rollbackPublish(index){
+    const token=getGithubToken(); if(!token)return alert('Unlock and add the GitHub token first.');
+    const items=JSON.parse(localStorage.getItem('uy_publish_history')||'[]'), item=items[index];
+    if(!item?.backupPath)return alert('No rollback point is available for this publish.');
+    if(!confirm(`Rollback ${item.file} to the protected backup from ${new Date(item.at).toLocaleString()}?`))return;
+    try{
+      setCmsStatus(`Preparing rollback of ${item.file}…`);
+      const current=await githubJson(token,item.file);
+      const backup=await githubJson(token,item.backupPath);
+      await backupGithubFile(token,item.file,current.content,current.sha);
+      const restored=await githubJson(token,item.file,{method:'PUT',headers:{'Authorization':`token ${token}`,'Content-Type':'application/json','Accept':'application/vnd.github+json'},body:JSON.stringify({message:`Rollback ${item.file} to ${item.backupPath}`,content:(backup.content||'').replace(/\s/g,''),sha:current.sha})});
+      await appendAuditLog(token,{at:new Date().toISOString(),action:'rollback',file:item.file,sourceBackup:item.backupPath,commitUrl:restored.commit?.html_url||''});
+      setCmsStatus(`Rollback complete for ${item.file}. A backup of the previous live file was created first.`,'ok'); alert('Rollback complete.'); renderPublishHistory();
+    }catch(e){setCmsStatus('Rollback stopped: '+e.message,'error');alert('Rollback failed: '+e.message);}
+  }
+  function downloadText(filename,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+  function exportJournal(kind){
+    const data=Array.isArray(window.UNFILTERED_ENTRIES)?window.UNFILTERED_ENTRIES:[];
+    if(kind==='json'){downloadText('unfiltered-yash-backup.json',JSON.stringify(data,null,2)+'\n','application/json');return;}
+    const md=data.slice().sort((a,b)=>(a.day||0)-(b.day||0)).map(e=>`# Day ${String(e.day||'').padStart(2,'0')} — ${e.date||''}\n\n${e.journal||''}\n\n**Daily discipline:** ${e.discipline??e.dailyDiscipline??0}%\n\n${Array.isArray(e.tags)&&e.tags.length?'**Tags:** '+e.tags.map(t=>'#'+t).join(' ')+'\n\n':''}---`).join('\n\n');
+    downloadText('unfiltered-yash-journal.md',md+'\n','text/markdown');
+  }
+  async function uploadPendingJournalAssets(token){
+    const buckets=Object.values(uploadedJournalMedia||{}).flat();
+    for(const asset of buckets){
+      if(asset && asset.data && asset.src && !asset.uploaded){
+        await uploadImageToGitHub(token,asset.src,asset.data);
+        asset.uploaded=true;
+      }
+    }
+    const thumb=window._editThumbnail;
+    if(thumb && thumb.data && thumb.src && !thumb.uploaded && !thumb.removed){
+      await uploadImageToGitHub(token,thumb.src,thumb.data);
+      thumb.uploaded=true;
+    }
+  }
+
+  async function publishToGitHub() {
+    const token = getGithubToken();
+    if(!token) return alert("Enter token");
+    const btn = document.getElementById('btn-publish');
+    btn.disabled = true; btn.textContent = "⏳ Publishing...";
+    try {
+      // The bottom Publish button is also available while editing. Build the
+      // in-place edit payload automatically so it never reads a blank output.
+      if(window._isEditingExisting && window._editMode && !document.getElementById('output').value.trim()) buildEditPayload();
+      setCmsStatus('Checking selected media before publishing…','info');
+      await uploadPendingJournalAssets(token);
+      if(!window._isDeletingPort && !window._isDeletingExisting && !window._isEditingExisting){
+        // Mobile browsers can preserve a stale internal mode after tab/draft navigation.
+        // If the Daily Entry fields are visibly filled, always treat Publish as a new entry.
+        const entryFields = document.getElementById('entry-fields');
+        const hasDailyEntry = entryFields && getComputedStyle(entryFields).display !== 'none' &&
+          document.getElementById('f-date')?.value && document.getElementById('f-journal')?.value.trim();
+        if(hasDailyEntry) currentMode = 'entry';
+        if(!handleGenerate()) throw new Error('Please enter a date and journal note before publishing.');
+      }
+      const code = document.getElementById('output').value.trim();
+      if(!code) throw new Error('Please generate a valid entry before publishing.');
+      let filename = 'entries-data.js', arrayName = 'UNFILTERED_ENTRIES', dayToUpdate = null, dayToDelete = null;
+      if(currentMode==='voice') {
+        filename = 'entries-data.js';
+        arrayName = 'voiceDemos';
+      } else if(currentMode==='section') {
+        filename = 'sections-data.js';
+        const sec = document.getElementById('sec-select').value;
+        arrayName = sec==='random' ? 'RANDOM_STUFF' : sec==='tried' ? 'THINGS_TRIED' : 'THINGS_LEARNED';
+      } else if(currentMode==='portfolio') {
+        filename = 'portfolio-data.js';
+        const pt = document.getElementById('port-select').value;
+        if(pt==='automation'){filename='entries-data.js';arrayName='AUTOMATION_PROJECTS';}
+        else arrayName = pt==='journey' ? 'JOURNEY_DATA' : pt==='experience' ? 'EXPERIENCE_DATA' : pt==='skills' ? 'SKILLS_DATA' : pt==='focus' ? 'FOCUS_DATA' : pt==='timeline' ? 'JOURNEY_YEAR_DATA' : `CREDENTIALS_DATA.${document.getElementById('p-c-folio').value}`;
+      } else if(window._isDeletingExisting) dayToDelete = window._deleteMode.day;
+      else if(window._isEditingExisting) dayToUpdate = window._editMode.day;
+
+      const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${filename}`, { headers: { 'Authorization': `token ${token}` } });
+      if(!res.ok) throw new Error(`Could not read ${filename} from GitHub (${res.status}). Publish cancelled.`);
+      const fileData = await res.json();
+      if(!fileData.content || !fileData.sha) throw new Error(`GitHub returned incomplete data for ${filename}. Publish cancelled.`);
+      const content = decodeURIComponent(escape(atob(fileData.content.replace(/\s/g,''))));
+      const entriesForPublish = filename === 'entries-data.js' ? parseEntriesSource(content) : null;
+      let voiceDemosForPublish = filename === 'entries-data.js' ? parseVoiceDemosSource(content) : null;
+      let automationProjectsForPublish = filename === 'entries-data.js' ? parseAutomationProjectsSource(content) : null;
+      const isNewEntryPublish = filename === 'entries-data.js' && currentMode === 'entry' && !window._isEditingExisting && !window._isDeletingExisting;
+      const isVoicePublish = filename === 'entries-data.js' && currentMode === 'voice';
+      setCmsStatus(`Creating a protected backup of ${filename} before publishing…`); 
+      const backup = await backupGithubFile(token, filename, fileData.content, fileData.sha);
+      let newContent = '';
+      // Preserve the original file's comment header (everything before the first const)
+      const headerEnd = content.indexOf('const ');
+      const originalHeader = headerEnd >= 0 ? content.substring(0, headerEnd).trim() : '/* Auto-updated by admin panel */';
+      
+      // --- SAFE EDIT: edit the live JavaScript arrays directly, then re-serialize cleanly ---
+      if(dayToDelete !== null) {
+        const idx = entriesForPublish.findIndex(x => x.day === dayToDelete);
+        if(idx === -1) throw new Error('Day not found in latest GitHub entries');
+        entriesForPublish.splice(idx, 1);
+      } else if(dayToUpdate !== null) {
+        const idx = entriesForPublish.findIndex(x => x.day === dayToUpdate);
+        if(idx === -1) throw new Error('Day not found in latest GitHub entries');
+        const edited = window._editPayload || parseGeneratedValue(code);
+        entriesForPublish[idx] = Object.assign({}, entriesForPublish[idx], edited, { photos: edited.photos || [], videos: edited.videos || [] });
+      } else if(currentMode === 'voice') {
+        voiceDemosForPublish=parseGeneratedValue(code);
+        validateVoiceDemos(voiceDemosForPublish);
+      } else if(currentMode === 'section') {
+        const sec = document.getElementById('sec-select').value;
+        let target = sec==='random' ? window.RANDOM_STUFF : sec==='tried' ? window.THINGS_TRIED : sec==='learned' ? window.THINGS_LEARNED : sec==='built' ? window.THINGS_BUILT : window.SMALL_WINS;
+        if(window._secEditIdx !== undefined && window._isEditingSection) { target.splice(window._secEditIdx, 1); }
+        target.push(parseGeneratedValue(code));
+        window._isEditingSection = false;
+      } else if(currentMode === 'portfolio') {
+        const pt=document.getElementById('port-select').value,portVar=portSelectToVar(pt),payload=window._isDeletingPort?{}:parseGeneratedValue(code);
+        if(pt==='credentials'&&window._proofVaultReplaceAll){
+          const target=window.CREDENTIALS_DATA?.[document.getElementById('p-c-folio').value];
+          if(!Array.isArray(target)||!Array.isArray(window._proofVaultReplaceData))throw new Error('Could not safely reorder proof items.');
+          target.splice(0,target.length,...window._proofVaultReplaceData);window._proofVaultReplaceAll=false;window._proofVaultReplaceData=null;
+        }else if(pt==='automation'){
+          const target=automationProjectsForPublish;
+          if(window._isDeletingPort)target.splice(window._portDeleteIdx,1);
+          else if(window._isEditingPort){const old=target[window._portEditIdx];target.splice(window._portEditIdx,1,Object.assign({},old,payload));}
+          else target.push(payload);
+        }else if(pt==='timeline'){
+          const year=document.getElementById('p-t-year').value;let node=(window.JOURNEY_YEAR_DATA||[]).find(entry=>String(entry.year)===String(year));
+          if(!node){node={year:String(year),entries:[]};window.JOURNEY_YEAR_DATA=window.JOURNEY_YEAR_DATA||[];window.JOURNEY_YEAR_DATA.push(node);}
+          node.entries=Array.isArray(node.entries)?node.entries:[];
+          if(window._isDeletingPort)node.entries.splice(window._portDeleteIdx,1);
+          else if(window._isEditingPort)node.entries.splice(window._portEditIdx,1,Object.assign({},node.entries[window._portEditIdx],payload));
+          else node.entries.push(payload);
+        }else if(pt==='experience'||pt==='focus'){
+          if(pt==='focus'){window.FOCUS_DATA=window.FOCUS_DATA||{window:'',items:[]};window.FOCUS_DATA.items=Array.isArray(window.FOCUS_DATA.items)?window.FOCUS_DATA.items:[];}
+          const collectionDraft=window._portCollectionDraft&&['experience','experience-stats','focus'].includes(window._portCollectionDraft.type)?window._portCollectionDraft:null;
+          const target=collectionDraft?.type==='experience-stats'?window.EXPERIENCE_STATS_DATA:pt==='experience'?(window.EXPERIENCE_DATA=Array.isArray(window.EXPERIENCE_DATA)?window.EXPERIENCE_DATA:[]):window.FOCUS_DATA.items;
+          if(collectionDraft&&Array.isArray(collectionDraft.items))target.splice(0,target.length,...collectionDraft.items);
+          if(pt==='focus'&&collectionDraft?.window)window.FOCUS_DATA.window=collectionDraft.window;
+          if(pt==='focus'&&payload._focusWindow!==undefined)window.FOCUS_DATA.window=payload._focusWindow;
+          delete payload._focusWindow;
+          if(window._portCollectionOnly||payload._portfolioCollectionOnly){}
+          else if(window._isDeletingPort)target.splice(window._portDeleteIdx,1);
+          else if(window._isEditingPort)target.splice(window._portEditIdx,1,Object.assign({},target[window._portEditIdx],payload));
+          else target.push(payload);
+          window._portCollectionDraft=null;window._portCollectionOnly=false;
+        }else{
+          let target;
+          if(portVar.includes('.')){const parts=portVar.split('.');target=window[parts[0]][parts[1]];}
+          else target=window[portVar];
+          if(window._isDeletingPort)target.splice(window._portDeleteIdx,1);
+          else if(window._isEditingPort)target.splice(window._portEditIdx,1,payload);
+          else target.push(payload);
+        }
+        window._isEditingPort = false;
+      } else {
+        // New daily entry: merge by day/date so a stale admin tab cannot overwrite newer entries.
+        const nextEntry = parseGeneratedValue(code);
+        const duplicate = entriesForPublish.findIndex(x => x.day === nextEntry.day || x.date === nextEntry.date);
+        if(duplicate >= 0) entriesForPublish.splice(duplicate, 1, nextEntry);
+        else entriesForPublish.push(nextEntry);
+      }
+
+      // --- FULL RE-SERIALIZATION: Ensure the whole file is reconstructed with all variables ---
+      if (filename === 'entries-data.js') {
+        newContent = serializeVar('UNFILTERED_ENTRIES', entriesForPublish, 'const UNFILTERED_ENTRIES = ') + '\n\n' +
+          serializeVar('voiceDemos', voiceDemosForPublish, '// ---------- VOICE STUDIO DEMOS ----------\nconst voiceDemos = ') + '\n\n' +
+          serializeVar('AUTOMATION_PROJECTS', automationProjectsForPublish, '// ---------- AUTOMATION PROJECTS ----------\nconst AUTOMATION_PROJECTS = ');
+      } else if (filename === 'sections-data.js') {
+        newContent =
+          serializeVar('THINGS_TRIED', THINGS_TRIED, '// ---------- THINGS I TRIED ----------\nconst THINGS_TRIED = ') + '\n\n' +
+          serializeVar('THINGS_LEARNED', THINGS_LEARNED, '// ---------- THINGS I LEARNED ----------\nconst THINGS_LEARNED = ') + '\n\n' +
+          serializeVar('THINGS_BUILT', THINGS_BUILT, '// ---------- THINGS I BUILT ----------\nconst THINGS_BUILT = ') + '\n\n' +
+          serializeVar('RANDOM_STUFF', RANDOM_STUFF, '// ---------- RANDOM STUFF ----------\nconst RANDOM_STUFF = ') + '\n\n' +
+          serializeVar('SMALL_WINS', SMALL_WINS, '// ---------- SMALL WINS ----------\nconst SMALL_WINS = ');
+      } else if (filename === 'portfolio-data.js') {
+        newContent = 
+          serializeVar('JOURNEY_DATA', JOURNEY_DATA, '// ---------- JOURNEY ----------\nconst JOURNEY_DATA = ') + '\n\n' +
+          serializeVar('YASH_OS_DATA', YASH_OS_DATA, '// ---------- YASH OS / CURRENT STATE ----------\nconst YASH_OS_DATA = ') + '\n\n' +
+          serializeVar('CURRENTLY_DATA', CURRENTLY_DATA, '// ---------- CURRENTLY ----------\nconst CURRENTLY_DATA = ') + '\n\n' +
+          serializeVar('JOURNEY_YEAR_DATA', JOURNEY_YEAR_DATA, '// ---------- JOURNEY YEAR INDEX ----------\nconst JOURNEY_YEAR_DATA = ') + '\n\n' +
+          serializeVar('EXPERIENCE_STATS_DATA', EXPERIENCE_STATS_DATA, '// ---------- EXPERIENCE STATS ----------\nconst EXPERIENCE_STATS_DATA = ') + '\n\n' +
+          serializeVar('EXPERIENCE_DATA', EXPERIENCE_DATA, '// ---------- EXPERIENCE ----------\nconst EXPERIENCE_DATA = ') + '\n\n' +
+          serializeVar('FOCUS_DATA', FOCUS_DATA, '// ---------- CURRENT FOCUS ----------\nconst FOCUS_DATA = ') + '\n\n' +
+          serializeVar('PURSUING_DATA', PURSUING_DATA, '// ---------- PURSUING ----------\nconst PURSUING_DATA = ') + '\n\n' +
+          serializeVar('CREDENTIALS_DATA', CREDENTIALS_DATA, '// ---------- CREDENTIALS ----------\nconst CREDENTIALS_DATA = ') + '\n\n' +
+          serializeVar('SKILLS_DATA', SKILLS_DATA, '// ---------- SKILLS ----------\nconst SKILLS_DATA = ');
+      }
+      // --- Safety check: the new file must parse as valid JavaScript before publishing ---
+      try { new Function(newContent); } catch(e) { throw new Error('Generated file has invalid JavaScript (' + e.message + '). Publish cancelled to protect your site.'); }
+      // --- Strip the comment header only kept from original file? Keep original header intact: ---
+      newContent = originalHeader + '\n' + newContent;
+      validatePublishPayload(filename, newContent);
+      const publishRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${filename}`, {
+        method: 'PUT', headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: `Update ${filename}`, content: btoa(unescape(encodeURIComponent(newContent))), sha: fileData.sha })
+      });
+      if(!publishRes.ok){ const detail = await publishRes.json().catch(()=>({})); throw new Error(detail.message || `GitHub publish failed (${publishRes.status})`); }
+      const publishData = await publishRes.json();
+      const auditEvent={at:new Date().toISOString(),action:'publish',file:filename,backupPath:backup.path,commitUrl:publishData.commit?.html_url || '',mode:currentMode};
+      recordPublish({at:auditEvent.at, file:filename, backupUrl:backup.url, backupPath:backup.path, commitUrl:auditEvent.commitUrl, action:auditEvent.action});
+      const durableAudit=await appendAuditLog(token,auditEvent);
+      setCmsStatus(`Published ${filename} safely. Backup created at ${backup.path}. ${durableAudit?'Audit log updated.':'Local audit saved; durable audit log could not be updated.'}`, 'ok');
+      if(isNewEntryPublish) localStorage.removeItem('uy_draft2');
+      if(isVoicePublish) localStorage.removeItem('uy_voice_draft');
+      alert("🚀 Published successfully. A protected backup was created before the live update.");
+      window._isEditingPort = false; window._isDeletingPort = false; window._isEditingExisting = false; window._isDeletingExisting = false; window._deleteMode = null;
+      location.href = location.pathname + '?v=' + Date.now();
+    } catch (err) { setCmsStatus(err.message, 'error'); alert("❌ Error: " + err.message); } finally { btn.disabled = false; btn.textContent = "🚀 Publish to GitHub"; }
+  }
+
+  const PORTFOLIO_DRAFT_KEY='uy_portfolio_manager_draft';
+  function savePortfolioDraft(){
+    const values={};document.querySelectorAll('#port-wrap input:not([type=file]),#port-wrap textarea,#port-wrap select').forEach(el=>{if(el.id)values[el.id]=el.value;});
+    if(window._portCollectionDraft?.type==='focus')window._portCollectionDraft.window=document.getElementById('p-f-window').value.trim();
+    const draft={values,journeyImages:window._portJourneyImages||[],editIdx:window._portEditIdx,editing:!!window._isEditingPort,year:document.getElementById('p-t-year').value,collectionDraft:window._portCollectionDraft||null,collectionOnly:!!window._portCollectionOnly,focusProgressEnabled:!!document.getElementById('p-f-progress-enabled')?.checked,at:new Date().toISOString()};
+    localStorage.setItem(PORTFOLIO_DRAFT_KEY,JSON.stringify(draft));document.getElementById('draft-note').textContent='Portfolio draft saved';setCmsStatus('Portfolio Manager draft saved locally. Your live site was not changed.','ok');
+  }
+  function loadPortfolioDraft(){
+    try{
+      const draft=JSON.parse(localStorage.getItem(PORTFOLIO_DRAFT_KEY)||'null');if(!draft)return;
+      if(draft.values?.['port-select'])document.getElementById('port-select').value=draft.values['port-select'];
+      if(draft.values?.['p-c-folio'])document.getElementById('p-c-folio').value=draft.values['p-c-folio'];
+      if(draft.values?.['p-t-year'])document.getElementById('p-t-year').value=draft.values['p-t-year'];
+      onPortTypeChange();
+      Object.entries(draft.values||{}).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&el.type!=='file')el.value=value;});
+      renderJourneyImages(draft.journeyImages||[]);setPortfolioImageFields(draft.values?.['p-image-src']||'',draft.values?.['p-image-alt']||'');
+      window._portCollectionDraft=draft.collectionDraft||null;window._portCollectionOnly=!!draft.collectionOnly;
+      if(window._portCollectionDraft?.type==='experience-stats'&&Array.isArray(window._portCollectionDraft.items))window.EXPERIENCE_STATS_DATA.splice(0,window.EXPERIENCE_STATS_DATA.length,...window._portCollectionDraft.items);
+      if(window._portCollectionDraft?.type==='experience'&&Array.isArray(window._portCollectionDraft.items))window.EXPERIENCE_DATA.splice(0,window.EXPERIENCE_DATA.length,...window._portCollectionDraft.items);
+      if(window._portCollectionDraft?.type==='focus'&&Array.isArray(window._portCollectionDraft.items)){window.FOCUS_DATA.items.splice(0,window.FOCUS_DATA.items.length,...window._portCollectionDraft.items);window.FOCUS_DATA.window=window._portCollectionDraft.window||draft.values?.['p-f-window']||window.FOCUS_DATA.window;}
+      document.getElementById('p-f-progress-enabled').checked=!!draft.focusProgressEnabled;toggleFocusProgress();
+      window._portEditIdx=Number.isInteger(draft.editIdx)?draft.editIdx:undefined;window._isEditingPort=!!draft.editing;window._isDeletingPort=false;
+      populatePortList();document.getElementById('draft-note').textContent='Portfolio draft restored';
+    }catch(error){console.warn('Portfolio draft could not be restored:',error);}
+  }
+  function saveDraft(){
+    if(currentMode==='projects'){window.saveProjectsDraft?.();return;}
+    if(currentMode==='voice'){saveVoiceDraft();return;}
+    if(currentMode==='portfolio'){savePortfolioDraft();return;}
+    localStorage.setItem('uy_draft2', JSON.stringify({ day: document.getElementById('f-day').value, date: document.getElementById('f-date').value, journal: document.getElementById('f-journal').value, discipline: document.getElementById('f-discipline').value, tags: document.getElementById('f-tags')?.value||'', photoDay: document.getElementById('f-day').value, photo: { src: document.getElementById('f-photo-src').value, caption: document.getElementById('f-photo-cap').value } })); document.getElementById('draft-note').textContent = 'Draft saved';
+  }
+  function loadDraft(){ try { const d = JSON.parse(localStorage.getItem('uy_draft2')); if(d){ document.getElementById('f-day').value = d.day||''; document.getElementById('f-date').value = d.date||''; document.getElementById('f-journal').value = d.journal||''; document.getElementById('f-discipline').value = d.discipline??0; if(document.getElementById('f-tags')) document.getElementById('f-tags').value=d.tags||''; const sameDay=!!d.photo?.src && String(d.photoDay||d.day||'')===String(d.day||''); document.getElementById('f-photo-src').value = sameDay ? d.photo.src : ''; document.getElementById('f-photo-cap').value = sameDay ? (d.photo?.caption||'') : ''; uploadedPhotoFilename = sameDay ? d.photo.src : null; if(!sameDay) clearNewEntryThumbnailState('Old draft thumbnail cleared; it did not belong to this entry.'); } } catch(e){} loadPortfolioDraft(); }
+  function clearDraft(){
+    if(!confirm("Clear this mode’s saved draft?"))return;
+    const key=currentMode==='projects'?'uy_projects_draft':currentMode==='voice'?'uy_voice_draft':currentMode==='portfolio'?PORTFOLIO_DRAFT_KEY:'uy_draft2';localStorage.removeItem(key);location.reload();
+  }
+</script>
+<script src="portfolio-proof-vault-admin.js?v=20261218-1"></script>
+<script src="portfolio-projects-admin.js?v=20261224-1"></script>
+</body>
+</html>
