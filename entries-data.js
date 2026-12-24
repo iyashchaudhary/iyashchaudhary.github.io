@@ -272,56 +272,82 @@ window.voiceDemos = voiceDemos;
 // Case concepts and learning builds are explicitly labeled; no client outcomes or metrics are implied.
 const PORTFOLIO_PROJECTS = [
   {
-    id: "ai-lead-qualification-concept",
-    title: "AI Lead Qualification & CRM Auto-Sync",
-    category: "AI Automation",
-    problem: "Incoming enquiries can arrive incomplete and require repetitive manual sorting before a team can follow up.",
-    solution: "A proposed workflow validates submissions, applies transparent qualification criteria, and routes uncertain cases for human review.",
-    tools: ["n8n", "Webhooks", "Gemini API", "CRM", "Google Sheets"],
-    implementation: "Starter workflow blueprint: intake → field validation → qualification → human-review branch → CRM/Sheets sync.",
-    status: "Demo build / starter blueprint — not deployed for a client",
-    results: "Current status: demo workflow concept; no client deployment or measured outcome is claimed.",
-    evidence: ""
+    "id": "ai-lead-qualification-concept",
+    "title": "AI Lead Qualification & CRM Auto-Sync",
+    "category": "AI Automation",
+    "problem": "Incoming enquiries can arrive incomplete and require repetitive manual sorting before a team can follow up.",
+    "solution": "A proposed workflow validates submissions, applies transparent qualification criteria, and routes uncertain cases for human review.",
+    "tools": [
+      "n8n",
+      "Webhooks",
+      "Gemini API",
+      "CRM",
+      "Google Sheets"
+    ],
+    "implementation": "Starter workflow blueprint: intake → field validation → qualification → human-review branch → CRM/Sheets sync.",
+    "status": "Demo build / starter blueprint — not deployed for a client",
+    "results": "Current status: demo workflow concept; no client deployment or measured outcome is claimed.",
+    "evidence": "",
+    "order": 1
   },
   {
-    id: "market-entry-case-concept",
-    title: "Market Entry Recommendation — Case Concept",
-    category: "Business Consulting",
-    problem: "A hypothetical business needs to compare potential customer segments and decide where to focus limited resources.",
-    solution: "Use a structured issue tree, hypothesis-led research, and a decision matrix to develop a concise recommendation.",
-    tools: ["Issue trees", "Secondary research", "Hypothesis testing", "Decision matrix"],
-    implementation: "Case concept only: define the decision, identify key questions, test assumptions, and present options with trade-offs.",
-    status: "Case concept — not a client engagement; no outcome claimed",
-    results: "Current status: case concept only; no client recommendation or outcome is claimed.",
-    evidence: ""
+    "id": "market-entry-case-concept",
+    "title": "Market Entry Recommendation — Case Concept",
+    "category": "Business Consulting",
+    "problem": "A hypothetical business needs to compare potential customer segments and decide where to focus limited resources.",
+    "solution": "Use a structured issue tree, hypothesis-led research, and a decision matrix to develop a concise recommendation.",
+    "tools": [
+      "Issue trees",
+      "Secondary research",
+      "Hypothesis testing",
+      "Decision matrix"
+    ],
+    "implementation": "Case concept only: define the decision, identify key questions, test assumptions, and present options with trade-offs.",
+    "status": "Case concept — not a client engagement; no outcome claimed",
+    "results": "Current status: case concept only; no client recommendation or outcome is claimed.",
+    "evidence": "",
+    "order": 2
   },
   {
-    id: "dcf-learning-build",
-    title: "DCF Valuation Model — Learning Build",
-    category: "Finance & Valuation",
-    problem: "A valuation view depends on explicit operating assumptions, discount rates, and terminal-value choices.",
-    solution: "Build a learning model that separates assumptions from outputs and makes scenario sensitivity visible.",
-    tools: ["Excel", "DCF", "Sensitivity analysis", "Financial statement analysis"],
-    implementation: "In-progress academic build: organize forecast drivers, cash flows, discounting, terminal value, and scenario checks.",
-    status: "In progress — learning build; no company valuation published",
-    results: "Current status: in progress as a learning build; no company-specific valuation is published.",
-    evidence: ""
+    "id": "dcf-learning-build",
+    "title": "DCF Valuation Model — Learning Build",
+    "category": "Finance & Valuation",
+    "problem": "A valuation view depends on explicit operating assumptions, discount rates, and terminal-value choices.",
+    "solution": "Build a learning model that separates assumptions from outputs and makes scenario sensitivity visible.",
+    "tools": [
+      "Excel",
+      "DCF",
+      "Sensitivity analysis",
+      "Financial statement analysis"
+    ],
+    "implementation": "In-progress academic build: organize forecast drivers, cash flows, discounting, terminal value, and scenario checks.",
+    "status": "In progress — learning build; no company valuation published",
+    "results": "Current status: in progress as a learning build; no company-specific valuation is published.",
+    "evidence": "",
+    "order": 3
   },
   {
-    id: "venture-validation-case-concept",
-    title: "Venture Validation Sprint — E-Cell Case Concept",
-    category: "Entrepreneurship",
-    problem: "An early venture idea needs evidence about customer needs before meaningful time or money is committed.",
-    solution: "Frame a testable hypothesis, conduct customer discovery, and use a simple experiment to decide what to test next.",
-    tools: ["Customer interviews", "Lean canvas", "Experiment design", "Basic unit economics"],
-    implementation: "Illustrative case concept only; no venture launch, customer results, or financial outcome is claimed.",
-    status: "Case concept — not a launched venture",
-    results: "Current status: case concept only; no venture launch, customer validation, or financial result is claimed.",
-    evidence: ""
+    "id": "venture-validation-case-concept",
+    "title": "Venture Validation Sprint — E-Cell Case Concept",
+    "category": "Entrepreneurship",
+    "problem": "An early venture idea needs evidence about customer needs before meaningful time or money is committed.",
+    "solution": "Frame a testable hypothesis, conduct customer discovery, and use a simple experiment to decide what to test next.",
+    "tools": [
+      "Customer interviews",
+      "Lean canvas",
+      "Experiment design",
+      "Basic unit economics"
+    ],
+    "implementation": "Illustrative case concept only; no venture launch, customer results, or financial outcome is claimed.",
+    "status": "Case concept — not a launched venture",
+    "results": "Current status: case concept only; no venture launch, customer validation, or financial result is claimed.",
+    "evidence": "",
+    "order": 4
   }
 ];
 window.PORTFOLIO_PROJECTS = PORTFOLIO_PROJECTS;
-const RESUME_URL = "";
+window.PORTFOLIO_PROJECTS = PORTFOLIO_PROJECTS;
+const RESUME_URL = "https://private-us-east-1.manuscdn.com/user_upload_by_module/session_file/310519664171444179/nbELVmPxngunwNmB.pdf?Expires=1798715278&Signature=QH4M-c3DD4ZKD1dfZNep2lJLghwVSCqHVa4z5qIGQs0acXYIfxPUbeiYbAjN7UnmbOTVw-yWWeVklik-PSSK8bpsaG4HAfuRscIq4Sxp49jtJ3ybvCIjHB5eW09wa1kPpuwxx-dBgkixyxL~EHMS~pNuX3knSggt3YvFinLRmo0t98hkCILUmTsbPBPdjezogcQr5N5TDvZrUwDxjtE4g9Ta-1~~mhIaPBl--yI3V8fsYhj5e8QHXPH9Pp-C-7PV0oTcdSZ6PfsWf2CH56lZzgVP5zrNEjmALs33WUZs1RSZYGg2fZAeGXCKBBvOTX87RvKa~V6ka27MfdkhCB9Dmw__&Key-Pair-Id=K10M74EMLURLMC";
 window.RESUME_URL = RESUME_URL;
 
 // ---------- AUTOMATION PROJECTS ----------
