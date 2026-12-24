@@ -1232,3 +1232,20 @@ body #main-content .section.bento-card[id] :is(.yash-os-shell,.currently-grid,.g
   #sen-stage .sen-stage-glint{animation-duration:11s!important;}
 }
 @media(prefers-reduced-motion:reduce){#sen-stage .sen-stage-glint{display:none!important;animation:none!important;}}
+
+
+/* PROJECTS_DAY_CONTRAST_ONLY_V1 */
+html[data-theme="light"] #projects.section,html[data-theme="morning"] #projects.section{background:rgba(247,249,244,.94)!important;color:#1d2a21!important;border-color:rgba(36,58,42,.24)!important;text-shadow:none!important}
+html[data-theme="light"] #projects.section .sec-head h2,html[data-theme="morning"] #projects.section .sec-head h2{color:#17271d!important;-webkit-text-fill-color:#17271d!important;text-shadow:none!important}
+html[data-theme="light"] #projects.section .sec-desc,html[data-theme="morning"] #projects.section .sec-desc{color:#3d5145!important;-webkit-text-fill-color:#3d5145!important;opacity:1!important;text-shadow:none!important}
+html[data-theme="light"] #projects.section .project-tab,html[data-theme="morning"] #projects.section .project-tab{background:rgba(250,251,247,.96)!important;color:#293d31!important;border:1px solid rgba(42,65,48,.25)!important;text-shadow:none!important;box-shadow:0 8px 18px rgba(35,55,41,.08)!important}
+html[data-theme="light"] #projects.section .project-tab.is-active,html[data-theme="morning"] #projects.section .project-tab.is-active{background:#304a39!important;color:#fff!important;border-color:#304a39!important}
+html[data-theme="light"] #projects.section .project-card,html[data-theme="morning"] #projects.section .project-card{background:rgba(252,253,249,.97)!important;color:#1d2a21!important;border:1px solid rgba(39,62,46,.23)!important;box-shadow:0 16px 34px rgba(34,55,40,.14)!important}
+html[data-theme="light"] #projects.section .project-card-summary,html[data-theme="morning"] #projects.section .project-card-summary{color:#1d2a21!important;text-shadow:none!important}
+html[data-theme="light"] #projects.section .project-card-category,html[data-theme="morning"] #projects.section .project-card-category{color:#4f6c54!important}
+html[data-theme="light"] #projects.section .project-card-status,html[data-theme="morning"] #projects.section .project-card-status,html[data-theme="light"] #projects.section .project-card-teaser,html[data-theme="morning"] #projects.section .project-card-teaser{color:#425449!important;-webkit-text-fill-color:#425449!important;opacity:1!important;text-shadow:none!important}
+html[data-theme="light"] #projects.section .project-card h3,html[data-theme="morning"] #projects.section .project-card h3{color:#17271d!important;-webkit-text-fill-color:#17271d!important;text-shadow:none!important}
+html[data-theme="light"] #projects.section .project-card-open,html[data-theme="morning"] #projects.section .project-card-open{color:#304a39!important;border-color:rgba(48,74,57,.28)!important}
+html[data-theme="light"] #projects.section .project-case-body,html[data-theme="morning"] #projects.section .project-case-body{background:rgba(242,246,238,.92)!important;color:#26392c!important}
+html[data-theme="light"] #projects.section .project-case-field h4,html[data-theme="morning"] #projects.section .project-case-field h4{color:#304a39!important}
+html[data-theme="light"] #projects.section .project-case-field p,html[data-theme="morning"] #projects.section .project-case-field p{color:#425449!important;-webkit-text-fill-color:#425449!important}
