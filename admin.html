@@ -137,6 +137,29 @@ body.admin-voice-mode input,body.admin-voice-mode textarea,body.admin-voice-mode
 .voice-simple{padding:16px 0 22px}.voice-simple h2{margin:0 0 6px;color:#F8FAFC}.voice-simple>p{color:#AEB6C2;margin:0 0 16px}.voice-slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.voice-slot{display:flex;flex-direction:column;gap:5px;text-align:left;padding:14px;border-radius:14px;background:#181B22;color:#F8FAFC;border:1px solid rgba(255,255,255,.12);min-height:78px}.voice-slot span,.voice-file-pick small{color:#AEB6C2}.voice-slot.selected{border-color:#6FCF97;box-shadow:0 0 0 1px rgba(111,207,151,.25)}.voice-file-pick{display:block;margin:18px 0 8px;color:#F8FAFC}.voice-file-pick small{display:block;margin-top:4px}.voice-simple input[type=file]{width:100%;padding:12px;border:1px dashed rgba(255,255,255,.22);border-radius:12px}.voice-simple audio{display:block;width:100%;margin:12px 0 4px}.voice-live-publish{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:#6FCF97;color:#0F1115;font-weight:750}.voice-live-publish:disabled{opacity:.45}.voice-live-status{margin-top:12px;color:#C7CDD6;line-height:1.45}.voice-live-status.success{color:#6FCF97}.voice-live-status.error{color:#FF9B9B}.voice-live-status a{color:#9ED8FF}.voice-advanced{margin:20px 0;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}.voice-advanced summary{cursor:pointer;color:#AEB6C2;font-weight:650}.voice-advanced fieldset{margin-top:14px}
 @media(max-width:560px){.voice-slot-grid{grid-template-columns:1fr 1fr}.voice-slot{padding:12px;min-height:78px}}
 </style>
+<style>
+:root{--bg:#0F1115;--panel:#181B22;--panel2:#101319;--line:rgba(255,255,255,.12);--pink:#6FCF97;--pink-soft:#BCE8CC;--text:#F8FAFC;--dim:#AEB6C2}
+body{background:radial-gradient(ellipse 900px 500px at 85% -5%,rgba(111,207,151,.07),transparent 60%),#0F1115!important;color:#F8FAFC}
+.manager-wrap fieldset{background:#181B22;border-color:rgba(255,255,255,.12)}
+.manager-intro{color:#AEB6C2;font-size:.88rem;line-height:1.55;margin:0 0 16px}
+.manager-status-card{display:grid;gap:8px}
+.resume-current-status{color:#F8FAFC;font-weight:600;line-height:1.45}
+.resume-open-live{display:inline-flex;align-items:center;min-height:40px;width:max-content;padding:8px 13px;border:1px solid rgba(111,207,151,.38);border-radius:10px;background:rgba(111,207,151,.10);color:#BCE8CC;font-weight:700}
+.toggle-row{display:flex;align-items:center;gap:10px;color:#F8FAFC;margin-top:14px}
+.toggle-row input{width:18px;height:18px;accent-color:#6FCF97}
+.resume-mode-switch{display:flex;gap:8px;margin:0 0 14px}
+.resume-mode-btn{flex:1;min-height:42px;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:#101319;color:#C7CDD6;font-weight:700}
+.resume-mode-btn.is-active{background:#6FCF97;border-color:#6FCF97;color:#0F1115}
+.resume-publish-button{width:100%;margin-top:14px;min-height:48px}
+.manager-advanced{margin:18px 0 0;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+.manager-advanced summary{cursor:pointer;color:#AEB6C2;font-weight:650;padding:5px 0}
+.project-admin-item{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.12)}
+.project-admin-item small{color:#AEB6C2}
+.project-admin-actions{display:flex;flex-wrap:wrap;gap:6px}
+.project-admin-actions .btn{padding:8px 10px;font-size:.76rem}
+@media(max-width:620px){#projects-wrap .row2{grid-template-columns:1fr}.project-admin-item{align-items:flex-start;flex-direction:column}.manager-wrap fieldset{padding:15px}}
+@media(prefers-reduced-motion:reduce){.resume-mode-btn{transition:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -168,7 +191,8 @@ body.admin-voice-mode input,body.admin-voice-mode textarea,body.admin-voice-mode
       <button type="button" class="tab" data-mode="edit">🖊️ Edit Past Entry</button>
       <button type="button" class="tab" data-mode="section">📌 Post to Section</button>
       <button type="button" class="tab" data-mode="portfolio">💼 Portfolio Manager</button>
-      <button type="button" class="tab" data-mode="projects">📂 Projects &amp; Resume</button>
+      <button type="button" class="tab" data-mode="resume">📄 Resume Manager</button>
+      <button type="button" class="tab" data-mode="projects">🗂️ Projects Manager</button>
       <button type="button" class="tab" data-mode="voice">🎙️ Voice Manager</button>
     </div>
 
@@ -508,28 +532,57 @@ body.admin-voice-mode input,body.admin-voice-mode textarea,body.admin-voice-mode
       </fieldset>
     </div>
 
-    <!-- ========== PROJECTS & RESUME CMS ========== -->
-    <div class="section-wrap" id="projects-wrap" style="display:none;">
-      <fieldset>
-        <legend>Resume link</legend>
-        <label for="resume-url-field">Direct PDF URL or hosted resume link</label>
-        <input type="url" id="resume-url-field" placeholder="https://…/resume.pdf" autocomplete="url">
-        <div class="hint">Leave blank until a real resume PDF is ready. This link controls the homepage’s View Resume buttons.</div>
+    <!-- ========== RESUME MANAGER ========== -->
+    <div class="section-wrap manager-wrap" id="resume-wrap" style="display:none;">
+      <p class="manager-intro">Upload the real PDF or publish a public external link. Updates go straight to GitHub with an automatic backup first.</p>
+      <fieldset class="manager-status-card">
+        <legend>Current Resume</legend>
+        <div id="resume-current-status" class="resume-current-status" role="status" aria-live="polite">Loading current resume status…</div>
+        <a id="resume-open-live" class="resume-open-live" href="#" target="_blank" rel="noopener noreferrer" hidden>Open Live Resume ↗</a>
+        <div id="resume-updated-time" class="hint">Last updated: not recorded</div>
+        <label class="toggle-row" for="resume-hidden-toggle"><input type="checkbox" id="resume-hidden-toggle"> Hide Resume Button on the public site</label>
       </fieldset>
+      <fieldset>
+        <legend>Publish a Resume</legend>
+        <div class="resume-mode-switch" role="group" aria-label="Choose resume source">
+          <button type="button" class="resume-mode-btn is-active" data-resume-mode="upload" aria-pressed="true">Upload PDF</button>
+          <button type="button" class="resume-mode-btn" data-resume-mode="external" aria-pressed="false">External Link</button>
+        </div>
+        <div id="resume-upload-mode">
+          <label class="first" for="resume-pdf-file">Resume PDF <small>(PDF only · max 15 MB)</small></label>
+          <input type="file" id="resume-pdf-file" accept="application/pdf,.pdf">
+          <div id="resume-picked-file" class="hint">Uploads to /resume/Yash-Chaudhary-Resume.pdf.</div>
+          <button class="btn publish resume-publish-button" type="button" id="resume-upload-publish">Upload &amp; Publish Resume</button>
+        </div>
+        <div id="resume-external-mode" hidden>
+          <label class="first" for="resume-external-url">Public resume URL</label>
+          <input type="url" id="resume-external-url" placeholder="https://…" autocomplete="url">
+          <button class="btn publish resume-publish-button" type="button" id="resume-link-publish">Save &amp; Publish Link</button>
+        </div>
+        <div id="resume-admin-status" class="upload-status" role="status" aria-live="polite"></div>
+      </fieldset>
+      <details class="manager-advanced"><summary>Advanced / Backup History</summary><div id="resume-advanced-shared"></div></details>
+    </div>
+
+    <!-- ========== PROJECTS MANAGER ========== -->
+    <div class="section-wrap manager-wrap" id="projects-wrap" style="display:none;">
+      <p class="manager-intro">Manage the five public case cards here. Edits stay local until you use the single publish action below.</p>
       <fieldset>
         <legend id="project-form-title">Add a project</legend>
         <input type="hidden" id="project-edit-id">
-        <label for="project-title">Project title</label><input id="project-title" maxlength="120" placeholder="e.g. AI Lead Qualification &amp; CRM Auto-Sync">
-        <div class="row2"><div><label for="project-category">Category</label><select id="project-category"><option>AI Automation</option><option>Business Consulting</option><option>Finance &amp; Valuation</option><option>Entrepreneurship</option></select></div><div><label for="project-status">Status</label><input id="project-status" maxlength="120" placeholder="In progress / Demo build / Case concept"></div></div>
+        <label for="project-title" class="first">Title</label><input id="project-title" maxlength="120" placeholder="Project title">
+        <div class="row2"><div><label for="project-category">Category</label><select id="project-category"><option>AI Automation</option><option>Business Consulting</option><option>Finance &amp; Valuation</option><option>Entrepreneurship</option></select></div><div><label for="project-status">Status</label><select id="project-status"><option>Live</option><option>Completed</option><option>In Progress</option><option>Active</option></select></div></div>
+        <label for="project-summary">Short Summary</label><textarea id="project-summary" maxlength="320" placeholder="Concise card summary"></textarea>
         <label for="project-problem">Business Problem</label><textarea id="project-problem" maxlength="800"></textarea>
         <label for="project-solution">Proposed Solution</label><textarea id="project-solution" maxlength="800"></textarea>
-        <label for="project-tools">Tools Used <small>(comma-separated)</small></label><input id="project-tools" maxlength="250" placeholder="n8n, APIs, Excel">
+        <label for="project-tools">Tools Used <small>(comma-separated)</small></label><input id="project-tools" maxlength="400" placeholder="HTML, CSS, JavaScript">
         <label for="project-implementation">Implementation</label><textarea id="project-implementation" maxlength="800"></textarea>
-        <label for="project-results">Results / Current Status</label><textarea id="project-results" maxlength="500" placeholder="State progress honestly; no invented metrics."></textarea>
-        <label for="project-evidence">Demo or Supporting Evidence URL <small>(optional)</small></label><input type="url" id="project-evidence" placeholder="https://…">
+        <label for="project-results">Results / Status</label><textarea id="project-results" maxlength="500"></textarea>
+        <label for="project-evidence">Demo / Evidence URL <small>(optional)</small></label><input type="url" id="project-evidence" placeholder="https://…">
         <div class="actions"><button class="btn primary" type="button" id="project-save-btn">Add to project list</button><button class="btn ghost" type="button" id="project-cancel-btn" hidden>Cancel edit</button></div>
       </fieldset>
-      <fieldset><legend>Projects to publish</legend><div class="hint">Use Edit, Move, or Delete to manage the order. Changes stay local until you publish.</div><div id="project-admin-list" aria-live="polite"></div><div class="actions"><button class="btn secondary" type="button" id="projects-save-draft-btn">Save local draft</button><button class="btn ghost" type="button" id="projects-clear-draft-btn">Clear local draft</button><button class="btn publish" type="button" id="projects-publish-btn">Publish Projects &amp; Resume Live</button></div><div id="projects-admin-status" class="upload-status" role="status" aria-live="polite"></div></fieldset>
+      <fieldset><legend>Projects</legend><div class="hint">Use Edit, ↑, ↓, or Delete to manage cards and their order. Publish when ready.</div><div id="project-admin-list" aria-live="polite"></div><div class="actions"><button class="btn publish" type="button" id="projects-publish-btn">Save &amp; Publish Projects</button></div><div id="projects-admin-status" class="upload-status" role="status" aria-live="polite"></div></fieldset>
+      <details class="manager-advanced"><summary>Advanced / Backup History</summary><div id="projects-advanced-shared"></div></details>
     </div>
 
     <!-- ========== VOICE MANAGER ========== -->
@@ -680,17 +733,20 @@ body { overflow-x:clip; }
   }
   document.getElementById('passcode').addEventListener('keydown', e=>{ if(e.key==='Enter') tryUnlock(); });
 
-  const voiceSharedControlIds=['cms-status','publish-history','cms-admin-tools','cms-audit-note','cms-actions','cms-output-wrap'];
-  function moveVoiceAdvancedControls(toVoice){
-    const mount=document.getElementById('voice-advanced-shared'),anchor=document.getElementById('voice-shared-restore');
-    if(!mount||!anchor)return;
-    if(toVoice){voiceSharedControlIds.forEach(id=>{const node=document.getElementById(id);if(node)mount.appendChild(node);});}
-    else {let next=anchor.nextSibling;voiceSharedControlIds.forEach(id=>{const node=document.getElementById(id);if(node&&node.parentNode===mount)anchor.parentNode.insertBefore(node,next);});}
+  const sharedControlIds=['cms-status','publish-history','cms-admin-tools','cms-audit-note','cms-actions','cms-output-wrap'];
+  function moveSharedAdvancedControls(mode){
+    const mounts={voice:'voice-advanced-shared',projects:'projects-advanced-shared',resume:'resume-advanced-shared'};
+    const target=mounts[mode]?document.getElementById(mounts[mode]):null;
+    const anchor=document.getElementById('voice-shared-restore');if(!anchor)return;
+    if(target){sharedControlIds.forEach(id=>{const node=document.getElementById(id);if(node)target.appendChild(node);});return;}
+    let next=anchor.nextSibling;
+    sharedControlIds.forEach(id=>{const node=document.getElementById(id);if(node&&node.parentNode!==anchor.parentNode)anchor.parentNode.insertBefore(node,next);});
   }
   function switchMode(mode){
     currentMode = mode;
     document.body.classList.toggle('admin-voice-mode', mode==='voice');
-    moveVoiceAdvancedControls(mode==='voice');
+    document.body.classList.toggle('admin-manager-mode', mode==='resume'||mode==='projects');
+    moveSharedAdvancedControls(mode);
     document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.mode===mode));
     document.getElementById('entry-fields').style.display = (mode==='entry') ? '' : 'none';
     document.getElementById('edit-wrap').style.display = (mode==='edit') ? '' : 'none';
@@ -698,15 +754,17 @@ body { overflow-x:clip; }
     document.getElementById('port-wrap').style.display = (mode==='portfolio') ? '' : 'none';
     document.getElementById('voice-wrap').style.display = (mode==='voice') ? '' : 'none';
     document.getElementById('projects-wrap').style.display = (mode==='projects') ? '' : 'none';
-    document.getElementById('cms-actions').style.display = (mode==='projects') ? 'none' : '';
+    document.getElementById('resume-wrap').style.display = (mode==='resume') ? '' : 'none';
+    document.getElementById('cms-actions').style.display = (mode==='projects'||mode==='resume') ? 'none' : '';
     document.getElementById('cms-output-wrap').style.display = 'none';
     document.getElementById('output').value = '';
     document.getElementById('content-preview').style.display = 'none';
     document.getElementById('cms-output-wrap').style.display = 'none';
-    document.getElementById('mode-title').innerHTML = mode==='entry' ? 'Write Today\u2019s <span>Entry</span>' : mode==='edit' ? 'Edit a <span>Past Entry</span>' : mode==='section' ? 'Post to a <span>Section</span>' : mode==='portfolio' ? 'Manage <span>Portfolio</span>' : mode==='projects' ? 'Manage <span>Projects &amp; Resume</span>' : mode==='voice' ? 'Manage <span>Voice Samples</span>' : 'Write Today’s <span>Entry</span>';
+    document.getElementById('mode-title').innerHTML = mode==='entry' ? 'Write Today\u2019s <span>Entry</span>' : mode==='edit' ? 'Edit a <span>Past Entry</span>' : mode==='section' ? 'Post to a <span>Section</span>' : mode==='portfolio' ? 'Manage <span>Portfolio</span>' : mode==='projects' ? 'Manage <span>Projects</span>' : mode==='resume' ? 'Manage <span>Resume</span>' : mode==='voice' ? 'Manage <span>Voice Samples</span>' : 'Write Today’s <span>Entry</span>';
     if(mode==='edit') populateEditSelect();
     if(mode==='portfolio') { populatePortList(); }
     if(mode==='projects') { window.initProjectsAdmin?.(); }
+    if(mode==='resume') { window.initResumeManager?.(); }
   }
   document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click', ()=>switchMode(btn.dataset.mode)));
 
@@ -1798,6 +1856,7 @@ body { overflow-x:clip; }
   }
 </script>
 <script src="portfolio-proof-vault-admin.js?v=20261218-1"></script>
-<script src="portfolio-projects-admin.js?v=20261224-1"></script>
+<script src="portfolio-projects-admin.js?v=20261224-2"></script>
+<script src="portfolio-resume-admin.js?v=20261224-1"></script>
 </body>
 </html>

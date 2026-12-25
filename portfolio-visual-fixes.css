@@ -534,3 +534,47 @@ html:is([data-theme="light"],[data-theme="morning"]) #projects .project-card-tea
 html:is([data-theme="light"],[data-theme="morning"]) #projects .project-card-status{color:#1E293B;background:#EFF6FF;border-color:#BFDBFE}
 html:is([data-theme="light"],[data-theme="morning"]) #projects .project-tool-tags span{color:#334155;background:#F1F5F9;border-color:#CBD5E1}
 html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-date,html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-duration,html:is([data-theme="light"],[data-theme="morning"]) #experience .exp-role-summary-copy{color:#334155!important;-webkit-text-fill-color:#334155!important;opacity:1!important}
+
+
+/* PROJECTS_DAY_CONTRAST_V2 — explicit palette for light/day surfaces only. */
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-tab:not(.is-active){
+  background:rgba(255,255,255,.88)!important;color:#1E293B!important;border:1px solid rgba(15,23,42,.14)!important;box-shadow:none!important
+}
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-tab.is-active{
+  background:#0F172A!important;color:#FFFFFF!important;border:1px solid #0F172A!important;box-shadow:0 8px 18px -13px rgba(15,23,42,.72)!important
+}
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-card{
+  background:rgba(255,255,255,.90)!important;border:1px solid rgba(15,23,42,.10)!important
+}
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-card-category{color:#334155!important;font-weight:700!important}
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-card-summary h3{color:#0F172A!important}
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-card-teaser,
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-case-field p,
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-evidence-link{color:#334155!important}
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-case-field h4{color:#0F172A!important}
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-card-status[data-status="live"]{background:#DCFCE7!important;color:#166534!important;border-color:#BBF7D0!important}
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-card-status[data-status="completed"]{background:#DBEAFE!important;color:#1E40AF!important;border-color:#BFDBFE!important}
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-card-status[data-status="in-progress"]{background:#FEF3C7!important;color:#92400E!important;border-color:#FDE68A!important}
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-card-status[data-status="active"]{background:#CCFBF1!important;color:#115E59!important;border-color:#99F6E4!important}
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-tool-tags span{background:rgba(255,255,255,.88)!important;color:#334155!important;border-color:rgba(15,23,42,.14)!important}
+html:is([data-theme="light"],[data-theme="morning"]) #projects .project-card-open{background:rgba(15,23,42,.07)!important;color:#0F172A!important;border-color:rgba(15,23,42,.14)!important}
+html[data-theme="dark"] #projects .project-tab.is-active{color:#0F172A!important}
+#projects .project-evidence-list{display:flex;flex-wrap:wrap;gap:8px}
+
+
+/* PROJECTS_CONTRAST_GUARD_V3 — override the late global ivory text-fill selector without touching other sections. */
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#projects .project-tab:not(.is-active){background:rgba(255,255,255,.88)!important;color:#1E293B!important;-webkit-text-fill-color:#1E293B!important;border:1px solid rgba(15,23,42,.14)!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#projects .project-tab.is-active{background:#0F172A!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;border:1px solid #0F172A!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#projects .project-card-category{color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#projects .project-card-summary h3,
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#projects .project-case-field h4{color:#0F172A!important;-webkit-text-fill-color:#0F172A!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#projects .project-card-teaser,
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#projects .project-case-field p,
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#projects .project-tool-tags span,
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#projects .project-evidence-link{color:#334155!important;-webkit-text-fill-color:#334155!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#projects .project-card-status[data-status="live"]{background:#DCFCE7!important;color:#166534!important;-webkit-text-fill-color:#166534!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#projects .project-card-status[data-status="completed"]{background:#DBEAFE!important;color:#1E40AF!important;-webkit-text-fill-color:#1E40AF!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#projects .project-card-status[data-status="in-progress"]{background:#FEF3C7!important;color:#92400E!important;-webkit-text-fill-color:#92400E!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#projects .project-card-status[data-status="active"]{background:#CCFBF1!important;color:#115E59!important;-webkit-text-fill-color:#115E59!important}
+html:is([data-theme="light"],[data-theme="morning"]) body #main-content .section.bento-card[id]#projects .project-card-open{background:rgba(15,23,42,.07)!important;color:#0F172A!important;-webkit-text-fill-color:#0F172A!important;border:1px solid rgba(15,23,42,.14)!important}
+html[data-theme="dark"] body #main-content .section.bento-card[id]#projects .project-tab.is-active{color:#0F172A!important;-webkit-text-fill-color:#0F172A!important}

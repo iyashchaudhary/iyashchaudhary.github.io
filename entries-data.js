@@ -269,86 +269,82 @@ const voiceDemos = [
 window.voiceDemos = voiceDemos;
 
 // ---------- PORTFOLIO PROJECTS ----------
-// Case concepts and learning builds are explicitly labeled; no client outcomes or metrics are implied.
 const PORTFOLIO_PROJECTS = [
   {
-    "id": "ai-lead-qualification-concept",
-    "title": "AI Lead Qualification & CRM Auto-Sync",
-    "category": "AI Automation",
-    "problem": "Incoming enquiries can arrive incomplete and require repetitive manual sorting before a team can follow up.",
-    "solution": "A proposed workflow validates submissions, applies transparent qualification criteria, and routes uncertain cases for human review.",
-    "tools": [
-      "n8n",
-      "Webhooks",
-      "Gemini API",
-      "CRM",
-      "Google Sheets"
-    ],
-    "implementation": "Starter workflow blueprint: intake → field validation → qualification → human-review branch → CRM/Sheets sync.",
-    "status": "Demo build / starter blueprint — not deployed for a client",
-    "results": "Current status: demo workflow concept; no client deployment or measured outcome is claimed.",
-    "evidence": "",
-    "order": 1
+    id: "portfolio-platform-github-cms",
+    title: "Personal Portfolio Platform & Custom GitHub CMS",
+    category: "AI Automation",
+    summary: "Built and deployed yashchaudhary.xyz with a browser-based /admin CMS synced directly to GitHub for live content, audio, and resume publishing.",
+    problem: "Updating a static portfolio manually via code slowed down iteration and made uploading audio demos or updating resumes friction-heavy on mobile.",
+    solution: "A lightweight static frontend paired with a passcode-protected /admin panel communicating directly with the GitHub API.",
+    tools: ["HTML", "CSS", "JavaScript", "GitHub Pages/API", "Hosting/Domain (yashchaudhary.xyz)"],
+    implementation: "Built dynamic JSON-driven rendering (entries-data.js), a Day/Night theme system, the #/voice audio showcase, and a backup/rollback publish flow.",
+    status: "Live",
+    results: "Live and actively used for ongoing portfolio, voice, and resume updates.",
+    evidence: "https://yashchaudhary.xyz",
+    evidenceExtras: ["https://github.com/iyashchaudhary"]
   },
   {
-    "id": "market-entry-case-concept",
-    "title": "Market Entry Recommendation — Case Concept",
-    "category": "Business Consulting",
-    "problem": "A hypothetical business needs to compare potential customer segments and decide where to focus limited resources.",
-    "solution": "Use a structured issue tree, hypothesis-led research, and a decision matrix to develop a concise recommendation.",
-    "tools": [
-      "Issue trees",
-      "Secondary research",
-      "Hypothesis testing",
-      "Decision matrix"
-    ],
-    "implementation": "Case concept only: define the decision, identify key questions, test assumptions, and present options with trade-offs.",
-    "status": "Case concept — not a client engagement; no outcome claimed",
-    "results": "Current status: case concept only; no client recommendation or outcome is claimed.",
-    "evidence": "",
-    "order": 2
+    id: "automation-api-engineering-track",
+    title: "90-Day AI Automation & API Engineering Track",
+    category: "AI Automation",
+    summary: "Structured hands-on build track moving from developer and REST API foundations to n8n workflows, RAG, and multi-tool AI agents (Day 15/90).",
+    problem: "Repetitive manual operations such as lead logging, follow-ups, and reporting can bottleneck small businesses and lean teams.",
+    solution: "Build repeatable, API-driven automation blueprints using n8n, webhooks, and LLM APIs, documented week by week.",
+    tools: ["Git", "GitHub", "VS Code", "CLI", "JSON", "REST APIs", "Postman", "Node.js (current)", "n8n (upcoming)", "Google AI Studio (upcoming)", "AWS (upcoming)"],
+    implementation: "Completed foundations covering OS/CLI, Git version control, JSON, HTTP methods and status codes, and REST CRUD documentation. Target completion: Feb 2027.",
+    status: "In Progress",
+    results: "Day 15 of 90 completed. Real n8n workflow demos will be added as modules finish.",
+    evidence: "https://github.com/iyashchaudhary"
   },
   {
-    "id": "dcf-learning-build",
-    "title": "DCF Valuation Model — Learning Build",
-    "category": "Finance & Valuation",
-    "problem": "A valuation view depends on explicit operating assumptions, discount rates, and terminal-value choices.",
-    "solution": "Build a learning model that separates assumptions from outputs and makes scenario sensitivity visible.",
-    "tools": [
-      "Excel",
-      "DCF",
-      "Sensitivity analysis",
-      "Financial statement analysis"
-    ],
-    "implementation": "In-progress academic build: organize forecast drivers, cash flows, discounting, terminal value, and scenario checks.",
-    "status": "In progress — learning build; no company valuation published",
-    "results": "Current status: in progress as a learning build; no company-specific valuation is published.",
-    "evidence": "",
-    "order": 3
+    id: "goldman-sachs-operations-job-simulation",
+    title: "Goldman Sachs — Operations Job Simulation (Forage)",
+    category: "Finance & Valuation",
+    summary: "Completed practical virtual modules focused on financial operations workflows and facilitating Ultra-High Net Worth transactions.",
+    problem: "Understanding institutional trade and transaction workflows, operational risk checks, and settlement accuracy in wealth management.",
+    solution: "Worked through structured operational tasks simulating exception handling and UHNW transaction facilitation.",
+    tools: ["Financial Operations Frameworks", "Structured Documentation", "Forage Platform"],
+    implementation: "Completed Foundations of Operations and Facilitating Ultra-High Net Worth Transactions modules (Aug 2026).",
+    status: "Completed",
+    results: "Completed Aug 2026. Certificate is available in the Credentials / Proof Vault section.",
+    evidence: "https://yashchaudhary.xyz/#credentials"
   },
   {
-    "id": "venture-validation-case-concept",
-    "title": "Venture Validation Sprint — E-Cell Case Concept",
-    "category": "Entrepreneurship",
-    "problem": "An early venture idea needs evidence about customer needs before meaningful time or money is committed.",
-    "solution": "Frame a testable hypothesis, conduct customer discovery, and use a simple experiment to decide what to test next.",
-    "tools": [
-      "Customer interviews",
-      "Lean canvas",
-      "Experiment design",
-      "Basic unit economics"
-    ],
-    "implementation": "Illustrative case concept only; no venture launch, customer results, or financial outcome is claimed.",
-    "status": "Case concept — not a launched venture",
-    "results": "Current status: case concept only; no venture launch, customer validation, or financial result is claimed.",
-    "evidence": "",
-    "order": 4
+    id: "venture-vault-3-promotional-teaser-campaign",
+    title: "Venture Vault 3.0 — Promotional & Teaser Campaign",
+    category: "Entrepreneurship",
+    summary: "Designed multi-part teaser concepts and visual outreach assets for ARSD Entrepreneurship Cell's flagship campus event (Sep–Oct 2026).",
+    problem: "Generating pre-event curiosity, awareness, and engagement for a flagship college entrepreneurship event across student channels.",
+    solution: "Developed a phased teaser narrative with cohesive visual assets tailored for short-form social distribution.",
+    tools: ["Canva", "DaVinci Resolve", "Content Strategy", "Teaser Scripting"],
+    implementation: "Contributed multi-part promotional teaser concepts and campaign creatives as an active member of E-Cell, ARSD College.",
+    status: "Completed",
+    results: "Completed Oct 2026.",
+    evidence: ""
+  },
+  {
+    id: "180dc-arsd-strategy-research",
+    title: "180 Degrees Consulting, ARSD — Strategy & Research",
+    category: "Business Consulting",
+    summary: "Junior Consultant tenure focused on structured problem-solving, primary and secondary research, and practical business recommendations.",
+    problem: "Organizations need clear, evidence-backed analysis rather than generic advice to solve operational and growth challenges.",
+    solution: "Applying issue trees, structured research, and collaborative case framing within the campus chapter.",
+    tools: ["Structured Research", "Problem-Solving Frameworks", "Google Sheets/Docs"],
+    implementation: "Selected for the 2026–27 tenure (Sep 2026 – Present).",
+    status: "Active",
+    results: "Active tenure. Non-confidential project summaries will be added upon completion and clearance.",
+    evidence: ""
   }
 ];
 window.PORTFOLIO_PROJECTS = PORTFOLIO_PROJECTS;
 window.PORTFOLIO_PROJECTS = PORTFOLIO_PROJECTS;
 const RESUME_URL = "https://drive.google.com/file/d/11H5RWsY5aJSkABiS7rBD3Lc9RVJkMwe4/view?usp=drivesdk";
 window.RESUME_URL = RESUME_URL;
+const RESUME_UPDATED_AT = "";
+window.RESUME_UPDATED_AT = RESUME_UPDATED_AT;
+const RESUME_BUTTON_HIDDEN = false;
+window.RESUME_BUTTON_HIDDEN = RESUME_BUTTON_HIDDEN;
 
 // ---------- AUTOMATION PROJECTS ----------
 const AUTOMATION_PROJECTS = [
